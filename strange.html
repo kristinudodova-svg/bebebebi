@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Санктум Санкторум — Доктор Стрэндж и Вонг</title>
+  <link rel="stylesheet" href="strange.css" />
+</head>
+<body class="loc-sanctum">
+<a href="index.html" style="position:fixed;top:8px;left:8px;z-index:99999;background:rgba(0,0,0,.65);color:#fff;padding:6px 10px;border-radius:8px;font:13px system-ui,sans-serif;text-decoration:none">← Назад</a>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-zone">
+        <span class="seal-badge">✦</span>
+        <div>
+          <h1>Санктум Санкторум — Архив Мистических Искусств</h1>
+          <p class="subtitle" id="location-desc">Нью-Йорк • Тёплый янтарный свет Окна Розы</p>
+        </div>
+      </div>
+
+      <div class="location-switcher" role="group" aria-label="Выбор локации">
+        <button class="loc-btn active" data-loc="sanctum">Санктум Санкторум</button>
+        <button class="loc-btn" data-loc="kamartaj">Камар-Тадж</button>
+        <button class="loc-btn" data-loc="mirror">Зеркальное измерение</button>
+      </div>
+
+      <div class="audio-controls">
+        <button id="btn-ambient" class="ctrl-btn active" title="Фон храма и свечи">🕯️ Фон: ВКЛ</button>
+        <button id="btn-sfx" class="ctrl-btn active" title="Звуковые эффекты заклинаний">🔊 Эффекты: ВКЛ</button>
+      </div>
+    </header>
+
+    <main class="stage-wrapper">
+      <svg id="scene-svg" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Тёплое освещение Санктум Санкторум -->
+          <radialGradient id="sanctumWarmGlow" cx="50%" cy="28%" r="65%">
+            <stop offset="0%" stop-color="#ffcf75" stop-opacity="0.52" />
+            <stop offset="45%" stop-color="#c96b27" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#1a0d08" stop-opacity="0.96" />
+          </radialGradient>
+
+          <!-- Освещение Камар-Таджа -->
+          <radialGradient id="kamarSkyGlow" cx="50%" cy="22%" r="70%">
+            <stop offset="0%" stop-color="#ffd996" stop-opacity="0.75" />
+            <stop offset="55%" stop-color="#b85d28" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#2b160c" stop-opacity="0.95" />
+          </radialGradient>
+
+          <!-- Освещение Зеркального измерения -->
+          <radialGradient id="mirrorGlow" cx="50%" cy="35%" r="70%">
+            <stop offset="0%" stop-color="#87d8ff" stop-opacity="0.38" />
+            <stop offset="48%" stop-color="#6b3fa0" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#0f0b1f" stop-opacity="0.96" />
+          </radialGradient>
+
+          <!-- Световые лучи из окна -->
+          <linearGradient id="sunBeam" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#ffe29c" stop-opacity="0.34" />
+            <stop offset="75%" stop-color="#ff9f43" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#ff9f43" stop-opacity="0" />
+          </linearGradient>
+
+          <!-- Градиенты одежды и кожи для реалистичного Вонга -->
+          <linearGradient id="wongSkin" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e3a87c" />
+            <stop offset="55%" stop-color="#c9885b" />
+            <stop offset="100%" stop-color="#9c5e38" />
+          </linearGradient>
+
+          <linearGradient id="wongRobeOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8f3224" />
+            <stop offset="50%" stop-color="#681f16" />
+            <stop offset="100%" stop-color="#3d0f0a" />
+          </linearGradient>
+
+          <linearGradient id="wongRobeInner" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#c97b32" />
+            <stop offset="100%" stop-color="#7d4314" />
+          </linearGradient>
+
+          <linearGradient id="wongSash" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#d49b3b" />
+            <stop offset="50%" stop-color="#9e6b1e" />
+            <stop offset="100%" stop-color="#5e3c0b" />
+          </linearGradient>
+
+          <!-- Градиенты Доктора Стрэнджа -->
+          <linearGradient id="cloakGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#b8251e" />
+            <stop offset="55%" stop-color="#82130e" />
+            <stop offset="100%" stop-color="#470705" />
+          </linearGradient>
+
+          <linearGradient id="tunicGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2c476e" />
+            <stop offset="60%" stop-color="#1a2c47" />
+            <stop offset="100%" stop-color="#0d1726" />
+          </linearGradient>
+
+          <radialGradient id="portalCore" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff4d4" stop-opacity="0.85" />
+            <stop offset="45%" stop-color="#ff9d2e" stop-opacity="0.45" />
+            <stop offset="80%" stop-color="#d94e1f" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+          </radialGradient>
+
+          <filter id="warmBloom" x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur stdDeviation="5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- ЗОНА 0: ФОН ЛОКАЦИЙ -->
+        <g id="bg-layer">
+          <rect width="1440" height="720" fill="#170c07" />
+
+          <!-- Локация 1: Санктум Санкторум -->
+          <g id="env-sanctum" class="env-group">
+            <rect width="1440" height="720" fill="url(#sanctumWarmGlow)" />
+            <!-- Деревянные панели стен -->
+            <path d="M0 560 L1440 560 L1440 720 L0 720 Z" fill="#241109" />
+            <line x1="0" y1="560" x2="1440" y2="560" stroke="#78421e" stroke-width="3" />
+            <!-- Окно Розы (верхний центр) -->
+            <g transform="translate(720, 210)">
+              <circle r="138" fill="#3a1c0e" stroke="#9e5a2b" stroke-width="6" />
+              <circle r="124" fill="#ffbe55" fill-opacity="0.22" stroke="#d4883b" stroke-width="3" />
+              <path d="M-124 0 L124 0 M0 -124 L0 124 M-88 -88 L88 88 M-88 88 L88 -88" stroke="#8a4b22" stroke-width="4" />
+              <path d="M0 -72 C38 -72 72 -38 72 0 C72 38 38 72 0 72 C-38 72 -72 38 -72 0 C-72 -38 -38 -72 0 -72 Z" fill="none" stroke="#d4883b" stroke-width="4" />
+              <path d="M-38 -38 Q0 -95 38 -38 Q95 0 38 38 Q0 95 -38 38 Q-95 0 -38 -38 Z" fill="none" stroke="#ffcf75" stroke-width="2.5" />
+            </g>
+            <!-- Лучи света -->
+            <polygon points="610,160 830,160 1050,620 390,620" fill="url(#sunBeam)" />
+          </g>
+
+          <!-- Локация 2: Двор Камар-Таджа -->
+          <g id="env-kamartaj" class="env-group hidden">
+            <rect width="1440" height="720" fill="url(#kamarSkyGlow)" />
+            <!-- Силуэты Гималаев и пагод -->
+            <polygon points="0,420 240,210 510,410 780,180 1080,400 1320,230 1440,360 1440,560 0,560" fill="#3b1f12" opacity="0.7" />
+            <path d="M560 310 L880 310 L850 280 L590 280 Z" fill="#5c2816" stroke="#d98b3c" stroke-width="2" />
+            <rect x="605" y="310" width="230" height="250" fill="#471e10" stroke="#9e5424" stroke-width="2" />
+            <path d="M0 560 L1440 560 L1440 720 L0 720 Z" fill="#361c10" />
+          </g>
+
+          <!-- Локация 3: Зеркальное измерение -->
+          <g id="env-mirror" class="env-group hidden">
+            <rect width="1440" height="720" fill="url(#mirrorGlow)" />
+            <g stroke="#7bc8ff" stroke-opacity="0.28" fill="none" stroke-width="1.5">
+              <polygon points="720,70 960,240 870,510 570,510 480,240" />
+              <polygon points="720,120 900,260 830,470 610,470 540,260" transform="rotate(18 720 300)" />
+              <polygon points="320,140 480,220 410,390 250,310" />
+              <polygon points="1120,140 1240,290 1070,410 980,250" />
+              <line x1="0" y1="560" x2="1440" y2="560" stroke="#7bc8ff" stroke-width="2" />
+            </g>
+          </g>
+
+          <!-- Атмосферные пылинки в лучах света -->
+          <g id="dust-particles"></g>
+        </g>
+
+        <!-- ЗОНА 1 (ЛЕВАЯ, X: 30..250): ВИТРИНА РЕЛИКВИЙ И АЛТАРЬ С КНИГОЙ -->
+        <g id="zone-left-relics" transform="translate(45, 250)">
+          <!-- Подставка со Сферой Агамотто -->
+          <rect x="10" y="130" width="150" height="190" rx="8" fill="#2c150b" stroke="#9c5a2b" stroke-width="2.5" />
+          <rect x="22" y="15" width="126" height="115" rx="6" fill="#ffbe55" fill-opacity="0.08" stroke="#d4883b" stroke-width="2" />
+          <g id="relic-orb" class="interactive-item" transform="translate(85, 74)">
+            <circle r="30" fill="#3a2010" stroke="#e09c44" stroke-width="3" />
+            <circle r="18" fill="none" stroke="#ffcf75" stroke-width="1.5" stroke-dasharray="6 4" />
+            <circle r="6" fill="#ffcf75" filter="url(#warmBloom)" />
+          </g>
+          <text x="85" y="158" text-anchor="middle" class="zone-label">Сфера Агамотто</text>
+
+          <!-- Книга Калиостро на пюпитре -->
+          <g id="relic-book" class="interactive-item" transform="translate(85, 228)">
+            <polygon points="-46,-18 0,-26 46,-18 42,18 0,12 -42,18" fill="#6e2c18" stroke="#e09c44" stroke-width="2" />
+            <polygon points="-40,-14 -2,-20 -2,10 -38,14" fill="#f2dcb3" />
+            <polygon points="2,-20 40,-14 38,14 2,10" fill="#e6cca0" />
+            <circle cx="0" cy="-4" r="7" fill="#52d681" filter="url(#warmBloom)" />
+          </g>
+          <text x="85" y="274" text-anchor="middle" class="zone-label">Книга Калиостро</text>
+
+          <!-- Подсвечник с мерцающим пламенем -->
+          <g transform="translate(185, 275)">
+            <rect x="-8" y="18" width="16" height="32" rx="2" fill="#d99b43" />
+            <ellipse class="candle-flame" cx="0" cy="6" rx="6" ry="12" fill="#ffcf54" filter="url(#warmBloom)" />
+          </g>
+        </g>
+
+        <!-- ЗОНА 2 (ЛЕВО-ЦЕНТР, X: 275..530): РЕАЛИСТИЧНЫЙ ИНТЕРАКТИВНЫЙ ВОНГ -->
+        <g id="wong-character" class="interactive-item" transform="translate(395, 265)">
+          <!-- Тень на полу -->
+          <ellipse cx="0" cy="318" rx="76" ry="15" fill="#0d0603" opacity="0.65" />
+
+          <g id="wong-body-anim">
+            <!-- Обувь и нижние складки одежд -->
+            <path d="M-42 292 L-16 292 L-14 316 L-48 316 Z" fill="#1f120d" />
+            <path d="M16 292 L42 292 L48 316 L14 316 Z" fill="#1f120d" />
+
+            <!-- Широкая нижняя юбка-хакама мастера -->
+            <path d="M-58 165 L58 165 L72 296 L8 296 L0 235 L-8 296 L-72 296 Z" fill="#2b1710" stroke="#170b07" stroke-width="2" />
+            <!-- Складки на штанах -->
+            <path d="M-36 175 L-44 290 M-18 175 L-20 290 M18 175 L20 290 M36 175 L44 290" stroke="#47281c" stroke-width="2" />
+
+            <!-- Внутренняя золотисто-охристая туника с запахом -->
+            <path d="M-48 64 L48 64 L56 178 L-56 178 Z" fill="url(#wongRobeInner)" />
+            <path d="M-24 62 L6 122 L28 62" fill="none" stroke="#4d260a" stroke-width="3" />
+
+            <!-- Внешнее многослойное бордовое кимоно Вонга -->
+            <path d="M-64 68 C-46 54 -22 56 -8 82 L0 128 L8 82 C22 56 46 54 64 68 L74 198 L34 205 L14 148 L-14 148 L-34 205 L-74 198 Z" fill="url(#wongRobeOuter)" stroke="#2e0a06" stroke-width="2" />
+            <!-- Реалистичные складки ткани и отвороты -->
+            <path d="M-22 64 L2 132 L22 64" fill="none" stroke="#b54b38" stroke-width="3.5" />
+            <path d="M-48 92 C-42 128 -44 162 -52 192 M48 92 C42 128 44 162 52 192" stroke="#3b0c07" stroke-width="2.5" fill="none" />
+
+            <!-- Широкий пояс-кушак с бронзовой пряжкой -->
+            <rect x="-54" y="142" width="108" height="24" rx="4" fill="url(#wongSash)" stroke="#3d2405" stroke-width="2" />
+            <rect x="-14" y="140" width="28" height="28" rx="4" fill="#c78d32" stroke="#4a2c06" stroke-width="2" />
+            <path d="M-18 166 L-26 232 L-8 226 L-4 166 Z" fill="#8f5f19" />
+
+            <!-- Левая рука Вонга -->
+            <g id="wong-left-arm">
+              <path d="M-62 72 L-88 134 L-66 154 L-46 106 Z" fill="url(#wongRobeOuter)" stroke="#2e0a06" stroke-width="2" />
+              <circle cx="-74" cy="148" r="11" fill="url(#wongSkin)" />
+            </g>
+
+            <!-- Правая рука Вонга (поднимается для щита или пиалы с чаем) -->
+            <g id="wong-right-arm">
+              <path d="M62 72 L90 128 L66 150 L46 106 Z" fill="url(#wongRobeOuter)" stroke="#2e0a06" stroke-width="2" />
+              <circle cx="75" cy="144" r="11" fill="url(#wongSkin)" />
+              <!-- Пиала с зелёным чаем (видна в режиме чаепития) -->
+              <g id="wong-tea-cup" class="hidden" transform="translate(75, 134)">
+                <path d="M-11 -4 L11 -4 L8 7 L-8 7 Z" fill="#d9cbb8" stroke="#6e563c" stroke-width="1.5" />
+                <path d="M-4 -10 Q-7 -18 -3 -24 M4 -10 Q7 -18 3 -24" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5" fill="none" />
+              </g>
+            </g>
+
+            <!-- Шея и реалистичная голова Вонга -->
+            <rect x="-15" y="44" width="30" height="22" rx="6" fill="url(#wongSkin)" />
+            <g transform="translate(0, 18)">
+              <!-- Форма головы со скулами и подбородком -->
+              <path d="M-25 -14 C-26 -34 26 -34 25 -14 C25 6 18 24 0 26 C-18 24 -25 6 -25 -14 Z" fill="url(#wongSkin)" stroke="#7a4424" stroke-width="1.5" />
+              <!-- Короткая стрижка и уши -->
+              <path d="M-24 -16 C-24 -35 24 -35 24 -16 C18 -24 -18 -24 -24 -16 Z" fill="#1c1615" />
+              <ellipse cx="-26" cy="-4" rx="4" ry="8" fill="#c28155" />
+              <ellipse cx="26" cy="-4" rx="4" ry="8" fill="#c28155" />
+              <!-- Брови, глаза, нос, усы и эспаньолка -->
+              <path d="M-17 -11 Q-10 -14 -4 -10 M4 -10 Q10 -14 17 -11" stroke="#1f1714" stroke-width="2.6" stroke-linecap="round" fill="none" />
+              <ellipse cx="-10" cy="-5" rx="4" ry="2.2" fill="#1a120e" />
+              <ellipse cx="10" cy="-5" rx="4" ry="2.2" fill="#1a120e" />
+              <path d="M0 -6 L-3 5 L3 5" stroke="#8c502b" stroke-width="1.8" fill="none" stroke-linecap="round" />
+              <!-- Характерная бородка и усы Вонга -->
+              <path d="M-11 11 Q0 8 11 11" stroke="#241c1a" stroke-width="2.2" fill="none" stroke-linecap="round" />
+              <path d="M-7 16 Q0 23 7 16 L4 23 L-4 23 Z" fill="#241c1a" />
+            </g>
+
+            <!-- Магический щит Тао-Мандала Вонга (появляется при взаимодействии) -->
+            <g id="wong-shield" class="hidden" transform="translate(88, 128)" filter="url(#warmBloom)">
+              <circle r="54" fill="#ff9f2e" fill-opacity="0.16" stroke="#ffcf6e" stroke-width="2.5" />
+              <circle r="42" fill="none" stroke="#ff8c1a" stroke-width="1.5" stroke-dasharray="8 5" />
+              <polygon points="0,-46 40,23 -40,23" fill="none" stroke="#ffd885" stroke-width="1.6" />
+              <polygon points="0,46 40,-23 -40,-23" fill="none" stroke="#ffd885" stroke-width="1.6" />
+            </g>
+          </g>
+
+          <text x="0" y="346" text-anchor="middle" class="character-tag">Вонг • Верховный Чародей</text>
+        </g>
+
+        <!-- ЗОНА 3 (ЦЕНТР, X: 565..875): ЛЕВИТИРУЮЩИЙ ДОКТОР СТРЭНДЖ -->
+        <g id="strange-character" class="interactive-item" transform="translate(720, 245)">
+          <!-- Тень от левитации -->
+          <ellipse cx="0" cy="336" rx="68" ry="12" fill="#0a0402" opacity="0.55" />
+
+          <g id="strange-levitate">
+            <!-- Плащ Левитации (анимированный) -->
+            <path id="cloak-back" d="M-56 58 C-92 125 -106 215 -84 286 L0 264 L84 286 C106 215 92 125 56 58 Z" fill="url(#cloakGrad)" stroke="#3d0504" stroke-width="2" />
+            <!-- Высокий воротник Плаща Левитации -->
+            <path d="M-44 58 L-58 16 L-22 36 L0 48 L22 36 L58 16 L44 58 Z" fill="#9e1914" stroke="#e09c44" stroke-width="1.8" />
+
+            <!-- Ноги и сапоги -->
+            <path d="M-26 178 L-8 178 L-10 296 L-30 296 Z" fill="#131d2e" />
+            <path d="M8 178 L26 178 L30 296 L10 296 Z" fill="#131d2e" />
+
+            <!-- Синяя туника Стрэнджа -->
+            <path d="M-44 62 L44 62 L50 184 L-50 184 Z" fill="url(#tunicGrad)" stroke="#09101c" stroke-width="2" />
+            <path d="M-20 62 L0 132 L20 62" fill="none" stroke="#426aa3" stroke-width="2.5" />
+            <!-- Пояс -->
+            <rect x="-46" y="148" width="92" height="18" rx="3" fill="#3b2314" stroke="#b57b36" stroke-width="1.5" />
+
+            <!-- Глаз Агамотто на груди (5 кликов = Петля времени) -->
+            <g id="eye-of-agamotto" transform="translate(0, 96)">
+              <ellipse rx="14" ry="10" fill="#d99b38" stroke="#5c3808" stroke-width="1.5" />
+              <circle id="agamotto-stone" r="5.5" fill="#45e884" filter="url(#warmBloom)" />
+            </g>
+
+            <!-- Руки Стрэнджа -->
+            <path d="M-44 68 L-84 126 L-64 142 L-34 102 Z" fill="url(#tunicGrad)" />
+            <circle cx="-75" cy="136" r="9" fill="#dba37d" />
+
+            <path d="M44 68 L84 126 L64 142 L34 102 Z" fill="url(#tunicGrad)" />
+            <circle cx="75" cy="136" r="9" fill="#dba37d" />
+
+            <!-- Голова Доктора Стрэнджа -->
+            <g transform="translate(0, 20)">
+              <path d="M-20 -16 C-20 -34 20 -34 20 -16 C20 4 14 22 0 24 C-14 22 -20 4 -20 -16 Z" fill="#dfa57e" />
+              <!-- Тёмные волосы с седыми висками -->
+              <path d="M-22 -14 C-24 -36 24 -36 22 -14 C16 -24 -16 -24 -22 -14 Z" fill="#1c1918" />
+              <path d="M-22 -14 L-19 -2 M22 -14 L19 -2" stroke="#cfd6de" stroke-width="3" stroke-linecap="round" />
+              <!-- Глаза, брови и фирменная бородка -->
+              <path d="M-14 -10 L-4 -8 M4 -8 L14 -10" stroke="#1c1918" stroke-width="2" />
+              <circle cx="-9" cy="-4" r="2.2" fill="#1c1918" />
+              <circle cx="9" cy="-4" r="2.2" fill="#1c1918" />
+              <path d="M-9 11 Q0 8 9 11 M-6 14 L0 22 L6 14" stroke="#1c1918" stroke-width="2" fill="none" />
+            </g>
+
+            <!-- Магические руны на руках -->
+            <g id="strange-hand-seals" filter="url(#warmBloom)">
+              <circle cx="-78" cy="138" r="26" fill="none" stroke="#ffae38" stroke-width="2" stroke-dasharray="6 4" />
+              <circle cx="78" cy="138" r="26" fill="none" stroke="#ffae38" stroke-width="2" stroke-dasharray="6 4" />
+            </g>
+          </g>
+
+          <text x="0" y="366" text-anchor="middle" class="character-tag">Доктор Стрэндж</text>
+        </g>
+
+        <!-- ЗОНА 4 (ПРАВАЯ, X: 940..1390): ИНТЕРАКТИВНЫЙ МЕЖПРОСТРАНСТВЕННЫЙ ПОРТАЛ -->
+        <g id="portal-zone" transform="translate(1155, 360)">
+          <!-- Подсказка над порталом (вне круга, не накладывается) -->
+          <text x="0" y="-175" text-anchor="middle" class="zone-label portal-title">Межпространственный портал</text>
+          <text x="0" y="-154" text-anchor="middle" class="zone-sublabel" id="portal-next-label">Кликните для перехода в: Камар-Тадж</text>
+
+          <g id="portal-ring" class="interactive-item">
+            <circle r="132" fill="url(#portalCore)" />
+            <circle r="126" fill="none" stroke="#ff9d2e" stroke-width="5" stroke-dasharray="18 8 6 8" filter="url(#warmBloom)" />
+            <circle r="114" fill="none" stroke="#ffe18c" stroke-width="2.5" stroke-dasharray="10 14" />
+            <!-- Искры по периметру -->
+            <g id="portal-sparks" stroke="#ffcf54" stroke-width="2.5" stroke-linecap="round">
+              <line x1="0" y1="-126" x2="18" y2="-138" />
+              <line x1="126" y1="0" x2="138" y2="18" />
+              <line x1="0" y1="126" x2="-18" y2="138" />
+              <line x1="-126" y1="0" x2="-138" y2="-18" />
+              <line x1="89" y1="-89" x2="108" y2="-82" />
+              <line x1="-89" y1="89" x2="-108" y2="82" />
+            </g>
+            <text x="0" y="5" text-anchor="middle" class="portal-inner-text">ВОЙТИ В ПОРТАЛ</text>
+          </g>
+        </g>
+
+        <!-- ЗОНА 5 (ПЕРЕТАСКИВАЕМЫЕ И МАСШТАБИРУЕМЫЕ МАНДАЛЫ — РАЗНЕСЕНЫ ПО УГЛАМ БЕЗ НАЛОЖЕНИЯ) -->
+        <g id="mandala-1" class="draggable-mandala" data-scale="1" transform="translate(565, 145)">
+          <circle r="48" fill="#ff9f2e" fill-opacity="0.08" stroke="#ffbe55" stroke-width="2" />
+          <polygon points="0,-42 36,21 -36,21" fill="none" stroke="#ff9d2e" stroke-width="1.5" />
+          <polygon points="0,42 36,-21 -36,-21" fill="none" stroke="#ff9d2e" stroke-width="1.5" />
+          <text x="0" y="64" text-anchor="middle" class="mandala-caption">Печать Вишанти</text>
+        </g>
+
+        <g id="mandala-2" class="draggable-mandala" data-scale="1" transform="translate(885, 145)">
+          <circle r="48" fill="#52e88a" fill-opacity="0.08" stroke="#52e88a" stroke-width="2" />
+          <rect x="-28" y="-28" width="56" height="56" fill="none" stroke="#85ffad" stroke-width="1.5" />
+          <rect x="-28" y="-28" width="56" height="56" fill="none" stroke="#85ffad" stroke-width="1.5" transform="rotate(45)" />
+          <text x="0" y="64" text-anchor="middle" class="mandala-caption">Руна Времени</text>
+        </g>
+      </svg>
+    </main>
+
+    <!-- НИЖНЯЯ ПАНЕЛЬ ДИАЛОГОВ И ДЕЙСТВИЙ (ОТДЕЛЬНЫЙ БЛОК В ПОТОКЕ ДОКУМЕНТА — ИСКЛЮЧАЕТ НАЛОЖЕНИЕ) -->
+    <footer class="bottom-dock">
+      <div class="dialogue-box" id="dialogue-box">
+        <div class="dialogue-speaker" id="dialogue-speaker">Вонг • Верховный Чародей</div>
+        <div class="dialogue-text" id="dialogue-text">«Стрэндж, постарайся сегодня не открывать порталы в неизведанные измерения без предупреждения. Нажми на меня, чтобы проверить защиту Санктума».</div>
+      </div>
+
+      <div class="action-buttons">
+        <button id="act-wong-shield" class="spell-btn">🛡️ Вонг: Щит Тао</button>
+        <button id="act-wong-tea" class="spell-btn">🍵 Вонг: Чайная пауза</button>
+        <button id="act-strange-cast" class="spell-btn">✨ Стрэндж: Заклинание</button>
+        <button id="act-mirror-shift" class="spell-btn">🔮 Сдвиг реальности</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="strange.js"></script>
+</body>
+</html>

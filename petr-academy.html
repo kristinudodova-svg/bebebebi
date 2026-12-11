@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Чертёжная Академия Петра I</title>
+  <link rel="stylesheet" href="petr-academy.css" />
+</head>
+<body>
+<a href="index.html" style="position:fixed;top:8px;left:8px;z-index:99999;background:rgba(0,0,0,.65);color:#fff;padding:6px 10px;border-radius:8px;font:13px system-ui,sans-serif;text-decoration:none">← Назад</a>
+
+<div class="game-container">
+  <div class="top-panel">
+    <div class="stage-row">
+      <!-- Пётр I -->
+      <div class="char-unit" id="peter-unit" title="Нажмите на Петра I, Алексашку или сундук, чтобы остановить кражу">
+        <div class="avatar-circle">
+          <svg viewBox="0 0 100 100" width="100%" height="100%">
+            <rect width="100" height="100" fill="#23374d"/>
+            <!-- Тёмные кудри до плеч -->
+            <path d="M24 44 C16 55, 16 74, 24 84 L34 80 L32 50 Z" fill="#231712"/>
+            <path d="M76 44 C84 55, 84 74, 76 84 L66 80 L68 50 Z" fill="#231712"/>
+            <circle cx="24" cy="56" r="7" fill="#231712"/>
+            <circle cx="76" cy="56" r="7" fill="#231712"/>
+            <circle cx="22" cy="68" r="7" fill="#1b110d"/>
+            <circle cx="78" cy="68" r="7" fill="#1b110d"/>
+            <!-- Зелёный мундир и голубая лента -->
+            <path d="M18 98 C20 76, 36 72, 50 72 C64 72, 80 76, 82 98 Z" fill="#1b4d32"/>
+            <path d="M32 74 L68 98 L54 98 L24 78 Z" fill="#2b7bbb"/>
+            <!-- Белое жабо -->
+            <path d="M43 72 L57 72 L54 88 L46 88 Z" fill="#f5f2eb"/>
+            <!-- Лицо -->
+            <ellipse cx="50" cy="48" rx="18" ry="22" fill="#f0c39c"/>
+            <!-- Верхние кудри -->
+            <path d="M30 44 C28 24, 42 18, 50 18 C58 18, 72 24, 70 44 C66 32, 58 28, 50 28 C42 28, 34 32, 30 44 Z" fill="#231712"/>
+            <!-- Брови и глаза -->
+            <path d="M38 41 Q43 38 47 41" stroke="#231712" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <path d="M53 41 Q57 38 62 41" stroke="#231712" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <circle cx="43" cy="45" r="2.2" fill="#1f1612"/>
+            <circle cx="57" cy="45" r="2.2" fill="#1f1612"/>
+            <!-- Нос и тонкие усы Петра -->
+            <path d="M50 45 L48 53 L52 54" stroke="#c48f68" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M40 58 Q46 55 50 57 Q54 55 60 58" stroke="#231712" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+            <path d="M46 62 Q50 64 54 62" stroke="#a85c48" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="char-name">Пётр I</span>
+      </div>
+
+      <!-- Вытягивающаяся рука Алексашки -->
+      <div class="stealing-arm" id="stealing-arm">
+        <div class="arm-sleeve">
+          <div class="arm-cuff"></div>
+          <div class="arm-hand"></div>
+        </div>
+      </div>
+
+      <!-- Сундук казны -->
+      <div class="chest-unit" id="chest-unit" title="Казна (нажмите, чтобы остановить кражу)">
+        <div class="chest-box">
+          <div class="chest-lock"></div>
+        </div>
+        <span class="treasury-val" id="treasury-val">500 ₽</span>
+      </div>
+
+      <!-- Алексашка Меншиков -->
+      <div class="char-unit" id="menshikov-unit" title="Нажмите на Петра I, Алексашку или сундук, чтобы остановить кражу">
+        <span class="char-name">Алексашка</span>
+        <div class="avatar-circle menshikov">
+          <svg viewBox="0 0 100 100" width="100%" height="100%">
+            <rect width="100" height="100" fill="#3a2328"/>
+            <!-- Пышный белый завитой парик -->
+            <circle cx="26" cy="44" r="10" fill="#e6e4e0"/>
+            <circle cx="74" cy="44" r="10" fill="#e6e4e0"/>
+            <circle cx="24" cy="58" r="10" fill="#dcdad5"/>
+            <circle cx="76" cy="58" r="10" fill="#dcdad5"/>
+            <circle cx="26" cy="70" r="9" fill="#d0cec8"/>
+            <circle cx="74" cy="70" r="9" fill="#d0cec8"/>
+            <!-- Красный камзол с золотом, голубой лентой и звездой -->
+            <path d="M18 98 C20 76, 36 72, 50 72 C64 72, 80 76, 82 98 Z" fill="#a6242a"/>
+            <path d="M68 74 L32 98 L46 98 L76 78 Z" fill="#2b7bbb"/>
+            <!-- Орденская звезда -->
+            <polygon points="66,82 68,86 73,86 69,89 70,94 66,91 62,94 63,89 59,86 64,86" fill="#ffd166"/>
+            <!-- Кружевное жабо -->
+            <path d="M42 72 L58 72 L56 90 L44 90 Z" fill="#ffffff"/>
+            <!-- Лицо -->
+            <ellipse cx="50" cy="49" rx="17" ry="21" fill="#f3cbb0"/>
+            <!-- Верхние локоны белого парика -->
+            <path d="M28 44 C26 20, 42 15, 50 18 C58 15, 74 20, 72 44 C68 30, 58 27, 50 28 C42 27, 32 30, 28 44 Z" fill="#f0efec"/>
+            <!-- Брови и хитрые глаза -->
+            <path d="M38 42 Q43 39 47 42" stroke="#6e685f" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M53 42 Q57 39 62 42" stroke="#6e685f" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle cx="43" cy="46" r="2.1" fill="#2b2623"/>
+            <circle cx="57" cy="46" r="2.1" fill="#2b2623"/>
+            <!-- Нос и ухмылка -->
+            <path d="M50 46 L48 54 L52 55" stroke="#c99573" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M44 60 Q50 63 56 59" stroke="#9e5847" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Плашка реплик с правильным переносом текста -->
+    <div class="dialogue-box">
+      <span class="speaker-label peter" id="speaker-label">Пётр I:</span>
+      <span class="dialogue-text" id="dialogue-text">«Ну, мастер, берись за циркуль! Веди линию плавно от точки к точке и за казной приглядывай!»</span>
+    </div>
+  </div>
+
+  <!-- Доска с пергаментом -->
+  <div class="board-frame">
+    <div class="board-inner">
+      <div class="parchment">
+        <div class="parchment-header">
+          <div class="bp-title" id="bp-title">№ 1 / 50 — Квадрант астрономов</div>
+          <div class="bp-status" id="bp-status">Ведите по линии</div>
+        </div>
+
+        <canvas id="canvas"></canvas>
+
+        <!-- Экран пира или поражения -->
+        <div class="overlay-screen" id="overlay-screen">
+          <div class="feast-icons" id="overlay-icons">👑 🍷 🍖 🎆</div>
+          <div class="overlay-title" id="overlay-title">Пир на весь мир!</div>
+          <div class="overlay-desc" id="overlay-desc"></div>
+          <button class="btn-restart" id="overlay-restart-btn">Начать заново</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Статистика -->
+  <div class="stats-grid">
+    <div>
+      <div class="stat-label">Жалованье</div>
+      <div class="stat-val" id="salary-val">150 ₽</div>
+    </div>
+    <div>
+      <div class="stat-label">Кражи казны</div>
+      <div class="stat-val" id="thefts-val">0 / 5</div>
+    </div>
+    <div>
+      <div class="stat-label">Чертежи</div>
+      <div class="stat-val" id="completed-val">0 / 50</div>
+    </div>
+  </div>
+
+  <!-- Управление -->
+  <div class="controls">
+    <div class="field">
+      <label for="difficulty-select">Уровень сложности</label>
+      <select id="difficulty-select">
+        <option value="0">Уровень 1 — Навигация (№ 1–10)</option>
+        <option value="1">Уровень 2 — Верфь и такелаж (№ 11–20)</option>
+        <option value="2">Уровень 3 — Артиллерия (№ 21–30)</option>
+        <option value="3">Уровень 4 — Фортификация (№ 31–40)</option>
+        <option value="4">Уровень 5 — Академия наук (№ 41–50)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="blueprint-select">Чертёж Академии</label>
+      <select id="blueprint-select"></select>
+    </div>
+
+    <button class="btn-hint" id="hint-btn">Подсказка (15 ₽)</button>
+    <button class="btn-restart" id="restart-btn">Начать заново (0 / 5)</button>
+  </div>
+</div>
+
+<script src="petr-academy.js"></script>
+</body>
+</html>

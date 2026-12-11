@@ -1,0 +1,285 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #120804;
+  color: #f7e7ce;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  transition: background-color 0.6s ease;
+}
+
+body.loc-kamartaj {
+  background-color: #1f1008;
+}
+
+body.loc-mirror {
+  background-color: #0b0818;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 1520px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 12px 18px;
+  gap: 12px;
+}
+
+/* Верхняя панель без наложений */
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(34, 16, 9, 0.92);
+  border: 1px solid rgba(224, 156, 68, 0.38);
+  border-radius: 12px;
+  padding: 10px 16px;
+}
+
+.brand-zone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.seal-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffcf6e, #b85b18);
+  color: #1c0b04;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.top-bar h1 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffd88c;
+  letter-spacing: 0.3px;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: #d4b083;
+  margin-top: 2px;
+}
+
+.location-switcher,
+.audio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.loc-btn,
+.ctrl-btn,
+.spell-btn {
+  background: rgba(66, 32, 16, 0.85);
+  color: #f7dfc1;
+  border: 1px solid rgba(224, 156, 68, 0.45);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.loc-btn:hover,
+.ctrl-btn:hover,
+.spell-btn:hover {
+  background: rgba(145, 72, 26, 0.9);
+  border-color: #ffcf6e;
+  transform: translateY(-1px);
+}
+
+.loc-btn.active,
+.ctrl-btn.active {
+  background: linear-gradient(135deg, #c96e24, #873a11);
+  border-color: #ffd88c;
+  color: #fff8eb;
+  font-weight: 600;
+}
+
+/* Основная SVG-сцена */
+.stage-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #140905;
+  border: 1px solid rgba(224, 156, 68, 0.35);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+#scene-svg {
+  width: 100%;
+  height: auto;
+  max-height: 68vh;
+  display: block;
+  user-select: none;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Типографика внутри SVG с чётким контрастом */
+.zone-label {
+  fill: #ffd996;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.zone-sublabel {
+  fill: #e3b982;
+  font-size: 12px;
+}
+
+.character-tag {
+  fill: #ffe3b0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.portal-title {
+  font-size: 15px;
+  fill: #ffcf6e;
+}
+
+.portal-inner-text {
+  fill: #fff6e0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+
+.mandala-caption {
+  fill: #f5cfa0;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.interactive-item {
+  cursor: pointer;
+}
+
+.draggable-mandala {
+  cursor: grab;
+}
+
+.draggable-mandala:active {
+  cursor: grabbing;
+}
+
+/* Анимации персонажей, свечей и портала */
+@keyframes floatStrange {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes wongBreathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.015); }
+}
+
+@keyframes candleFlicker {
+  0%, 100% { transform: scale(1, 1); opacity: 0.92; }
+  35% { transform: scale(0.9, 1.12); opacity: 1; }
+  70% { transform: scale(1.08, 0.94); opacity: 0.85; }
+}
+
+@keyframes spinPortal {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dustFloat {
+  0%, 100% { transform: translate(0, 0); opacity: 0.35; }
+  50% { transform: translate(12px, -18px); opacity: 0.85; }
+}
+
+#strange-levitate {
+  animation: floatStrange 4.2s ease-in-out infinite;
+}
+
+#wong-body-anim {
+  transform-origin: 0px 310px;
+  animation: wongBreathe 3.8s ease-in-out infinite;
+}
+
+.candle-flame {
+  transform-origin: center bottom;
+  animation: candleFlicker 1.6s ease-in-out infinite;
+}
+
+#portal-sparks {
+  animation: spinPortal 14s linear infinite;
+}
+
+.dust-dot {
+  animation: dustFloat 6s ease-in-out infinite;
+}
+
+/* Эффект петли времени */
+body.time-loop-active .stage-wrapper {
+  box-shadow: 0 0 36px rgba(72, 232, 132, 0.55);
+  border-color: #52e88a;
+}
+
+/* Нижний блок диалогов и кнопок (вне SVG, не перекрывает персонажей) */
+.bottom-dock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: rgba(34, 16, 9, 0.94);
+  border: 1px solid rgba(224, 156, 68, 0.42);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.dialogue-box {
+  flex: 1 1 460px;
+  min-width: 260px;
+}
+
+.dialogue-speaker {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #ffbe55;
+  margin-bottom: 4px;
+}
+
+.dialogue-text {
+  font-size: 14px;
+  line-height: 1.4;
+  color: #faebd7;
+}
+
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

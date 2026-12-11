@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Питер Паркер — Тренировка на крыше</title>
+  <link rel="stylesheet" href="parker.css">
+</head>
+<body>
+<a href="index.html" style="position:fixed;top:8px;left:8px;z-index:99999;background:rgba(0,0,0,.65);color:#fff;padding:6px 10px;border-radius:8px;font:13px system-ui,sans-serif;text-decoration:none">← Назад</a>
+  <div class="hud-container">
+    <header class="top-bar">
+      <div class="hero-badge">
+        <span class="spider-icon">🕷️</span>
+        <div>
+          <h1>ПИТЕР ПАРКЕР</h1>
+          <p id="location-label">Локация: Комната в Куинсе</p>
+        </div>
+      </div>
+
+      <div class="stats-panel" id="game-stats">
+        <div class="stat-box">
+          <span class="stat-label">ОЧКИ</span>
+          <span class="stat-value" id="score-val">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">КОМБО</span>
+          <span class="stat-value combo" id="combo-val">x1</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">ВРЕМЯ</span>
+          <span class="stat-value timer" id="timer-val">30</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="scene-viewport" id="scene">
+      <div class="city-skyline"></div>
+      <div class="rooftop-ledge"></div>
+      <canvas id="game-canvas"></canvas>
+
+      <div class="overlay-card" id="intro-card">
+        <h2>Веб-шутеры откалиброваны</h2>
+        <p>Карен загрузила симуляцию дронов «Старк Индастриз». Готов выйти на крышу и проверить меткость?</p>
+        <button class="btn-primary" id="start-btn">Запустить тренировку на крыше</button>
+      </div>
+
+      <div class="overlay-card hidden" id="result-card">
+        <h2>Тренировка завершена!</h2>
+        <div class="final-score">Итоговый счёт: <span id="final-score-val">0</span></div>
+        <div class="accuracy-info">Точность: <span id="accuracy-val">0%</span> | Макс. комбо: <span id="max-combo-val">x1</span></div>
+        
+        <div class="team-reactions">
+          <div class="reaction-box ned">
+            <strong>🎧 Нед Лидс (Парень в кресле):</strong>
+            <p id="ned-comment">...</p>
+          </div>
+          <div class="reaction-box mj">
+            <strong>📓 Эм-Джей:</strong>
+            <p id="mj-comment">...</p>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="restart-btn">Повторить заход</button>
+      </div>
+    </main>
+
+    <footer class="control-bar">
+      <span id="status-hint">Нажмите кнопку запуска, чтобы выйти на крышу ночного Нью-Йорка.</span>
+    </footer>
+  </div>
+
+  <script src="parker.js"></script>
+</body>
+</html>

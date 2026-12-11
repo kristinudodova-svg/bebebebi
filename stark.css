@@ -1,0 +1,212 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  background: #060911;
+  color: #cceeff;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#viewport {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 42%, #0e1d30 0%, #05080f 85%);
+  overflow: hidden;
+}
+
+svg#scene {
+  width: 100%;
+  height: 100%;
+  max-width: 1600px;
+  max-height: 920px;
+  display: block;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.draggable-holo {
+  cursor: grab;
+  transition: filter 0.2s ease;
+}
+
+.draggable-holo:active {
+  cursor: grabbing;
+}
+
+.draggable-holo:hover {
+  filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.75));
+}
+
+@keyframes pulseReactor {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes floatIdle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.reactor-pulse {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: pulseReactor 2.2s infinite ease-in-out;
+}
+
+.spin-slow {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: spinSlow 24s linear infinite;
+}
+
+.spin-reverse {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: spinReverse 16s linear infinite;
+}
+
+.float-idle {
+  animation: floatIdle 3.8s ease-in-out infinite;
+}
+
+#jarvis-toast {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(6, 22, 38, 0.88);
+  border: 1px solid #00d8ff;
+  box-shadow: 0 0 18px rgba(0, 216, 255, 0.35);
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-size: 13px;
+  letter-spacing: 0.8px;
+  color: #8beeff;
+  text-transform: uppercase;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  z-index: 20;
+  white-space: nowrap;
+}
+
+body.alert-mode #jarvis-toast {
+  border-color: #ff3b3b;
+  color: #ff9a9a;
+  background: rgba(45, 8, 8, 0.92);
+  box-shadow: 0 0 22px rgba(255, 45, 45, 0.55);
+}
+
+body.party-mode #jarvis-toast {
+  border-color: #ffcc33;
+  color: #ffe885;
+  background: rgba(42, 28, 5, 0.92);
+  box-shadow: 0 0 24px rgba(255, 196, 0, 0.6);
+}
+
+#hud-panel {
+  background: linear-gradient(180deg, #091322 0%, #050a14 100%);
+  border-top: 1px solid rgba(0, 216, 255, 0.35);
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 30;
+}
+
+.telemetry {
+  display: flex;
+  gap: 18px;
+  font-size: 12px;
+  font-family: 'Consolas', 'Courier New', monospace;
+}
+
+.telemetry-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.telemetry-label {
+  color: #5b8ca8;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.telemetry-val {
+  color: #00e5ff;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+body.alert-mode .telemetry-val {
+  color: #ff4d4d;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button.hud-btn {
+  background: rgba(0, 175, 225, 0.12);
+  border: 1px solid rgba(0, 216, 255, 0.5);
+  color: #9beeff;
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-transform: uppercase;
+}
+
+button.hud-btn:hover {
+  background: rgba(0, 216, 255, 0.28);
+  box-shadow: 0 0 12px rgba(0, 216, 255, 0.45);
+  color: #fff;
+}
+
+button.hud-btn.danger {
+  border-color: rgba(255, 70, 70, 0.65);
+  color: #ff9c9c;
+  background: rgba(255, 45, 45, 0.14);
+}
+
+button.hud-btn.danger:hover,
+body.alert-mode button.hud-btn.danger {
+  background: rgba(255, 45, 45, 0.45);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(255, 50, 50, 0.6);
+}
+
+.hint-bar {
+  font-size: 11px;
+  color: #5e8aa6;
+}

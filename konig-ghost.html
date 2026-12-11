@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кёниг и Гоуст — Застенчивый &amp; Интроверт</title>
+  <link rel="stylesheet" href="konig-ghost.css">
+</head>
+<body>
+<a href="index.html" style="position:fixed;top:8px;left:8px;z-index:99999;background:rgba(0,0,0,.65);color:#fff;padding:6px 10px;border-radius:8px;font:13px system-ui,sans-serif;text-decoration:none">← Назад</a>
+  <div class="device-frame">
+    <!-- Главный экран с оперативниками -->
+    <div class="stage-card">
+      <div class="stage-headers">
+        <span class="label-konig">КЁНИГ • ЗАСТЕНЧИВЫЙ</span>
+        <span class="label-ghost">ГОУСТ • ИНТРОВЕРТ</span>
+      </div>
+
+      <div class="scene-box" id="scene-box">
+        <div class="center-divider"></div>
+
+        <svg id="operators-svg" viewBox="0 0 420 270" xmlns="http://www.w3.org/2000/svg">
+          <!-- ==================== КЁНИГ (СЛЕВА, ВЫСОКИЙ И МАССИВНЫЙ) ==================== -->
+          <g id="konig-char" class="char-group">
+            <!-- Ноги в штанах хаки -->
+            <path d="M 88 182 L 83 255 L 101 255 L 107 205 L 113 255 L 131 255 L 126 182 Z" fill="#6b644b" stroke="#111" stroke-width="2"/>
+            <!-- Наколенники и ботинки -->
+            <rect x="85" y="216" width="14" height="10" rx="2" fill="#232824" stroke="#111" stroke-width="1.5"/>
+            <rect x="115" y="216" width="14" height="10" rx="2" fill="#232824" stroke="#111" stroke-width="1.5"/>
+            <path d="M 81 253 L 102 253 L 103 264 L 77 264 Z" fill="#181c1a" stroke="#0c0e0d" stroke-width="2"/>
+            <path d="M 112 253 L 133 253 L 137 264 L 111 264 Z" fill="#181c1a" stroke="#0c0e0d" stroke-width="2"/>
+
+            <!-- Ремень с пряжкой -->
+            <rect x="86" y="174" width="42" height="9" rx="2" fill="#222623" stroke="#111" stroke-width="1.5"/>
+            <rect x="101" y="173" width="12" height="11" rx="2" fill="#827a5d" stroke="#111" stroke-width="1.5"/>
+
+            <!-- Широкий торс и разгрузка -->
+            <path d="M 70 112 C 70 100 144 100 144 112 L 132 175 L 82 175 Z" fill="#29302b" stroke="#111" stroke-width="2"/>
+            <rect x="84" y="116" width="46" height="54" rx="5" fill="#363e38" stroke="#111" stroke-width="2"/>
+            <!-- Подсумки и красные патроны -->
+            <rect x="112" y="142" width="15" height="24" rx="2" fill="#5e6b4a" stroke="#111" stroke-width="1.5"/>
+            <rect x="88" y="142" width="9" height="20" rx="2" fill="#464f48" stroke="#111" stroke-width="1.5"/>
+            <rect x="100" y="145" width="3" height="15" fill="#a82c2c"/>
+            <rect x="105" y="145" width="3" height="15" fill="#a82c2c"/>
+
+            <!-- Руки (смущённо сведены перед собой) -->
+            <path d="M 71 114 C 58 126 60 152 74 168 L 84 162 C 74 148 74 130 81 120 Z" fill="#29302b" stroke="#111" stroke-width="2"/>
+            <path d="M 143 114 C 156 126 154 152 140 168 L 130 162 C 140 148 140 130 133 120 Z" fill="#29302b" stroke="#111" stroke-width="2"/>
+            <!-- Перчатки сведены пальцами -->
+            <rect x="80" y="160" width="23" height="12" rx="5" fill="#4e5946" stroke="#111" stroke-width="1.5"/>
+            <rect x="111" y="160" width="23" height="12" rx="5" fill="#4e5946" stroke="#111" stroke-width="1.5"/>
+
+            <!-- Голова: Снайперская вуаль с вертикальными красными полосами и шлем -->
+            <g id="konig-head">
+              <path d="M 76 52 L 138 52 L 144 128 L 128 122 L 114 132 L 107 123 L 98 132 L 84 122 L 70 128 Z" fill="#232824" stroke="#0e110f" stroke-width="2"/>
+              <!-- Вертикальные тёмно-красные полосы на вуали -->
+              <path d="M 92 75 L 89 125 L 95 125 L 97 75 Z" fill="#9c2629"/>
+              <path d="M 117 75 L 116 125 L 122 125 L 123 75 Z" fill="#9c2629"/>
+              <line x1="107" y1="74" x2="107" y2="124" stroke="#111" stroke-width="2"/>
+
+              <!-- Глаза и смущённые брови -->
+              <ellipse cx="95" cy="68" rx="7.5" ry="5.5" fill="#101311"/>
+              <ellipse cx="119" cy="68" rx="7.5" ry="5.5" fill="#101311"/>
+              <ellipse cx="96" cy="68.5" rx="4.5" ry="3" fill="#e8ede9"/>
+              <circle cx="96.5" cy="68.5" r="2" fill="#4e7080"/>
+              <ellipse cx="118" cy="68.5" rx="4.5" ry="3" fill="#e8ede9"/>
+              <circle cx="117.5" cy="68.5" r="2" fill="#4e7080"/>
+              <path d="M 88 63 L 101 59" stroke="#141816" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M 126 63 L 113 59" stroke="#141816" stroke-width="2.5" stroke-linecap="round"/>
+
+              <!-- Румянец смущения -->
+              <g id="konig-blush" opacity="0.65">
+                <ellipse cx="87" cy="79" rx="6.5" ry="3.2" fill="#ff5e78"/>
+                <ellipse cx="127" cy="79" rx="6.5" ry="3.2" fill="#ff5e78"/>
+              </g>
+
+              <!-- Тактический шлем -->
+              <path d="M 75 54 C 75 24 139 24 139 54 Z" fill="#2e3530" stroke="#0e110f" stroke-width="2"/>
+              <path d="M 101 28 L 113 28 L 111 53 L 103 53 Z" fill="#b8a882"/>
+              <rect x="101" y="42" width="12" height="12" rx="2" fill="#1c201d" stroke="#0e110f" stroke-width="1.5"/>
+              <rect x="70" y="48" width="8" height="16" rx="3" fill="#252b27" stroke="#111" stroke-width="1.5"/>
+              <rect x="136" y="48" width="8" height="16" rx="3" fill="#252b27" stroke="#111" stroke-width="1.5"/>
+            </g>
+          </g>
+
+          <!-- ==================== ГОУСТ (СПРАВА, УГРЮМЫЙ ИНТРОВЕРТ) ==================== -->
+          <g id="ghost-char" class="char-group">
+            <!-- Ноги в тёмных тактических штанах -->
+            <path d="M 294 190 L 289 255 L 305 255 L 311 212 L 317 255 L 333 255 L 328 190 Z" fill="#323834" stroke="#111" stroke-width="2"/>
+            <path d="M 287 253 L 306 253 L 307 264 L 284 264 Z" fill="#171a18" stroke="#0c0e0d" stroke-width="2"/>
+            <path d="M 316 253 L 335 253 L 338 264 L 315 264 Z" fill="#171a18" stroke="#0c0e0d" stroke-width="2"/>
+
+            <!-- Ремень -->
+            <rect x="292" y="182" width="38" height="8" rx="2" fill="#1c201e" stroke="#111" stroke-width="1.5"/>
+
+            <!-- Торс с закатанными рукавами -->
+            <path d="M 280 126 C 280 116 342 116 342 126 L 332 183 L 290 183 Z" fill="#2b312d" stroke="#111" stroke-width="2"/>
+            <rect x="293" y="128" width="36" height="48" rx="4" fill="#212623" stroke="#111" stroke-width="1.5"/>
+
+            <!-- Скрещённые руки с татуировками -->
+            <path d="M 280 128 C 270 138 270 154 280 164 L 290 158 C 284 150 284 140 288 133 Z" fill="#2b312d" stroke="#111" stroke-width="2"/>
+            <path d="M 342 128 C 352 138 352 154 342 164 L 332 158 C 338 150 338 140 334 133 Z" fill="#2b312d" stroke="#111" stroke-width="2"/>
+            <rect x="278" y="152" width="66" height="13" rx="6" fill="#d1a084" stroke="#111" stroke-width="2"/>
+            <path d="M 288 155 L 293 163 M 298 155 L 303 163 M 318 155 L 323 163 M 328 155 L 333 163" stroke="#3d2f2a" stroke-width="1.5"/>
+            <rect x="277" y="152" width="12" height="13" rx="3" fill="#1f2421" stroke="#111" stroke-width="1.5"/>
+            <rect x="333" y="152" width="12" height="13" rx="3" fill="#1f2421" stroke="#111" stroke-width="1.5"/>
+
+            <!-- Голова: Балаклава, маска черепа и наушники -->
+            <g id="ghost-head">
+              <path d="M 290 84 C 290 60 332 60 332 84 L 329 120 L 293 120 Z" fill="#1a1e1c" stroke="#0d0f0e" stroke-width="2"/>
+              <rect x="283" y="80" width="8" height="20" rx="3" fill="#525042" stroke="#111" stroke-width="1.5"/>
+              <rect x="331" y="80" width="8" height="20" rx="3" fill="#525042" stroke="#111" stroke-width="1.5"/>
+              <path d="M 334 98 L 321 106" stroke="#111" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Белая маска черепа -->
+              <path d="M 295 80 C 295 70 327 70 327 80 L 326 98 L 320 107 L 302 107 L 296 98 Z" fill="#dfddd6" stroke="#111" stroke-width="1.5"/>
+              <ellipse cx="304" cy="88" rx="5.5" ry="4.5" fill="#151816"/>
+              <ellipse cx="318" cy="88" rx="5.5" ry="4.5" fill="#151816"/>
+              <circle cx="304" cy="88.5" r="1.8" fill="#e8ede9"/>
+              <circle cx="318" cy="88.5" r="1.8" fill="#e8ede9"/>
+              <path d="M 297 83 L 309 86" stroke="#151816" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M 325 83 L 313 86" stroke="#151816" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M 311 92 L 308.5 97 L 313.5 97 Z" fill="#151816"/>
+              <path d="M 303 107 L 303 113 M 307 107 L 307 113 M 311 107 L 311 113 M 315 107 L 315 113 M 319 107 L 319 113" stroke="#dfddd6" stroke-width="1.8" stroke-linecap="round"/>
+            </g>
+          </g>
+        </svg>
+
+        <div id="fx-container"></div>
+      </div>
+
+      <!-- Бейдж и реплика под сценой -->
+      <div class="dialog-area">
+        <div class="dialog-meta">
+          <span class="pill-badge">Застенчивый &amp; Интроверт</span>
+          <span class="squad-label">Легендарный дуэт KorTac &amp; TF-141</span>
+        </div>
+        <p class="dialog-text" id="dialog-text">«П-прости, я слишком сильно тебя сжал?.. Я-я просто очень рад нашей дружбе!»</p>
+      </div>
+    </div>
+
+    <!-- Блок шкал прогресса -->
+    <div class="stats-panel">
+      <div class="stat-item">
+        <div class="stat-head">
+          <span>Доверие Кёнига</span>
+          <span id="val-konig-trust">98%</span>
+        </div>
+        <div class="progress-bg"><div class="progress-bar" id="bar-konig-trust" style="width: 98%"></div></div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-head">
+          <span>Доверие Гоуста</span>
+          <span id="val-ghost-trust">97%</span>
+        </div>
+        <div class="progress-bg"><div class="progress-bar" id="bar-ghost-trust" style="width: 97%"></div></div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-head">
+          <span>Сытость</span>
+          <span id="val-hunger">65%</span>
+        </div>
+        <div class="progress-bg"><div class="progress-bar" id="bar-hunger" style="width: 65%"></div></div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-head">
+          <span>Бодрость</span>
+          <span id="val-energy">95%</span>
+        </div>
+        <div class="progress-bg"><div class="progress-bar" id="bar-energy" style="width: 95%"></div></div>
+      </div>
+    </div>
+
+    <!-- Панель выбора персонажа и действия -->
+    <div class="controls-panel">
+      <div class="segmented-control">
+        <button class="seg-btn active" data-target="konig">Кёниг</button>
+        <button class="seg-btn" data-target="both">Оба</button>
+        <button class="seg-btn" data-target="ghost">Гоуст</button>
+      </div>
+
+      <div class="select-wrapper">
+        <select id="action-select" class="action-dropdown">
+          <option value="pat">Погладить по голове</option>
+          <option value="praise">Похвалить за точность</option>
+          <option value="feed">Угостить шницелем и чаем</option>
+          <option value="charm">Подарить милый брелок</option>
+          <option value="gear">Почистить снаряжение</option>
+          <option value="crowd">Позвать людей в комнату</option>
+        </select>
+      </div>
+
+      <button class="execute-btn" id="btn-execute">♥ Выполнить</button>
+    </div>
+
+    <!-- Нижняя панель звука -->
+    <div class="audio-panel">
+      <span class="audio-title">Музыка базы</span>
+      <div class="audio-right">
+        <label class="switch">
+          <input type="checkbox" id="toggle-music">
+          <span class="slider"></span>
+        </label>
+        <button class="sfx-pill active" id="btn-sfx">🔊 SFX</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Полноэкранная сцена крупного плана (Объятья Кёнига / Предупреждение Гоуста) -->
+  <div class="closeup-modal hidden" id="closeup-modal">
+    <div class="closeup-card" id="closeup-card">
+      <div class="closeup-badge" id="closeup-badge">КРУПНЫЙ ПЛАН</div>
+
+      <!-- Крупный план Кёнига (крепкие дружеские объятья) -->
+      <svg id="closeup-konig-svg" class="closeup-art hidden" viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- Широкие плечи и руки, обнимающие экран -->
+        <path d="M 10 260 C 10 155 310 155 310 260 Z" fill="#29302b" stroke="#111" stroke-width="3"/>
+        <path d="M 22 260 C 18 195 75 180 115 210 L 95 260 Z" fill="#4e5946" stroke="#111" stroke-width="2.5"/>
+        <path d="M 298 260 C 302 195 245 180 205 210 L 225 260 Z" fill="#4e5946" stroke="#111" stroke-width="2.5"/>
+        <!-- Большая голова в вуали и шлеме близко -->
+        <path d="M 96 76 L 224 76 L 236 225 L 200 212 L 160 232 L 120 212 L 84 225 Z" fill="#232824" stroke="#0d0f0e" stroke-width="3"/>
+        <path d="M 130 118 L 124 218 L 138 218 L 141 118 Z" fill="#9c2629"/>
+        <path d="M 180 118 L 179 218 L 193 218 L 191 118 Z" fill="#9c2629"/>
+        <!-- Большие смущённые глаза -->
+        <ellipse cx="136" cy="108" rx="16" ry="12" fill="#101311"/>
+        <ellipse cx="184" cy="108" rx="16" ry="12" fill="#101311"/>
+        <ellipse cx="138" cy="109" rx="10" ry="7" fill="#eef2ef"/>
+        <circle cx="139" cy="109" r="4.5" fill="#4e7080"/>
+        <ellipse cx="182" cy="109" rx="10" ry="7" fill="#eef2ef"/>
+        <circle cx="181" cy="109" r="4.5" fill="#4e7080"/>
+        <!-- Сильный румянец -->
+        <ellipse cx="120" cy="130" rx="16" ry="8" fill="#ff5e78" opacity="0.85"/>
+        <ellipse cx="200" cy="130" rx="16" ry="8" fill="#ff5e78" opacity="0.85"/>
+        <!-- Шлем -->
+        <path d="M 92 80 C 92 22 228 22 228 80 Z" fill="#2e3530" stroke="#0d0f0e" stroke-width="3"/>
+        <path d="M 148 28 L 172 28 L 168 78 L 152 78 Z" fill="#b8a882"/>
+        <rect x="148" y="54" width="24" height="24" rx="4" fill="#1c201d" stroke="#0d0f0e" stroke-width="2"/>
+      </svg>
+
+      <!-- Крупный план Гоуста (суровое предупреждение у стены) -->
+      <svg id="closeup-ghost-svg" class="closeup-art hidden" viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- Тёмный фон стены и плечи Гоуста вплотную -->
+        <path d="M 20 260 C 20 165 300 165 300 260 Z" fill="#252b27" stroke="#111" stroke-width="3"/>
+        <!-- Рука в перчатке, упёртая в стену рядом -->
+        <rect x="235" y="125" width="44" height="65" rx="12" fill="#1f2421" stroke="#0c0e0d" stroke-width="3"/>
+        <!-- Голова в балаклаве и маске черепа крупным планом -->
+        <path d="M 102 74 C 102 18 218 18 218 74 L 212 185 L 108 185 Z" fill="#1a1e1c" stroke="#0c0e0d" stroke-width="3"/>
+        <rect x="86" y="66" width="18" height="48" rx="6" fill="#525042" stroke="#111" stroke-width="2.5"/>
+        <rect x="216" y="66" width="18" height="48" rx="6" fill="#525042" stroke="#111" stroke-width="2.5"/>
+        <!-- Маска черепа -->
+        <path d="M 114 68 C 114 44 206 44 206 68 L 204 118 L 188 140 L 132 140 L 116 118 Z" fill="#dfddd6" stroke="#111" stroke-width="2.5"/>
+        <ellipse cx="138" cy="90" rx="15" ry="12" fill="#151816"/>
+        <ellipse cx="182" cy="90" rx="15" ry="12" fill="#151816"/>
+        <circle cx="138" cy="91" r="4.5" fill="#e8ede9"/>
+        <circle cx="182" cy="91" r="4.5" fill="#e8ede9"/>
+        <!-- Сурово нахмуренные брови -->
+        <path d="M 118 76 L 154 85" stroke="#151816" stroke-width="5" stroke-linecap="round"/>
+        <path d="M 202 76 L 166 85" stroke="#151816" stroke-width="5" stroke-linecap="round"/>
+        <path d="M 160 100 L 153 114 L 167 114 Z" fill="#151816"/>
+        <path d="M 136 140 L 136 156 M 148 140 L 148 158 M 160 140 L 160 158 M 172 140 L 172 158 M 184 140 L 184 156" stroke="#dfddd6" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+
+      <h3 id="closeup-title">Кёниг обнял тебя</h3>
+      <p id="closeup-quote">«П-прости, я слишком сильно тебя сжал?.. Я-я просто очень рад нашей дружбе!»</p>
+      <button class="closeup-close-btn" id="btn-close-closeup">Вернуться в комнату</button>
+    </div>
+  </div>
+
+  <script src="konig-ghost.js"></script>
+</body>
+</html>
