@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Питер Паркер — Тренировка на крыше</title>
+  <title>Питер Паркер — Комната и лаборатория</title>
   <link rel="stylesheet" href="parker.css">
 </head>
 <body>
@@ -11,65 +11,217 @@
   <div class="hud-container">
     <header class="top-bar">
       <div class="hero-badge">
-        <span class="spider-icon">🕷️</span>
+        <span class="spider-icon" id="badge-icon">🕷️</span>
         <div>
           <h1>ПИТЕР ПАРКЕР</h1>
           <p id="location-label">Локация: Комната в Куинсе</p>
         </div>
       </div>
-
-      <div class="stats-panel" id="game-stats">
-        <div class="stat-box">
-          <span class="stat-label">ОЧКИ</span>
-          <span class="stat-value" id="score-val">0</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-label">КОМБО</span>
-          <span class="stat-value combo" id="combo-val">x1</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-label">ВРЕМЯ</span>
-          <span class="stat-value timer" id="timer-val">30</span>
-        </div>
+      <div class="stats-panel">
+        <div class="stat-box"><span class="stat-label">ПАСХАЛКИ</span><span class="stat-value" id="egg-val">0/8</span></div>
+        <div class="stat-box"><span class="stat-label">ПАУТИНА</span><span class="stat-value combo" id="web-val">0</span></div>
       </div>
     </header>
 
+    <nav class="toolbar">
+      <div class="tool-group" id="loc-group">
+        <button class="tool-btn active" data-loc="room">🏠 Комната</button>
+        <button class="tool-btn" data-loc="lab">🔬 Лаборатория Старка</button>
+      </div>
+      <div class="tool-group" id="suit-group">
+        <button class="tool-btn" data-suit="homemade">Самодельный</button>
+        <button class="tool-btn active" data-suit="classic">Обычный</button>
+        <button class="tool-btn" data-suit="stark">От Старка</button>
+      </div>
+      <div class="tool-group">
+        <button class="tool-btn" id="mask-btn">🎭 Снять маску</button>
+        <button class="tool-btn" id="sense-btn">⚡ Паучье чутьё</button>
+      </div>
+    </nav>
+
     <main class="scene-viewport" id="scene">
-      <div class="city-skyline"></div>
-      <div class="rooftop-ledge"></div>
-      <canvas id="game-canvas"></canvas>
+      <svg id="stage" viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="webPat" width="14" height="14" patternUnits="userSpaceOnUse">
+            <path d="M0 0L14 14M14 0L0 14M7 0V14M0 7H14" stroke="rgba(0,0,0,.35)" stroke-width="1" fill="none"/>
+          </pattern>
+          <linearGradient id="roomWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2a4d"/><stop offset="1" stop-color="#2b2f55"/></linearGradient>
+          <linearGradient id="labWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1c2a"/><stop offset="1" stop-color="#12344a"/></linearGradient>
+          <linearGradient id="roomFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a33"/><stop offset="1" stop-color="#3f2b1e"/></linearGradient>
+          <linearGradient id="labFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26394a"/><stop offset="1" stop-color="#101c28"/></linearGradient>
+          <radialGradient id="reactorG"><stop offset="0" stop-color="#ffffff"/><stop offset="0.4" stop-color="#7ff3ff"/><stop offset="1" stop-color="#0b6b88"/></radialGradient>
+        </defs>
 
-      <div class="overlay-card" id="intro-card">
-        <h2>Веб-шутеры откалиброваны</h2>
-        <p>Карен загрузила симуляцию дронов «Старк Индастриз». Готов выйти на крышу и проверить меткость?</p>
-        <button class="btn-primary" id="start-btn">Запустить тренировку на крыше</button>
-      </div>
+        <!-- ============ КОМНАТА В КУИНСЕ ============ -->
+        <g id="env-room">
+          <rect width="900" height="440" fill="url(#roomWall)"/>
+          <rect y="430" width="900" height="70" fill="url(#roomFloor)"/>
+          <line x1="0" y1="430" x2="900" y2="430" stroke="#2a1b12" stroke-width="3"/>
+          <g data-hot="window" class="hot">
+            <rect x="415" y="35" width="140" height="115" rx="4" fill="#0a1226" stroke="#8a93b8" stroke-width="5"/>
+            <circle cx="520" cy="68" r="11" fill="#f2efc4"/>
+            <path d="M420 150V110h14V96h12v24h10V84h16v36h12v-20h14v50z" fill="#16203d"/>
+            <rect x="420" y="102" width="3" height="3" fill="#ffd66b"/><rect x="450" y="112" width="3" height="3" fill="#ffd66b"/><rect x="492" y="100" width="3" height="3" fill="#ffd66b"/>
+            <line x1="485" y1="35" x2="485" y2="150" stroke="#8a93b8" stroke-width="3"/>
+          </g>
+          <g data-hot="shelf" class="hot"><rect x="70" y="172" width="160" height="9" fill="#7d5a3c"/></g>
+          <g data-hot="lego" class="hot">
+            <circle cx="150" cy="140" r="30" fill="#9aa2ad" stroke="#5c636d" stroke-width="2"/>
+            <path d="M120 140H180" stroke="#5c636d" stroke-width="3"/>
+            <circle cx="136" cy="126" r="8" fill="#6f7782"/><circle cx="136" cy="126" r="3" fill="#3c4148"/>
+          </g>
+          <g data-hot="poster" class="hot">
+            <rect x="640" y="55" width="125" height="110" fill="#e9e2c9" stroke="#6b6144" stroke-width="3"/>
+            <text x="702" y="85" text-anchor="middle" font-size="12" font-weight="700" fill="#243a73">МИДТАУНСКАЯ</text>
+            <text x="702" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#243a73">ШКОЛА НАУК</text>
+            <path d="M672 150l8-30 12 12 10-18 10 18 12-12 8 30z" fill="#c2a23a"/>
+          </g>
+          <g data-hot="lamp" class="hot">
+            <rect x="573" y="245" width="6" height="185" fill="#59606f"/>
+            <polygon points="552,210 600,210 590,248 562,248" fill="#ffd66b" opacity=".92"/>
+            <ellipse cx="576" cy="430" rx="22" ry="5" fill="#40454f"/>
+          </g>
+          <g data-hot="pizza" class="hot">
+            <rect x="335" y="436" width="64" height="12" rx="2" fill="#c8a06a" stroke="#8f6b3a" stroke-width="1.5"/>
+            <circle cx="355" cy="442" r="3" fill="#c0392b"/><circle cx="372" cy="442" r="3" fill="#c0392b"/>
+          </g>
+          <g data-hot="backpack" class="hot">
+            <rect x="395" y="395" width="42" height="45" rx="10" fill="#355c7d" stroke="#1d3347" stroke-width="2"/>
+            <rect x="403" y="415" width="26" height="14" rx="3" fill="#2a4660"/>
+          </g>
+        </g>
 
-      <div class="overlay-card hidden" id="result-card">
-        <h2>Тренировка завершена!</h2>
-        <div class="final-score">Итоговый счёт: <span id="final-score-val">0</span></div>
-        <div class="accuracy-info">Точность: <span id="accuracy-val">0%</span> | Макс. комбо: <span id="max-combo-val">x1</span></div>
-        
-        <div class="team-reactions">
-          <div class="reaction-box ned">
-            <strong>🎧 Нед Лидс (Парень в кресле):</strong>
-            <p id="ned-comment">...</p>
-          </div>
-          <div class="reaction-box mj">
-            <strong>📓 Эм-Джей:</strong>
-            <p id="mj-comment">...</p>
-          </div>
-        </div>
+        <!-- ============ ЛАБОРАТОРИЯ СТАРКА ============ -->
+        <g id="env-lab" style="display:none">
+          <rect width="900" height="440" fill="url(#labWall)"/>
+          <g stroke="#1d4a66" stroke-width="2" opacity=".5"><line x1="300" y1="0" x2="300" y2="430"/><line x1="610" y1="0" x2="610" y2="430"/><line x1="0" y1="150" x2="900" y2="150"/></g>
+          <rect y="430" width="900" height="70" fill="url(#labFloor)"/>
+          <line x1="0" y1="430" x2="900" y2="430" stroke="#2f7fa8" stroke-width="2"/>
+          <g data-hot="holo" class="hot">
+            <rect x="385" y="30" width="200" height="115" rx="8" fill="rgba(60,200,255,.12)" stroke="#56aeff" stroke-width="2"/>
+            <text x="485" y="95" text-anchor="middle" font-size="46">🕷️</text>
+            <rect x="400" y="115" width="80" height="5" fill="#56aeff"/><rect x="400" y="126" width="55" height="5" fill="#56aeff" opacity=".6"/>
+          </g>
+          <g data-hot="reactor" class="hot">
+            <circle cx="150" cy="110" r="34" fill="#0b1b27" stroke="#2f7fa8" stroke-width="4"/>
+            <circle cx="150" cy="110" r="22" fill="url(#reactorG)"/>
+          </g>
+          <g data-hot="suitcase" class="hot">
+            <rect x="790" y="110" width="85" height="310" rx="6" fill="rgba(86,174,255,.1)" stroke="#56aeff" stroke-width="3"/>
+            <circle cx="832" cy="160" r="15" fill="#9d1d26"/><rect x="814" y="176" width="36" height="70" rx="10" fill="#c2242c"/>
+            <rect x="816" y="246" width="14" height="90" fill="#14224a"/><rect x="834" y="246" width="14" height="90" fill="#14224a"/>
+            <path d="M832 190l-6 14h12z" fill="#e7b84a"/>
+          </g>
+          <g data-hot="helmet" class="hot">
+            <rect x="548" y="405" width="46" height="25" fill="#2b3f52"/>
+            <path d="M556 405v-28a16 16 0 0 1 32 0v28z" fill="#b82a2a" stroke="#6e1717" stroke-width="2"/>
+            <rect x="562" y="388" width="20" height="9" fill="#ffd66b"/>
+          </g>
+          <g data-hot="toolbox" class="hot">
+            <rect x="335" y="420" width="64" height="26" rx="3" fill="#b83a2d" stroke="#6e221a" stroke-width="2"/>
+            <rect x="358" y="414" width="18" height="8" fill="none" stroke="#6e221a" stroke-width="3"/>
+          </g>
+        </g>
 
-        <button class="btn-primary" id="restart-btn">Повторить заход</button>
-      </div>
+        <!-- ============ НЕД ЗА КОМПЬЮТЕРОМ ============ -->
+        <g id="ned">
+          <rect x="60" y="336" width="200" height="12" fill="#8a6a4a"/>
+          <rect x="70" y="348" width="8" height="82" fill="#6b523a"/><rect x="240" y="348" width="8" height="82" fill="#6b523a"/>
+          <g data-hot="monitor" class="hot">
+            <rect x="100" y="232" width="135" height="90" rx="5" fill="#10151f" stroke="#8a93b8" stroke-width="4"/>
+            <rect x="107" y="239" width="121" height="76" fill="#0d2238" id="screen-bg"/>
+            <text id="screen-text" x="167" y="283" text-anchor="middle" font-size="11" fill="#7ff3ff" font-family="monospace">LEGO.EXE</text>
+            <text id="screen-emoji" x="167" y="305" text-anchor="middle" font-size="16">🧱</text>
+            <rect x="158" y="322" width="18" height="14" fill="#59606f"/>
+          </g>
+          <rect x="132" y="330" width="92" height="6" rx="2" fill="#2a2f3a"/>
+          <rect x="333" y="292" width="12" height="100" rx="5" fill="#5a2d2d"/>
+          <rect x="268" y="372" width="72" height="12" rx="5" fill="#6b3a3a"/>
+          <rect x="296" y="384" width="8" height="46" fill="#40454f"/>
+          <rect x="276" y="384" width="42" height="42" rx="8" fill="#3b4e73"/>
+          <g data-hot="nedBody" class="hot">
+            <rect x="272" y="296" width="58" height="82" rx="14" fill="#3b7a57"/>
+            <line x1="284" y1="312" x2="228" y2="328" stroke="#3b7a57" stroke-width="15" stroke-linecap="round"/>
+            <circle cx="226" cy="329" r="8" fill="#c68a5a"/>
+            <circle cx="301" cy="268" r="28" fill="#c68a5a"/>
+            <path d="M274 262a28 28 0 0 1 56 0c-8-10-44-10-56 0z" fill="#15110f"/>
+            <path d="M270 270a31 31 0 0 1 62 0" fill="none" stroke="#2a2f3a" stroke-width="6"/>
+            <rect x="263" y="262" width="12" height="20" rx="5" fill="#2a2f3a"/><rect x="327" y="262" width="12" height="20" rx="5" fill="#2a2f3a"/>
+            <circle cx="290" cy="271" r="3" fill="#15110f"/><circle cx="306" cy="271" r="3" fill="#15110f"/>
+            <path d="M291 283q8 6 16 0" fill="none" stroke="#6b3a1f" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- ============ МИШЕЛЬ С КНИГОЙ ============ -->
+        <g id="mj">
+          <ellipse cx="702" cy="428" rx="74" ry="26" fill="#6b3b4f"/>
+          <rect x="662" y="402" width="80" height="26" rx="12" fill="#2c3550"/>
+          <g data-hot="mjBody" class="hot">
+            <rect x="670" y="332" width="64" height="76" rx="16" fill="#8a3a45"/>
+            <circle cx="702" cy="298" r="38" fill="#3d2418"/>
+            <circle cx="702" cy="302" r="26" fill="#b9805a"/>
+            <circle cx="692" cy="300" r="2.8" fill="#15110f"/><circle cx="712" cy="300" r="2.8" fill="#15110f"/>
+            <path d="M684 292l12-4M708 288l12 4" stroke="#2a1810" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+          <g data-hot="book" class="hot">
+            <rect x="676" y="316" width="56" height="52" rx="3" fill="#3c6e71" stroke="#1f3b3d" stroke-width="2.5" transform="rotate(-4 704 342)"/>
+            <path d="M704 316v52" stroke="#1f3b3d" stroke-width="2" transform="rotate(-4 704 342)"/>
+            <text id="book-title" x="704" y="344" text-anchor="middle" font-size="7.5" fill="#f3ecd2" transform="rotate(-4 704 342)">ОПАСНЫЕ ЛЮДИ</text>
+            <circle cx="676" cy="360" r="7" fill="#b9805a"/><circle cx="732" cy="357" r="7" fill="#b9805a"/>
+          </g>
+        </g>
+
+        <!-- ============ ПИТЕР ============ -->
+        <g id="peter" transform="translate(485,440)">
+          <ellipse cx="0" cy="2" rx="48" ry="7" fill="rgba(0,0,0,.35)"/>
+          <g data-hot="peter" class="hot">
+            <rect x="-24" y="-112" width="19" height="108" rx="7" data-part="legs"/>
+            <rect x="5" y="-112" width="19" height="108" rx="7" data-part="legs"/>
+            <rect x="-27" y="-14" width="25" height="14" rx="5" fill="#1b1b22"/><rect x="2" y="-14" width="25" height="14" rx="5" fill="#1b1b22"/>
+            <rect x="-34" y="-232" width="68" height="128" rx="16" data-part="body"/>
+            <rect x="-34" y="-232" width="68" height="128" rx="16" fill="url(#webPat)" class="webs"/>
+            <rect x="-24" y="-112" width="19" height="108" rx="7" fill="url(#webPat)" class="webs"/>
+            <rect x="5" y="-112" width="19" height="108" rx="7" fill="url(#webPat)" class="webs"/>
+            <path d="M0 -205l-9 24h18z M-10 -197l-12 6 M10 -197l12 6" data-part="emblem" stroke-width="2.5" stroke-linecap="round"/>
+            <g class="patches"><rect x="-26" y="-150" width="16" height="14" fill="#e9dfc3" opacity=".85" stroke="#6b5e3a" stroke-dasharray="3 2"/><path d="M12 -140l14 4" stroke="#e9dfc3" stroke-width="2" stroke-dasharray="3 2"/></g>
+            <path d="M-34 -222l-20 100" stroke-width="19" stroke-linecap="round" data-part="body" fill="none" transform="translate(-4 0)"/>
+            <path d="M34 -222l20 100" stroke-width="19" stroke-linecap="round" data-part="body" fill="none" transform="translate(4 0)"/>
+            <rect x="-65" y="-130" width="17" height="9" rx="3" fill="#2d2f36" class="wrist"/>
+            <rect x="48" y="-130" width="17" height="9" rx="3" fill="#2d2f36" class="wrist"/>
+            <circle cx="-56" cy="-112" r="9" data-part="body"/><circle cx="57" cy="-112" r="9" data-part="body"/>
+            <g class="glow"><rect x="-65" y="-131" width="17" height="3" fill="#7ff3ff"/><rect x="48" y="-131" width="17" height="3" fill="#7ff3ff"/><rect x="-34" y="-110" width="68" height="3" fill="#e7b84a"/></g>
+            <g id="mask-hand" style="display:none"><path d="M54 -100q10 -16 20 0q-4 10 -10 10q-6 0 -10 -10z" fill="#d3202a" stroke="#6b1016" stroke-width="1.5"/></g>
+            <g id="head" transform="translate(0,-262)">
+              <g id="face-g" style="display:none">
+                <circle r="31" fill="#e3b48f"/>
+                <path d="M-32 -6c-2-30 12-38 32-38s34 8 32 38c-6-14-18-20-32-20s-26 6-32 20z" fill="#4a2f1c"/>
+                <circle cx="-11" cy="2" r="3.2" fill="#2a1a10"/><circle cx="11" cy="2" r="3.2" fill="#2a1a10"/>
+                <path d="M-14 -7l8-2M6 -9l8 2" stroke="#3a2415" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M-9 14q9 7 18 0" fill="none" stroke="#9b5a3a" stroke-width="2.6" stroke-linecap="round"/>
+              </g>
+              <g id="mask-g">
+                <circle r="32" data-part="mask"/>
+                <circle r="32" fill="url(#webPat)" class="webs"/>
+                <g id="lenses">
+                  <path d="M-24 -4q8-14 20-6q-2 14-20 6z" fill="#fff" stroke="#111" stroke-width="2.5" class="lens"/>
+                  <path d="M24 -4q-8-14-20-6q2 14 20 6z" fill="#fff" stroke="#111" stroke-width="2.5" class="lens"/>
+                </g>
+                <g class="goggles"><circle cx="-14" cy="-6" r="11" fill="#9fd4e6" fill-opacity=".55" stroke="#2d2f36" stroke-width="3.5"/><circle cx="14" cy="-6" r="11" fill="#9fd4e6" fill-opacity=".55" stroke="#2d2f36" stroke-width="3.5"/><path d="M-3 -6h6" stroke="#2d2f36" stroke-width="3"/></g>
+                <g class="goldrim"><path d="M-24 -4q8-14 20-6q-2 14-20 6z M24 -4q-8-14-20-6q2 14 20 6z" fill="none" stroke="#e7b84a" stroke-width="2.5"/></g>
+              </g>
+            </g>
+          </g>
+        </g>
+        <g id="web-layer"></g>
+      </svg>
+      <div id="bubble-layer"></div>
+      <div id="egg-banner" class="egg-banner"></div>
     </main>
 
     <footer class="control-bar">
-      <span id="status-hint">Нажмите кнопку запуска, чтобы выйти на крышу ночного Нью-Йорка.</span>
+      <span id="status-hint">Кликай на всё подряд: на Питера, Неда, Мишель, предметы. Клик по пустому месту — Питер выстрелит паутиной.</span>
     </footer>
   </div>
-
   <script src="parker.js"></script>
 </body>
 </html>
