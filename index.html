@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Антон Звёздочкин / Дипломатор — Визуальная новелла</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<a href="../" style="position:fixed;top:8px;left:8px;z-index:99999;background:rgba(0,0,0,.65);color:#fff;padding:6px 10px;border-radius:8px;font:13px system-ui;text-decoration:none">← Все проекты</a>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="title-group">
+        <span class="badge" id="persona-badge">ГРАЖДАНСКИЙ ОБРАЗ</span>
+        <h1 id="persona-name">Антон Эдуардович Звёздочкин</h1>
+      </div>
+
+      <div class="mode-switch" role="group" aria-label="Переключение образа">
+        <button type="button" class="mode-btn active" data-mode="anton" id="btn-anton">
+          Антон
+        </button>
+        <button type="button" class="mode-btn" data-mode="diplomator" id="btn-diplomator">
+          Дипломатор
+        </button>
+      </div>
+    </header>
+
+    <section class="stats-panel" aria-label="Показатели состояния">
+      <div class="stat-item">
+        <div class="stat-header">
+          <span>Привязанность</span>
+          <strong id="val-affection">75%</strong>
+        </div>
+        <div class="stat-track">
+          <div class="stat-fill affection" id="bar-affection" style="width: 75%"></div>
+        </div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-header">
+          <span>Контроль</span>
+          <strong id="val-control">80%</strong>
+        </div>
+        <div class="stat-track">
+          <div class="stat-fill control" id="bar-control" style="width: 80%"></div>
+        </div>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-header">
+          <span>Комфорт</span>
+          <strong id="val-comfort">60%</strong>
+        </div>
+        <div class="stat-track">
+          <div class="stat-fill comfort" id="bar-comfort" style="width: 60%"></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="stage">
+      <div class="scene-meta">
+        <span id="scene-counter">Сцена 1 из 5</span>
+        <span id="scene-location">Прихожая • Идеальный порядок</span>
+      </div>
+
+      <div class="portrait-frame" id="portrait-frame">
+        <canvas id="portrait-canvas" width="420" height="440"></canvas>
+        <div class="emotion-pill" id="emotion-pill">Сдержанный контроль</div>
+      </div>
+
+      <article class="dialogue-card">
+        <p class="narration" id="scene-narration"></p>
+        <blockquote class="speech-box">
+          <span class="speaker-label" id="speaker-label">Антон:</span>
+          <p id="character-speech"></p>
+        </blockquote>
+      </article>
+
+      <section class="choices-section" id="choices-container" aria-label="Варианты ответа">
+      </section>
+
+      <section class="ending-card hidden" id="ending-card">
+        <span class="ending-tag" id="ending-tag">ФИНАЛ</span>
+        <h2 id="ending-title"></h2>
+        <p id="ending-text"></p>
+        <div class="ending-summary" id="ending-summary"></div>
+        <button type="button" class="primary-btn" id="restart-btn">
+          Начать заново (обновить реплики)
+        </button>
+      </section>
+    </main>
+
+    <footer class="controls-bar">
+      <button type="button" class="ghost-btn" id="reroll-btn" title="Перемешать доступные реплики">
+        ↻ Обновить ответы
+      </button>
+      <label class="music-toggle">
+        <input type="checkbox" id="music-toggle" />
+        <span>Классическая музыка</span>
+      </label>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
