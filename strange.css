@@ -227,7 +227,9 @@ body.loc-mirror {
 }
 
 .candle-flame {
-  transform-origin: center bottom;
+  /* для SVG: считаем центр от самого пламени, иначе оно «уезжает» от свечи */
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
   animation: candleFlicker 1.6s ease-in-out infinite;
 }
 

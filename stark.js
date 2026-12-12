@@ -90,6 +90,11 @@ function updateHoloTransform(el) {
 holos.forEach((holo) => {
   holo.addEventListener('pointerdown', (e) => {
     e.stopPropagation();
+    if (e.target.closest && e.target.closest('.holo-switch')) {
+      e.preventDefault();
+      nextHoloView(holo);
+      return;
+    }
     activeHolo = holo;
     holo.setPointerCapture(e.pointerId);
     const pt = getSvgPoint(e);
@@ -142,46 +147,6 @@ holos.forEach((holo) => {
   }, { passive: false });
 });
 
-function toggleAlertMode() {
-  isAlert = !isAlert;
-  isParty = false;
-  document.body.classList.remove('party-mode');
-
-  const alertOverlay = document.getElementById('alertOverlay');
-  const tonyArmLeft = document.getElementById('tony-arm-left');
-  const tonyArmRight = document.getElementById('tony-arm-right');
-  const dummyBot = document.getElementById('dummy-bot');
-  const foamCloud = document.getElementById('foam-cloud');
-
-  if (isAlert) {
-    document.body.classList.add('alert-mode');
-    alertOverlay.setAttribute('opacity', '0.85');
-    statMode.textContent = 'БОЕВАЯ ТРЕВОГА!';
-    statReactor.textContent = 'ФОРСАЖ // 140%';
-    setMessage('ВНИМАНИЕ! ОБНАРУЖЕНА УГРОЗА ПЕРИМЕТРУ! АКТИВАЦИЯ ПРОТОКОЛА ЗАЩИТЫ!');
-    playSound('alarm');
-
-    tonyArmLeft.setAttribute('transform', 'translate(-44, 82) rotate(-32)');
-    tonyArmRight.setAttribute('transform', 'translate(44, 82) rotate(-25)');
-
-    dummyBot.setAttribute('opacity', '1');
-    foamCloud.setAttribute('opacity', '0.92');
-
-    let step = 0;
-    clearInterval(dummyInterval);
-    dummyInterval = setInterval(() => {
-      step++;
-      const offsetX = 1090 + Math.sin(step * 1.4) * 38;
-      const armAngle = Math.sin(step * 2.1) * 18;
-      dummyBot.setAttribute('transform', `translate(${offsetX}, 630) scale(0.95)`);
-      document.getElementById('dummy-arm').setAttribute('transform', `translate(0, -90) rotate(${armAngle})`);
-      foamCloud.setAttribute('opacity', step % 2 === 0 ? '0.95' : '0.6');
-      if (step % 3 === 0) playSound('servo');
-    }, 220);
-  } else {
-    resetAllSystems();
-  }
-}
 
 function pokeTony() {
   playSound('repulsor');
@@ -211,58 +176,8 @@ function clickArcReactor(e) {
   }
 }
 
-function activateHousePartyProtocol() {
-  isAlert = false;
-  isParty = true;
-  document.body.classList.remove('alert-mode');
-  document.body.classList.add('party-mode');
-  clearInterval(dummyInterval);
 
-  statMode.textContent = 'ПРОТОКОЛ «ВЕЧЕРИНКА»';
-  statReactor.textContent = 'ПЕРЕГРУЗКА // 200%';
-  setMessage('ПАСХАЛКА АКТИВИРОВАНА: ПРОТОКОЛ «ДОМАШНЯЯ ВЕЧЕРИНКА» — ВСЕ КОСТЮМЫ В БОЕВОЙ ГОТОВНОСТИ!');
-  playSound('repulsor');
 
-  document.getElementById('bay-light-1').setAttribute('fill', 'rgba(255, 200, 40, 0.35)');
-  document.getElementById('bay-light-2').setAttribute('fill', 'rgba(255, 200, 40, 0.35)');
-  document.getElementById('dummy-bot').setAttribute('opacity', '1');
-  document.getElementById('foam-cloud').setAttribute('opacity', '0.85');
-}
-
-function triggerWorkbenchEasterEgg() {
-  playSound('servo');
-  const dummyBot = document.getElementById('dummy-bot');
-  const foamCloud = document.getElementById('foam-cloud');
-
-  dummyBot.setAttribute('opacity', '1');
-  dummyBot.setAttribute('transform', 'translate(1110, 630) scale(0.92)');
-  foamCloud.setAttribute('opacity', '0.95');
-  setMessage('ПАСХАЛКА НА ВЕРСТАКЕ: Эспрессо-машина задымилась! Дубина немедленно заливает её пеной!');
-
-  setTimeout(() => {
-    if (!isAlert && !isParty) {
-      foamCloud.setAttribute('opacity', '0');
-      dummyBot.setAttribute('opacity', '0.72');
-      dummyBot.setAttribute('transform', 'translate(1155, 630) scale(0.84)');
-    }
-  }, 2600);
-}
-
-function pokeDummy() {
-  playSound('servo');
-  const head = document.getElementById('dummy-head');
-  const foam = document.getElementById('foam-cloud');
-  head.setAttribute('transform', 'translate(0, -115) rotate(-18)');
-  foam.setAttribute('opacity', '0.85');
-  setMessage('ДУБИНА (U-01): *Обиженно жужжит сервоприводами и делает предупредительный пшик пеной*');
-
-  setTimeout(() => {
-    if (!isAlert) {
-      head.setAttribute('transform', 'translate(0, -115) rotate(0)');
-      foam.setAttribute('opacity', '0');
-    }
-  }, 1200);
-}
 
 function inspectSuit(num, desc) {
   playSound('click');
@@ -316,6 +231,7 @@ function resetHolos() {
     el.dataset.y = defaults[id].y;
     el.dataset.scale = defaults[id].s;
     updateHoloTransform(el);
+    setHoloView(el, 0);
   });
 
   const beam = document.getElementById('hand-beam');
@@ -324,21 +240,123 @@ function resetHolos() {
   setMessage('Д.Ж.А.Р.В.И.С.: Позиции и масштаб голограмм сброшены к исходным.');
 }
 
+
+
+/* ---------- Дубина: остаётся на месте, двигается только рука и пена ---------- */
+const DUMMY_HOME = 'translate(1155, 630) scale(0.84)';
+const DUMMY_ARM_HOME = 'translate(0, -90)';
+const DUMMY_HEAD_HOME = 'translate(-68, -38)';
+let dummyTimer = null;
+
+function dummyEls() {
+  return {
+    bot: document.getElementById('dummy-bot'),
+    arm: document.getElementById('dummy-arm'),
+    head: document.getElementById('dummy-head'),
+    foam: document.getElementById('foam-cloud')
+  };
+}
+
+function dummyRest() {
+  const d = dummyEls();
+  clearInterval(dummyInterval);
+  clearTimeout(dummyTimer);
+  d.bot.setAttribute('transform', DUMMY_HOME);
+  d.bot.setAttribute('opacity', '0.92');
+  d.arm.setAttribute('transform', DUMMY_ARM_HOME);
+  d.head.setAttribute('transform', DUMMY_HEAD_HOME);
+  d.foam.setAttribute('opacity', '0');
+}
+
+/* Короткий залп пеной: рука качнётся и вернётся ровно на своё место */
+function dummySpray(ms) {
+  const d = dummyEls();
+  clearTimeout(dummyTimer);
+  d.arm.setAttribute('transform', DUMMY_ARM_HOME + ' rotate(-12)');
+  d.head.setAttribute('transform', DUMMY_HEAD_HOME + ' rotate(-10)');
+  d.foam.setAttribute('opacity', '0.92');
+  dummyTimer = setTimeout(() => {
+    if (!isAlert && !isParty) dummyRest();
+  }, ms);
+}
+
+/* Тревога: Дубина машет рукой и пенит на месте */
+function dummyPanic() {
+  const d = dummyEls();
+  clearInterval(dummyInterval);
+  d.bot.setAttribute('opacity', '1');
+  let step = 0;
+  dummyInterval = setInterval(() => {
+    step++;
+    d.arm.setAttribute('transform', DUMMY_ARM_HOME + ' rotate(' + (Math.sin(step * 1.1) * 16 - 6) + ')');
+    d.head.setAttribute('transform', DUMMY_HEAD_HOME + ' rotate(' + (Math.sin(step * 1.7) * 12) + ')');
+    d.foam.setAttribute('opacity', step % 2 === 0 ? '0.95' : '0.6');
+    if (step % 3 === 0) playSound('servo');
+  }, 220);
+}
+
+function toggleAlertMode() {
+  isAlert = !isAlert;
+  isParty = false;
+  document.body.classList.remove('party-mode');
+
+  const alertOverlay = document.getElementById('alertOverlay');
+  const tonyArmLeft = document.getElementById('tony-arm-left');
+  const tonyArmRight = document.getElementById('tony-arm-right');
+
+  if (isAlert) {
+    document.body.classList.add('alert-mode');
+    alertOverlay.setAttribute('opacity', '0.85');
+    statMode.textContent = 'БОЕВАЯ ТРЕВОГА!';
+    statReactor.textContent = 'ФОРСАЖ // 140%';
+    setMessage('ВНИМАНИЕ! ОБНАРУЖЕНА УГРОЗА ПЕРИМЕТРУ! АКТИВАЦИЯ ПРОТОКОЛА ЗАЩИТЫ!');
+    playSound('alarm');
+    tonyArmLeft.setAttribute('transform', 'translate(-44, 82) rotate(-32)');
+    tonyArmRight.setAttribute('transform', 'translate(44, 82) rotate(-25)');
+    dummyPanic();
+  } else {
+    resetAllSystems();
+  }
+}
+
+function activateHousePartyProtocol() {
+  isAlert = false;
+  isParty = true;
+  document.body.classList.remove('alert-mode');
+  document.body.classList.add('party-mode');
+  clearInterval(dummyInterval);
+
+  statMode.textContent = 'ПРОТОКОЛ «ВЕЧЕРИНКА»';
+  statReactor.textContent = 'ПЕРЕГРУЗКА // 200%';
+  setMessage('ПАСХАЛКА АКТИВИРОВАНА: ПРОТОКОЛ «ДОМАШНЯЯ ВЕЧЕРИНКА» — ВСЕ КОСТЮМЫ В БОЕВОЙ ГОТОВНОСТИ!');
+  playSound('repulsor');
+
+  document.getElementById('bay-light-1').setAttribute('fill', 'rgba(255, 200, 40, 0.35)');
+  document.getElementById('bay-light-2').setAttribute('fill', 'rgba(255, 200, 40, 0.35)');
+  dummyPanic();
+}
+
+function triggerWorkbenchEasterEgg() {
+  playSound('servo');
+  setMessage('Д.Ж.А.Р.В.И.С.: Эспрессо-машина задымилась. Дубина заливает её пеной, сэр.');
+  dummySpray(2600);
+}
+
+function pokeDummy() {
+  playSound('servo');
+  setMessage('Д.Ж.А.Р.В.И.С.: Дубина обиженно жужжит сервоприводами и делает предупредительный «пш».');
+  dummySpray(1300);
+}
+
 function resetAllSystems() {
   isAlert = false;
   isParty = false;
   document.body.classList.remove('alert-mode', 'party-mode');
-  clearInterval(dummyInterval);
 
   document.getElementById('alertOverlay').setAttribute('opacity', '0');
   document.getElementById('tony-arm-left').setAttribute('transform', 'translate(-44, 82)');
   document.getElementById('tony-arm-right').setAttribute('transform', 'translate(44, 82)');
-
-  const dummyBot = document.getElementById('dummy-bot');
-  dummyBot.setAttribute('opacity', '0.72');
-  dummyBot.setAttribute('transform', 'translate(1155, 630) scale(0.84)');
-  document.getElementById('dummy-arm').setAttribute('transform', 'translate(0, -90)');
-  document.getElementById('foam-cloud').setAttribute('opacity', '0');
+  dummyRest();
 
   document.getElementById('bay-light-1').setAttribute('fill', 'rgba(0, 216, 255, 0.09)');
   document.getElementById('bay-light-2').setAttribute('fill', 'rgba(0, 216, 255, 0.09)');
@@ -350,9 +368,46 @@ function resetAllSystems() {
   setMessage('Д.Ж.А.Р.В.И.С.: Все системы мастерской переведены в штатный режим.');
 }
 
+/* ---------- Голограммы: переключение изображений ---------- */
+const HOLO_VIEWS = {
+  'holo-helmet': ['ШЛЕМ MARK-85', 'ШЛЕМ MARK III', 'КАРКАС ШЛЕМА'],
+  'holo-reactor': ['ДУГОВОЙ РЕАКТОР', 'ТЕМПЕРАТУРА ЯДРА', 'НОВЫЙ ЭЛЕМЕНТ'],
+  'holo-telemetry': ['РЕПУЛЬСОРЫ', 'ТЯГА ПО ВРЕМЕНИ', 'РАДАР СИСТЕМ'],
+  'holo-chest': ['КАРКАС БРОНИ', 'ПЕРЧАТКА', 'БОТИНОК']
+};
+
+function setHoloView(holo, index) {
+  const names = HOLO_VIEWS[holo.id];
+  const n = ((index % names.length) + names.length) % names.length;
+  holo.dataset.view = n;
+  holo.querySelectorAll('.holo-view').forEach((v) => {
+    v.style.display = Number(v.dataset.view) === n ? '' : 'none';
+  });
+  const counter = holo.querySelector('.holo-count');
+  if (counter) counter.textContent = '↻ ' + (n + 1) + '/' + names.length;
+  return names[n];
+}
+
+function nextHoloView(holo) {
+  const name = setHoloView(holo, Number(holo.dataset.view || 0) + 1);
+  playSound('click');
+  statHolo.textContent = name;
+  setMessage('Д.Ж.А.Р.В.И.С.: Изображение на голограмме сменено — ' + name + '.');
+}
+
+function cycleHoloImages() {
+  let last = '';
+  document.querySelectorAll('.draggable-holo').forEach((h) => {
+    last = setHoloView(h, Number(h.dataset.view || 0) + 1);
+  });
+  playSound('click');
+  statHolo.textContent = 'ВСЕ ГОЛОГРАММЫ';
+  setMessage('Д.Ж.А.Р.В.И.С.: Изображения на всех голограммах переключены.');
+}
+
 /* EXTRAS-START */
 (function () {
-  var CFG = {"konami": "konami", "eggs": {"konami": ["Я — Железный человек", "Тони снял шлем и поправил волосы. Спецэффекты тут бесплатные.", "🔴"], "ironman": ["Я — Железный человек", "Всё сказано. Занавес.", "🦾"], "jarvis": ["Старый друг", "Джарвис: «К вашим услугам, сэр. Как всегда.»", "🤖"], "friday": ["Пятница на связи", "Пятница: «Босс, вы снова не спали?»", "💬"], "pepper": ["Пеппер Поттс", "Тони: «Пеппер, я не спал. То есть спал. Ну… немного.»", "💍"], "three": ["Три тысячи", "«Люблю тебя три тысячи раз.»", "❤️"], "avengers": ["Общий сбор", "Мстители собираются. Все с кофе.", "🛡️"], "dume": ["Дам-И обиделся", "Дам-И отъехал в угол. Огнетушитель остался при нём.", "🧯"], "coffee": ["Пятая чашка", "Тони: «Это не кофеин. Это топливо для гения.»", "☕"]}, "words": {"ironman": "ironman", "железный человек": "ironman", "jarvis": "jarvis", "джарвис": "jarvis", "friday": "friday", "пятница": "friday", "pepper": "pepper", "пеппер": "pepper", "3000": "three", "avengers": "avengers", "мстители": "avengers"}, "hot": [{"sel": "#tony-stark", "name": "Тони Старк", "lines": ["Не отвлекай меня, я гений.", "Работаю. Это называется «думать». Ты тоже попробуй.", "Где мой кофе? Кто-то тронул кофе.", "Я миллиардер, плейбой, филантроп. И сегодня ещё и сантехник.", "Джарвис, запиши: пункт первый — не доверять роботам с огнетушителями.", "Говорят, мне нужно спать. Это легенда."]}, {"sel": "#arc-reactor-btn", "name": "Дуговой реактор", "lines": ["Не трогай. Он… ну, мне важен.", "Светится. Ласково так. Как кошка.", "Три тысячи ватт заботы.", "Если нажать — реактор мигнёт. Если нажать вдвое — Джарвис вздохнёт."]}, {"sel": "#coffee-machine", "name": "Кофемашина", "lines": ["Кофе — топливо гения.", "Кофемашина шипит. Тони делает вид, что это не относится к нему.", "Осторожно, горячо. И дорого. Очень.", "Капучино «Железный». Без сахара, без совести."], "egg": [5, "coffee"]}, {"sel": "#dummy-bot", "name": "Дам-И", "lines": ["Дам-И жалобно жужжит. Тянет клешню к огнетушителю.", "Дам-И машет клешнёй. Возможно, это приветствие.", "Дам-И перепутал тебя с кофе. Лучше отойти.", "Дам-И: *звук, похожий на тихий всхлип*", "Дам-И уронил отвёртку. Тони это слышит даже из другого корпуса."], "egg": [7, "dume"]}, {"sel": "#suit-bay-1", "name": "Витрина №1", "lines": ["Mark III. Золото и титан. Я в нём ещё красивее.", "Первая «настоящая» броня. Дальше только прогресс.", "Внутри пахнет победой и немножко пылью."]}, {"sel": "#suit-bay-2", "name": "Витрина №2", "lines": ["Серия экспериментальных костюмов. Ничего не включать.", "Если вы это включили, вам придётся его выключить. А потом объяснить Пеппер.", "Этот костюм — моя гордость и моя головная боль."]}, {"sel": "#workbench-group", "name": "Верстак", "lines": ["Тут вечный беспорядок. Это система.", "Если что-то найдётся, это случайность.", "На верстаке лежит гаечный ключ. Он только что лежал в другом месте.", "Здесь родилась большая часть моих идей. И больших проблем."]}, {"sel": "#holo-helmet", "name": "Голограмма шлема", "lines": ["Д.Ж.А.Р.В.И.С.: Шлем в сборке, сэр. Просьба не тыкать пальцем.", "Голограмма мигнула и показала сборку заново.", "Шлем вращается. Если смотреть долго — хочется потрогать."]}, {"sel": "#holo-reactor", "name": "Голограмма реактора", "lines": ["Д.Ж.А.Р.В.И.С.: Реактор стабилен. Вы — нет.", "Показатели в норме. Кроме энтузиазма."]}, {"sel": "#holo-telemetry", "name": "Телеметрия", "lines": ["Д.Ж.А.Р.В.И.С.: Всё идёт по плану. Это настораживает.", "Графики растут. Это либо успех, либо ошибка."]}, {"sel": "#holo-chest", "name": "Нагрудник", "lines": ["Д.Ж.А.Р.В.И.С.: Нагрудник откалиброван, сэр.", "Голограмма нагрудника просит не щекотать."]}, {"sel": "#jarvis-toast", "name": "Д.Ж.А.Р.В.И.С.", "lines": ["Я вам не телеграф.", "Сэр, я всё слышу.", "Не стучите по сообщению, оно не откроется."]}, {"sel": "#scene", "name": "Мастерская", "lines": ["В мастерской Старка всё стоит дороже, чем кажется.", "Тут столько проводов, что можно запутаться в собственных мыслях.", "Лампы мигнули. Это Джарвис подмигнул.", "Кто-то оставил кружку на детали. Кто-то будет наказан."]}]};
+  var CFG = {"konami": "konami", "eggs": {"konami": ["Я — Железный человек", "Тони снял шлем и поправил волосы. Спецэффекты тут бесплатные.", "🔴"], "ironman": ["Я — Железный человек", "Всё сказано. Занавес.", "🦾"], "jarvis": ["Старый друг", "Джарвис: «К вашим услугам, сэр. Как всегда.»", "🤖"], "friday": ["Пятница на связи", "Пятница: «Босс, вы снова не спали?»", "💬"], "pepper": ["Пеппер Поттс", "Тони: «Пеппер, я не спал. То есть спал. Ну… немного.»", "💍"], "three": ["Три тысячи", "«Люблю тебя три тысячи раз.»", "❤️"], "avengers": ["Общий сбор", "Мстители собираются. Все с кофе.", "🛡️"], "dume": ["Дам-И обиделся", "Дам-И отъехал в угол. Огнетушитель остался при нём.", "🧯"], "coffee": ["Пятая чашка", "Тони: «Это не кофеин. Это топливо для гения.»", "☕"]}, "words": {"ironman": "ironman", "железный человек": "ironman", "jarvis": "jarvis", "джарвис": "jarvis", "friday": "friday", "пятница": "friday", "pepper": "pepper", "пеппер": "pepper", "3000": "three", "avengers": "avengers", "мстители": "avengers"}, "hot": [{"sel": "#tony-stark", "name": "Тони Старк", "lines": ["Не отвлекай меня, я гений.", "Работаю. Это называется «думать». Ты тоже попробуй.", "Где мой кофе? Кто-то тронул кофе.", "Я миллиардер, плейбой, филантроп. И сегодня ещё и сантехник.", "Джарвис, запиши: пункт первый — не доверять роботам с огнетушителями.", "Говорят, мне нужно спать. Это легенда."], "who": "#tony-stark"}, {"sel": "#arc-reactor-btn", "name": "Тони Старк", "lines": ["Реактор — это моё сердце. Не буквально. Почти.", "Не тыкай так! Он тёплый и немного обидчивый.", "Три целых две десятых гигаджоуля, и всё это у меня на груди. Мило, да?", "Пять раз быстро — и будет вечеринка. Я ничего не говорил."], "who": "#tony-stark"}, {"sel": "#coffee-machine", "name": "Тони Старк", "lines": ["Эспрессо-ядро. Сложнее реактора и гораздо важнее.", "Если она задымится, виноват будет Дубина. Всегда Дубина.", "Без кофе я не гений, а просто миллиардер.", "Джарвис, ещё один двойной. Нет, тройной."], "egg": [5, "coffee"], "who": "#tony-stark"}, {"sel": "#dummy-bot", "name": "Тони Старк", "lines": ["Дубина! Я просил кофе, а не пенный душ!", "Он у меня с первой версии. Руки кривые, душа золотая.", "Не обижай его. Он обидится и зальёт меня пеной. Опять.", "Дубина, место! Нет, не «пш». Место!", "Лучший сотрудник месяца. Единственный сотрудник, если честно."], "egg": [7, "dume"], "who": "#tony-stark"}, {"sel": "#suit-bay-1", "name": "Тони Старк", "lines": ["Марк III. Мой первый настоящий. Золото — чтобы красиво, титан — чтобы жить.", "Красный, золотой, и пара вмятин от плохих решений.", "Он стоит тут, потому что мне нравится на него смотреть. Не говори Пеппер."], "who": "#tony-stark"}, {"sel": "#suit-bay-2", "name": "Тони Старк", "lines": ["Марк V. Чемоданный. Не такой мощный, зато в самолёт берут.", "Серебристый, потому что на красный закончилась краска. Шучу.", "Складывается в чемодан. Не спрашивай, как я это придумал."], "who": "#tony-stark"}, {"sel": "#workbench-group", "name": "Тони Старк", "lines": ["Верстак. Тут можно потерять отвёртку и пару лет жизни.", "Каждый винтик здесь подписан. Не мной, но подписан.", "Если что-то дымится — это нормально. Если дымится верстак — это Дубина.", "Не двигай ничего. У меня тут хаос, но строго организованный."], "who": "#tony-stark"}, {"sel": "#holo-helmet", "name": "Тони Старк", "lines": ["Шлем Марк-85. Чуть левее. Нет, левее. Джарвис, ты меня слышишь?", "Развернуть, масштабировать, красиво. Вот так.", "Я нарисовал этот шлем за ночь. А потом перерисовал, потому что утром стало стыдно."], "who": "#tony-stark"}, {"sel": "#holo-reactor", "name": "Тони Старк", "lines": ["Схема реактора. Выглядит как украшение, а на деле — электростанция.", "Стабильность девяносто девять и восемь. Остальное — мой характер."], "who": "#tony-stark"}, {"sel": "#holo-telemetry", "name": "Тони Старк", "lines": ["Телеметрия репульсоров. Высокий столбик — это я, когда нервничаю.", "Калибровка активна. Просто не стой на линии огня."], "who": "#tony-stark"}, {"sel": "#holo-chest", "name": "Тони Старк", "lines": ["Каркас брони. Всё держится на упрямстве и титановом сплаве.", "Целостность сто процентов. На бумаге. В жизни пока тестируем."], "who": "#tony-stark"}, {"sel": "#scene", "name": "Тони Старк", "lines": ["Моя мастерская. Здесь пахнет кофе и паяльником. Лучший запах на свете.", "Идеальный порядок. Это шутка, не смейся.", "Если что-то взорвалось — это запланировано.", "Тут всё работает. Кроме Дубины. И меня, до первого кофе."], "who": "#tony-stark"}]};
   var counts = {}, bags = {}, typed = '', kpos = 0, bt, nt;
   var KON = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
   function mode() { return document.body.classList.contains('diplomator-mode') ? 'diplomator' : 'anton'; }
@@ -360,16 +415,22 @@ function resetAllSystems() {
     if (!bags[id] || !bags[id].length) bags[id] = lines.map(function (_, i) { return i; }).sort(function () { return Math.random() - 0.5; });
     return lines[bags[id].pop()];
   }
-  function bubble(name, text, x, y) {
+  function bubble(name, text, x, y, who) {
     var old = document.querySelector('.xb'); if (old) old.remove(); clearTimeout(bt);
-    var b = document.createElement('div'); b.className = 'xb';
+    var b = document.createElement('div'); b.className = 'xb say';
     var n = document.createElement('b'); n.textContent = name; b.appendChild(n); b.appendChild(document.createTextNode(text));
-    var below = y < 90;
-    b.style.left = Math.min(window.innerWidth - 150, Math.max(150, x)) + 'px';
-    b.style.top = (below ? y + 18 : y - 14) + 'px';
-    if (below) b.style.transform = 'translate(-50%, 0)';
-    document.body.appendChild(b);
-    bt = setTimeout(function () { b.style.opacity = 0; setTimeout(function () { b.remove(); }, 400); }, 3800);
+    b.style.visibility = 'hidden'; document.body.appendChild(b);
+    var el = null; try { el = who ? document.querySelector(who) : null; } catch (err) {}
+    var r = el ? el.getBoundingClientRect() : null;
+    if (r && !r.width && !r.height) r = null;
+    var vw = document.documentElement.clientWidth, bw = b.offsetWidth, bh = b.offsetHeight;
+    var cx = r ? r.left + r.width / 2 : x, top = r ? r.top : y;
+    var left = Math.min(vw - bw / 2 - 8, Math.max(bw / 2 + 8, cx));
+    var ty = Math.max(6, top - bh - 14);
+    b.style.left = left + 'px'; b.style.top = ty + 'px';
+    b.style.setProperty('--tail', Math.max(-bw / 2 + 18, Math.min(bw / 2 - 18, cx - left)) + 'px');
+    b.style.visibility = '';
+    bt = setTimeout(function () { b.style.opacity = 0; setTimeout(function () { b.remove(); }, 400); }, 4200);
   }
   function rain(emoji, n) {
     for (var i = 0; i < n; i++) {
@@ -394,7 +455,7 @@ function resetAllSystems() {
       if (!m) continue;
       var c = counts[i] = (counts[i] || 0) + 1;
       var lines = Array.isArray(h.lines) ? h.lines : h.lines[mode()];
-      bubble(h.name, pick(i + (Array.isArray(h.lines) ? '' : mode()), lines), e.clientX, e.clientY);
+      bubble(h.name, pick(i + (Array.isArray(h.lines) ? '' : mode()), lines), e.clientX, e.clientY, typeof h.who === 'object' ? h.who[mode()] : h.who);
       if (h.egg && c === h.egg[0]) egg(h.egg[1]);
       return;
     }

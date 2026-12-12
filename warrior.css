@@ -1,0 +1,122 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body {
+  background: #141518;
+  color: #e3e3e8;
+  font-family: "Google Sans", "Segoe UI", Roboto, system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 16px 10px 28px;
+}
+.back-link { position: fixed; top: 8px; left: 8px; z-index: 99999; background: rgba(0,0,0,.65); color: #fff; padding: 6px 10px; border-radius: 8px; font: 13px system-ui, sans-serif; text-decoration: none; }
+
+.app {
+  width: 100%;
+  max-width: 520px;
+  background: #202226;
+  border-radius: 28px;
+  padding: 12px 12px 14px;
+  align-self: flex-start;
+  margin-top: 28px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.45);
+}
+
+/* ---------- сцена ---------- */
+.scene-card {
+  position: relative;
+  container-type: inline-size;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #0c1228;
+  aspect-ratio: 520 / 372;
+}
+#scene { width: 100%; height: 100%; display: block; }
+.hot { cursor: pointer; }
+
+.pill {
+  position: absolute; top: 3.8%; left: 3.4%;
+  display: inline-flex; align-items: center; gap: 2.2cqw;
+  background: rgba(58,60,66,.92); color: #e8e8ee; border: 0;
+  height: 11.4cqw; padding: 0 3.4cqw 0 3.4cqw; border-radius: 6cqw;
+  font: 500 3.7cqw/1 "Google Sans", "Segoe UI", Roboto, system-ui, sans-serif; cursor: pointer; z-index: 6;
+  transition: background .2s, color .2s;
+}
+.pill .ic { width: 5.4cqw; height: 5.4cqw; }
+.pill .chev { width: 5cqw; height: 5cqw; transition: transform .2s; }
+.pill[aria-expanded="true"] { background: #a8c8fa; color: #0b1c33; }
+.pill[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+.round-btns { position: absolute; top: 3.8%; right: 3.4%; display: flex; gap: 2.4cqw; z-index: 6; }
+.round {
+  width: 11.4cqw; height: 11.4cqw; border-radius: 50%; border: 0;
+  background: rgba(58,60,66,.92); color: #e8e8ee; display: grid; place-items: center; cursor: pointer;
+}
+.round svg { width: 5.6cqw; height: 5.6cqw; }
+
+/* меню «Внешний вид» */
+.look-panel {
+  position: absolute; top: 17%; left: 3.4%; width: 72cqw; z-index: 7;
+  background: #2b2d33; border-radius: 4.4cqw; padding: 3.4cqw 3.6cqw 3.4cqw;
+  box-shadow: 0 8px 28px rgba(0,0,0,.55);
+  transform-origin: top left; animation: lpIn .18s ease-out;
+}
+.look-panel.hidden, .food-panel.hidden { display: none; }
+@keyframes lpIn { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+.lp-label { display: block; color: #aeb1ba; font-size: 3.5cqw; margin: 1cqw 0 1.4cqw 1cqw; }
+.sel-wrap { position: relative; margin-bottom: 2.2cqw; }
+.sel-wrap select {
+  width: 100%; appearance: none; background: #383a41; color: #ececf1; border: 1.5px solid transparent;
+  border-radius: 3cqw; padding: 3.2cqw 8cqw 3.2cqw 3.4cqw; font: 500 4.2cqw/1.2 "Google Sans", "Segoe UI", Roboto, system-ui, sans-serif; cursor: pointer;
+}
+.sel-wrap select:focus { outline: 0; border-color: #a8c8fa; }
+.sel-wrap svg { position: absolute; right: 2.4cqw; top: 50%; width: 6cqw; height: 6cqw; margin-top: -3cqw; pointer-events: none; color: #cfd1d9; }
+.lp-row { display: flex; align-items: center; justify-content: space-between; padding: 1.6cqw 1cqw 0; font-size: 4cqw; color: #e6e7ec; border-top: 1px solid #3a3c43; margin-top: 1.4cqw; }
+.switch { position: relative; width: 11cqw; height: 6.2cqw; display: inline-block; }
+.switch input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 2; }
+.switch .knob { position: absolute; inset: 0; border-radius: 3.2cqw; background: #3a3c43; border: 2px solid #7b7e88; transition: background .2s, border-color .2s; }
+.switch .knob::after { content: ""; position: absolute; top: 50%; left: 1cqw; width: 3.6cqw; height: 3.6cqw; margin-top: -1.8cqw; border-radius: 50%; background: #fff; transition: left .2s, background .2s; }
+.switch input:checked + .knob { background: #a8c8fa; border-color: #a8c8fa; }
+.switch input:checked + .knob::after { left: 5.8cqw; background: #0b1c33; }
+
+/* реплика */
+.bubble {
+  position: absolute; left: 6.6%; top: 36%; width: 34%; z-index: 5;
+  background: rgba(54,56,63,.93); color: #eceef3; border-radius: 6.2cqw;
+  padding: 3.4cqw 4cqw 3.6cqw; font: 400 3.55cqw/1.34 "Google Sans", "Segoe UI", Roboto, system-ui, sans-serif; letter-spacing: .1px;
+  box-shadow: 0 3px 14px rgba(0,0,0,.35);
+  z-index: 8;
+}
+.bubble::after { content: ""; position: absolute; right: -2.6cqw; top: 46%; border: 2.6cqw solid transparent; border-right: 0; border-left: 3cqw solid rgba(54,56,63,.93); transform: translateY(-50%); }
+.bubble.pop { animation: bPop .26s ease-out; }
+@keyframes bPop { from { opacity: .2; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+
+/* ---------- состояние ---------- */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.6%; padding: 18px 10px 14px; border-bottom: 1px solid #34363c; }
+.stat { text-align: center; }
+.s-label { display: block; font-size: clamp(13px, 3.1vw, 16px); color: #c8cbd3; }
+.stat strong { display: block; font: 600 clamp(17px, 4.2vw, 22px)/1.5 "Google Sans", "Segoe UI", Roboto, system-ui, sans-serif; color: #fff; margin: 2px 0 6px; font-variant-numeric: tabular-nums; }
+.track { height: 8px; border-radius: 4px; background: #3b3d44; overflow: hidden; }
+.fill { display: block; height: 100%; border-radius: 4px; transition: width .6s ease; }
+.fill.fed { background: #ffbd6e; } .fill.love { background: #ff9d9b; } .fill.clean { background: #a9d4ff; }
+
+/* ---------- кнопки ---------- */
+.actions { padding-top: 14px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 10px; }
+.act, .food {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  height: 52px; border: 0; border-radius: 26px; background: #34363d; color: #e6e7ec;
+  font: 500 clamp(15px, 3.9vw, 18px)/1 "Google Sans", "Segoe UI", Roboto, system-ui, sans-serif; cursor: pointer; transition: background .18s, color .18s, transform .1s;
+}
+.act svg, .food svg { width: 22px; height: 22px; flex: none; }
+.act .chev { width: 20px; height: 20px; margin-left: -2px; transition: transform .2s; }
+.act:active, .food:active { transform: scale(.96); }
+.act.on, .food.on { background: #a8c8fa; color: #0a1b32; }
+.act:disabled { opacity: .55; }
+.food-panel {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 10px;
+  background: #2a2c32; border-radius: 22px; animation: lpIn .18s ease-out;
+}
+.food { height: 46px; background: #34363d; font-size: clamp(14px, 3.6vw, 17px); }
+
+@media (prefers-reduced-motion: reduce) { .look-panel, .food-panel, .bubble.pop { animation: none; } }

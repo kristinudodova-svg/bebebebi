@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Воительница с клинком — Уход и забота</title>
+<link rel="stylesheet" href="warrior.css">
+<link rel="stylesheet" href="fx.css">
+</head>
+<body>
+<a href="index.html" class="back-link">← Назад</a>
+
+<main class="app">
+  <section class="scene-card" id="scene-card">
+    <svg id="scene" viewBox="0 0 520 372" xmlns="http://www.w3.org/2000/svg" aria-label="Ночная комната воительницы">
+      <defs>
+        <clipPath id="clipL"><ellipse cx="251" cy="190" rx="14" ry="4.4"/></clipPath>
+        <clipPath id="clipR"><ellipse cx="298" cy="188" rx="14" ry="4.4"/></clipPath>
+        <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1733"/><stop offset="1" stop-color="#0a0f20"/></linearGradient>
+        <radialGradient id="vig" cx="50%" cy="45%" r="65%"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+        <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8cfab"/><stop offset="1" stop-color="#e9b48f"/></linearGradient>
+        <linearGradient id="kBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2547"/><stop offset="1" stop-color="#121935"/></linearGradient>
+        <linearGradient id="kMikio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9db3d3"/><stop offset="1" stop-color="#7f97ba"/></linearGradient>
+        <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a2a20"/><stop offset="1" stop-color="#37201a"/></linearGradient>
+      </defs>
+
+      <!-- ФОН: ночная комната -->
+      <rect width="520" height="372" fill="url(#bg)"/>
+      <g stroke="#1b2547" stroke-width="2" opacity=".9"><line x1="14" y1="0" x2="14" y2="372"/><line x1="50" y1="0" x2="50" y2="316"/><line x1="500" y1="0" x2="500" y2="316"/></g>
+      <line x1="0" y1="316" x2="520" y2="316" stroke="#1a2444" stroke-width="2"/>
+      <g id="window" class="hot">
+        <rect x="54" y="86" width="78" height="72" fill="#0f1838" stroke="#2c241f" stroke-width="5"/>
+        <line x1="93" y1="86" x2="93" y2="158" stroke="#2c241f" stroke-width="3"/><line x1="54" y1="122" x2="132" y2="122" stroke="#2c241f" stroke-width="3"/>
+        <path d="M118 108a11 11 0 1 0 6 18a9 9 0 0 1 -6 -18z" fill="#e9e4d4"/>
+      </g>
+      <g id="cabinet" class="hot">
+        <rect x="392" y="228" width="113" height="124" fill="url(#wood)" stroke="#27140f" stroke-width="2"/>
+        <rect x="392" y="224" width="113" height="6" fill="#5b3626"/>
+        <line x1="448" y1="230" x2="448" y2="306" stroke="#24130e" stroke-width="2"/>
+        <line x1="392" y1="306" x2="505" y2="306" stroke="#24130e" stroke-width="2"/>
+        <circle cx="440" cy="268" r="2.4" fill="#7d5340"/><circle cx="457" cy="268" r="2.4" fill="#7d5340"/>
+        <rect x="434" y="326" width="28" height="4" rx="2" fill="#7d5340"/>
+      </g>
+      <g id="sword" class="hot">
+        <rect x="420" y="208" width="3" height="16" fill="#2a1a14"/><rect x="480" y="208" width="3" height="16" fill="#2a1a14"/>
+        <line x1="404" y1="206" x2="500" y2="204" stroke="#c9d0dc" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="478" cy="204" rx="3" ry="5" fill="#ff9a2a"/>
+        <line x1="480" y1="204" x2="500" y2="203" stroke="#2a1f1f" stroke-width="4" stroke-linecap="round"/>
+      </g>
+
+      <!-- ПЕРСОНАЖ -->
+      <g id="hero" class="hot">
+        <!-- задние волосы (распущенная причёска) -->
+        <g id="hair-back-loose" style="display:none">
+          <path d="M226 126 C200 170 204 260 196 350 L232 356 C240 290 242 200 248 140 Z" fill="#0c111f"/>
+          <path d="M318 126 C344 170 340 260 348 350 L312 356 C304 290 302 200 296 140 Z" fill="#0c111f"/>
+          <path d="M214 160 C210 230 208 290 204 340" stroke="#27345e" stroke-width="2" fill="none" opacity=".7"/>
+          <path d="M330 160 C334 230 336 290 340 340" stroke="#27345e" stroke-width="2" fill="none" opacity=".7"/>
+        </g>
+        <!-- пучок -->
+        <g id="hair-bun">
+          <circle cx="272" cy="94" r="25" fill="#0d1222"/>
+          <path d="M254 82 Q272 66 292 82" stroke="#28365f" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M262 70 q4 -10 10 -12 M280 70 q4 -10 12 -8" stroke="#0d1222" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <ellipse cx="272" cy="118" rx="14" ry="4" fill="#1b2442"/>
+        </g>
+
+        <!-- торс: синее кимоно -->
+        <g id="kimono-blue">
+          <path d="M126 372 C126 332 168 302 226 292 L318 292 C376 302 418 332 418 372 Z" fill="url(#kBlue)"/>
+          <path d="M150 336 C176 312 206 300 226 294" stroke="#27345e" stroke-width="2" fill="none" opacity=".8"/>
+          <path d="M394 336 C368 312 338 300 318 294" stroke="#27345e" stroke-width="2" fill="none" opacity=".8"/>
+          <polygon points="246,290 298,290 272,354" fill="#f3f4f8"/>
+          <polygon points="222,288 250,288 288,372 256,372" fill="#27355e" stroke="#32437a" stroke-width="1.5"/>
+          <polygon points="322,288 294,288 256,372 288,372" fill="#1b2548" stroke="#32437a" stroke-width="1.5"/>
+        </g>
+        <!-- торс: кимоно «Микио» -->
+        <g id="kimono-mikio" style="display:none">
+          <path d="M126 372 C126 332 168 302 226 292 L318 292 C376 302 418 332 418 372 Z" fill="url(#kMikio)"/>
+          <polygon points="246,290 298,290 272,330" fill="#10172e"/>
+          <polygon points="220,290 250,288 290,372 254,372" fill="#6f87ad" stroke="#5a7299" stroke-width="1.5"/>
+          <polygon points="324,290 294,288 254,372 290,372" fill="#a9bddb" stroke="#5a7299" stroke-width="1.5"/>
+          <g fill="none" stroke="#f3f6ff" stroke-width="1.6" opacity=".95">
+            <g transform="translate(156,330)"><circle r="7"/><path d="M-4 0h8M0 -4v8M-3 -3l6 6M3 -3l-6 6" stroke-width="1"/></g>
+            <g transform="translate(182,356)"><circle r="7"/><path d="M-4 0h8M0 -4v8M-3 -3l6 6M3 -3l-6 6" stroke-width="1"/></g>
+            <g transform="translate(212,330)"><circle r="7"/><path d="M-4 0h8M0 -4v8M-3 -3l6 6M3 -3l-6 6" stroke-width="1"/></g>
+            <g transform="translate(354,328)"><circle r="7"/><path d="M-4 0h8M0 -4v8M-3 -3l6 6M3 -3l-6 6" stroke-width="1"/></g>
+            <g transform="translate(378,354)"><circle r="7"/><path d="M-4 0h8M0 -4v8M-3 -3l6 6M3 -3l-6 6" stroke-width="1"/></g>
+            <g transform="translate(330,352)"><circle r="7"/><path d="M-4 0h8M0 -4v8M-3 -3l6 6M3 -3l-6 6" stroke-width="1"/></g>
+          </g>
+        </g>
+
+        <!-- шея -->
+        <path d="M260 246 L260 296 Q272 304 286 296 L286 246 Z" fill="#eebb96"/>
+        <!-- шарф (только синее кимоно) -->
+        <g id="scarf">
+          <rect x="243" y="260" width="62" height="13" rx="6.5" fill="#f4f5f9" stroke="#c9ccd8" stroke-width="1"/>
+          <rect x="245" y="271" width="58" height="13" rx="6.5" fill="#eceef4" stroke="#c9ccd8" stroke-width="1"/>
+          <rect x="243" y="282" width="62" height="13" rx="6.5" fill="#f4f5f9" stroke="#c9ccd8" stroke-width="1"/>
+          <path d="M298 274 L378 284 L330 298 L298 290 Z" fill="#fafbff" stroke="#cfd2dd" stroke-width="1"/>
+          <path d="M300 288 L336 296 L330 298 L298 290 Z" fill="#c8ccd8" opacity=".8"/>
+        </g>
+
+        <!-- лицо -->
+        <path d="M226 172 C226 126 250 118 272 118 C296 118 320 126 320 172 C320 214 300 254 272 261 C244 254 226 214 226 172 Z" fill="url(#skin)"/>
+        <path d="M304 140 C316 160 318 200 296 244" stroke="#d9a07e" stroke-width="5" fill="none" opacity=".35" stroke-linecap="round"/>
+        <ellipse cx="243" cy="208" rx="13" ry="8" fill="#ee8a8a" opacity=".55"/>
+        <ellipse cx="303" cy="206" rx="13" ry="8" fill="#ee8a8a" opacity=".55"/>
+
+        <!-- брови (подвижные) -->
+        <g id="brows" stroke="#141827" stroke-width="2.4" fill="none" stroke-linecap="round">
+          <path id="brow-l" d="M236 171 Q250 164 266 171"/>
+          <path id="brow-r" d="M281 169 Q297 163 313 170"/>
+        </g>
+
+        <!-- глаза: варианты -->
+        <g id="eyes-half">
+          <ellipse cx="251" cy="190" rx="14" ry="5" fill="#fbfcff"/><ellipse cx="298" cy="188" rx="14" ry="5" fill="#fbfcff"/>
+          <g clip-path="url(#clipL)"><circle cx="253" cy="192" r="5.4" fill="#5b8fe0"/><circle cx="253" cy="192" r="2.4" fill="#0e1630"/></g>
+          <g clip-path="url(#clipR)"><circle cx="300" cy="190" r="5.4" fill="#5b8fe0"/><circle cx="300" cy="190" r="2.4" fill="#0e1630"/></g>
+          <path d="M235 191 Q251 179 267 190 M283 189 Q299 177 315 188" stroke="#10142a" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+          <path d="M234 190 l-5 -3 M316 187 l5 -3" stroke="#10142a" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g id="eyes-closed" style="display:none"><path d="M236 190 Q251 194 266 190 M283 188 Q299 192 314 188" stroke="#10142a" stroke-width="3.4" fill="none" stroke-linecap="round"/></g>
+        <g id="eyes-happy" style="display:none"><path d="M236 192 Q251 180 266 192 M283 190 Q299 178 314 190" stroke="#10142a" stroke-width="3.6" fill="none" stroke-linecap="round"/></g>
+        <g id="eyes-squint" style="display:none"><path d="M237 183 L265 191 L237 199 M313 181 L285 189 L313 197" stroke="#10142a" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="eyes-wide" style="display:none">
+          <ellipse cx="251" cy="189" rx="13" ry="9" fill="#fff" stroke="#10142a" stroke-width="2.4"/><ellipse cx="298" cy="187" rx="13" ry="9" fill="#fff" stroke="#10142a" stroke-width="2.4"/>
+          <circle cx="252" cy="190" r="6.4" fill="#5b8fe0"/><circle cx="299" cy="188" r="6.4" fill="#5b8fe0"/>
+          <circle cx="252" cy="190" r="3" fill="#0e1630"/><circle cx="299" cy="188" r="3" fill="#0e1630"/>
+          <circle cx="249" cy="186" r="1.8" fill="#fff"/><circle cx="296" cy="184" r="1.8" fill="#fff"/>
+        </g>
+        <g id="eyes-angry" style="display:none">
+          <ellipse cx="251" cy="191" rx="13" ry="4.4" fill="#fbfcff"/><ellipse cx="298" cy="189" rx="13" ry="4.4" fill="#fbfcff"/>
+          <circle cx="251" cy="192" r="4.6" fill="#4d7fd0"/><circle cx="298" cy="190" r="4.6" fill="#4d7fd0"/>
+          <circle cx="251" cy="192" r="2.2" fill="#0e1630"/><circle cx="298" cy="190" r="2.2" fill="#0e1630"/>
+          <path d="M236 187 Q251 183 266 193 M283 193 Q299 183 314 187" stroke="#10142a" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- оранжевые очки -->
+        <g id="glasses" style="display:none">
+          <rect x="231" y="176" width="40" height="27" rx="10" fill="#ff9a2a" fill-opacity=".38" stroke="#e8861c" stroke-width="3"/>
+          <rect x="277" y="174" width="40" height="27" rx="10" fill="#ff9a2a" fill-opacity=".38" stroke="#e8861c" stroke-width="3"/>
+          <path d="M271 186 Q274 183 277 185" stroke="#e8861c" stroke-width="3" fill="none"/>
+          <path d="M231 184 l-8 -4 M317 182 l8 -4" stroke="#e8861c" stroke-width="3" stroke-linecap="round"/>
+          <path d="M238 182 l8 -3 M284 180 l8 -3" stroke="#fff" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+        </g>
+
+        <!-- нос и рот -->
+        <path d="M273 192 L270 214 Q273 218 280 216" stroke="#c98d68" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <g id="mouths">
+          <path id="mouth-neutral" d="M263 236 Q273 240 283 236" stroke="#b4655e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path id="mouth-smile" style="display:none" d="M259 233 Q273 247 287 233" stroke="#b4655e" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path id="mouth-frown" style="display:none" d="M262 240 Q273 231 284 240" stroke="#b4655e" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path id="mouth-wobble" style="display:none" d="M262 238 l5 -3 l5 3 l5 -3 l5 3" stroke="#b4655e" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse id="mouth-o" style="display:none" cx="273" cy="238" rx="6" ry="7.5" fill="#8a3a3a" stroke="#6a2a2a" stroke-width="1.6"/>
+        </g>
+
+        <!-- чёлка -->
+        <path d="M224 172 C218 122 242 94 272 92 C302 94 326 122 320 172 C316 142 298 126 272 124 C246 126 228 142 224 172 Z" fill="#0d1222"/>
+        <path d="M226 168 C226 138 244 122 272 122 C256 134 248 152 246 178 C240 168 232 166 226 168 Z" fill="#0d1222"/>
+        <path d="M318 168 C318 138 300 122 272 122 C290 134 298 152 300 176 C306 166 314 164 318 168 Z" fill="#0d1222"/>
+        <path d="M238 130 Q258 112 272 116 M290 114 Q308 118 314 138" stroke="#2a3963" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <!-- волнистая прядь справа -->
+        <path d="M319 150 C336 172 314 192 328 216 C338 236 324 248 320 262" stroke="#090d19" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M322 156 C336 176 318 194 330 216" stroke="#2a3a66" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>
+        <!-- пряди слева (распущенная причёска) -->
+        <g id="hair-front-loose" style="display:none">
+          <path d="M228 150 C216 196 220 250 214 308" stroke="#090d19" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M226 160 C218 200 222 246 218 296" stroke="#2a3a66" stroke-width="2" fill="none" opacity=".7"/>
+        </g>
+      </g>
+
+      <!-- РАСТУЩИЕ ЭФФЕКТЫ И ИНСТРУМЕНТ -->
+      <g id="fx"></g>
+      <g id="tool" style="display:none">
+        <g id="tool-pos">
+          <circle id="tool-ring" r="29" fill="rgba(36,40,60,.55)" stroke="#e8eefc" stroke-width="1.6" stroke-dasharray="4 3.5"/>
+          <g id="tool-icon"></g>
+        </g>
+      </g>
+      <rect width="520" height="372" fill="url(#vig)" pointer-events="none"/>
+    </svg>
+
+    <!-- верхние кнопки -->
+    <button class="pill" id="look-btn" aria-expanded="false" aria-controls="look-panel">
+      <svg viewBox="0 0 24 24" class="ic"><path fill="currentColor" d="M12 4a2.5 2.5 0 0 0-2.5 2.5h2A.5.5 0 1 1 12 7c-.6 0-1 .4-1 1v1.2L3.3 15A1.8 1.8 0 0 0 4.4 18.3h15.2A1.8 1.8 0 0 0 20.7 15L13 9.2V8.9a2.5 2.5 0 0 0-1-4.9zM6.5 16 12 11.8 17.5 16z"/></svg>
+      <span>Внешний вид</span>
+      <svg viewBox="0 0 24 24" class="chev"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg>
+    </button>
+    <div class="round-btns">
+      <button class="round" id="snd-btn" aria-label="Звук">
+        <svg viewBox="0 0 24 24" id="snd-on"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+        <svg viewBox="0 0 24 24" id="snd-off" style="display:none"><path fill="currentColor" d="M16.5 12a4.5 4.5 0 0 0-2.5-4v2.2l2.5 2.5V12zM19 12a7 7 0 0 1-.6 2.8l1.5 1.5A9 9 0 0 0 21 12a9 9 0 0 0-7-8.8v2.1A7 7 0 0 1 19 12zM4.3 3 3 4.3 7.7 9H3v6h4l5 5v-6.7l4.3 4.3c-.7.5-1.4.9-2.3 1.2v2.1a9 9 0 0 0 3.7-1.8l2 2 1.3-1.3L12 7.3 4.3 3zM12 4 9.9 6.1 12 8.2V4z"/></svg>
+      </button>
+      <button class="round" id="pause-btn" aria-label="Пауза">
+        <svg viewBox="0 0 24 24" id="pause-ic"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        <svg viewBox="0 0 24 24" id="play-ic" style="display:none"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+      </button>
+    </div>
+
+    <!-- меню «Внешний вид» -->
+    <div class="look-panel hidden" id="look-panel" role="dialog" aria-label="Внешний вид">
+      <label class="lp-label" for="hair-sel">Причёска</label>
+      <div class="sel-wrap"><select id="hair-sel"><option value="bun">Пучок</option><option value="loose">Распущенные</option></select><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg></div>
+      <label class="lp-label" for="kimono-sel">Одежда / кимоно</label>
+      <div class="sel-wrap"><select id="kimono-sel"><option value="blue">Синее</option><option value="mikio">Микио</option></select><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg></div>
+      <div class="lp-row"><span>Оранжевые очки</span><label class="switch"><input type="checkbox" id="glasses-chk"><span class="knob"></span></label></div>
+    </div>
+
+    <!-- реплика персонажа -->
+    <div class="bubble" id="bubble"><span id="bubble-text">Клинок требует покоя, как и разум.</span></div>
+  </section>
+
+  <section class="stats" aria-label="Состояние">
+    <div class="stat"><span class="s-label">Сытость</span><strong id="v-fed">73 %</strong><div class="track"><i id="b-fed" class="fill fed" style="width:73%"></i></div></div>
+    <div class="stat"><span class="s-label">Привязанность</span><strong id="v-love">67 %</strong><div class="track"><i id="b-love" class="fill love" style="width:67%"></i></div></div>
+    <div class="stat"><span class="s-label">Чистота</span><strong id="v-clean">81 %</strong><div class="track"><i id="b-clean" class="fill clean" style="width:81%"></i></div></div>
+  </section>
+
+  <section class="actions" aria-label="Действия">
+    <div class="grid">
+      <button class="act" data-act="pet"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.5 3a1.5 1.5 0 0 1 1.5 1.5V10h.5V5.5a1.5 1.5 0 0 1 3 0V10h.5V7.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.5-2.7L3.8 14.8a1.6 1.6 0 0 1 2.4-2.1L8 14.2V6.5a1.5 1.5 0 0 1 3 0V10h.5V4.5A1.5 1.5 0 0 1 12.5 3z"/></svg><span>Погладить</span></button>
+      <button class="act" data-act="food" id="food-btn" aria-expanded="false"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 2v7a2 2 0 0 0 1.5 1.9V22h2V10.9A2 2 0 0 0 12 9V2h-1.5v5H9.3V2H7.8v5H6.5V2zM16 2c-2 1.2-3 3.6-3 6.5 0 1.7.9 2.7 2 3V22h2V2z"/></svg><span>Еда</span><svg viewBox="0 0 24 24" class="chev" id="food-chev"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg></button>
+      <button class="act" data-act="kiss"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5A4.5 4.5 0 0 1 6.5 4c1.7 0 3.4.8 4.5 2.1A5.9 5.9 0 0 1 15.5 4 4.5 4.5 0 0 1 20 8.5c0 3.8-3.4 6.9-8.6 11.5z"/></svg><span>Поцеловать</span></button>
+      <button class="act" data-act="wash"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5S5.5 9.2 5.5 14a6.5 6.5 0 0 0 13 0C18.5 9.2 12 2.5 12 2.5zm-1 14.3a3.3 3.3 0 0 1-2.5-3.1h1.6a1.7 1.7 0 0 0 1.4 1.5z"/></svg><span>Помыть</span></button>
+      <button class="act" data-act="comb"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9.6 7.4A3.5 3.5 0 1 0 6.1 11a3.5 3.5 0 0 0 1.2-.2l2.2 2.2-2.2 2.2a3.5 3.5 0 1 0 1.4 1.4L12 13.4l6.6 6.6H21v-1.2L10.9 8.7a3.5 3.5 0 0 0 .1-.7zM6 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm0 11a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM15 9l6-6h-2.4L13 8.6z"/></svg><span>Расчесать</span></button>
+      <button class="act" data-act="towel"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 3h8l2 4v1H6V7zM4 10h16v3l-1.2 1.2V20H5.2v-5.8L4 13zm3 2v6h10v-6z"/></svg><span>Полотенце</span></button>
+    </div>
+    <div class="food-panel hidden" id="food-panel">
+      <button class="food" data-food="noodles"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 11h18a9 9 0 0 1-18 0zm4-8 2 6H7.6L6 4zM11 3l1 6h-1.5L10 3z"/></svg><span>Лапша</span></button>
+      <button class="food" data-food="matcha"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 3h12v8a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zm12 2h2a2 2 0 0 1 0 6h-2V9h2a0 0 0 0 0 0-2h-2zM4 19h14v2H4z"/></svg><span>Чай матча</span></button>
+      <button class="food" data-food="onigiri"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3c1.5 0 2.5.9 3.2 2.2l5 9A2.5 2.5 0 0 1 18 18H6a2.5 2.5 0 0 1-2.2-3.8l5-9C9.5 3.9 10.500 3 12 3zm-3 11h6v3H9z"/></svg><span>Онигири</span></button>
+      <button class="food" data-food="dango"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a3.200 3.200 0 1 1 0 6.400A3.200 3.200 0 0 1 12 2zm0 6.800a3.200 3.200 0 1 1 0 6.400 3.200 3.200 0 0 1 0-6.400zm0 6.800a3.200 3.200 0 1 1 0 6.400 3.200 3.200 0 0 1 0-6.400z"/></svg><span>Данго</span></button>
+    </div>
+  </section>
+</main>
+
+<script src="fx.js"></script>
+<script src="warrior.js"></script>
+</body>
+</html>

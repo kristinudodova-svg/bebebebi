@@ -556,7 +556,7 @@ resizeCanvas();
 
 /* EXTRAS-START */
 (function () {
-  var CFG = {"konami": "konami", "eggs": {"konami": ["Окно в Европу", "Пётр прорубил окно в Европу. Алексашка немедленно предложил его застеклить.", "🪟"], "poltava": ["Полтава", "Победа! Шведы так и не поняли, что случилось.", "⚔️"], "narva": ["Нарва", "Урок усвоен. Теперь будем учиться как следует.", "📖"], "pie": ["Пирожок", "Алексашка достал пирожок: «С капустой, государь!»", "🥟"], "chest": ["Тихий сундук", "Сундук пуст? Нет. Он просто тихий.", "💰"], "beard": ["Бородобритие", "Алексашка уже несёт бритву. Все прячутся.", "✂️"], "ship": ["Потешный флот", "Бот дедушки русского флота выплыл из ниоткуда.", "⛵"]}, "words": {"полтава": "poltava", "нарва": "narva", "пирожок": "pie", "борода": "beard", "флот": "ship", "poltava": "poltava"}, "hot": [{"sel": "#peter-unit", "name": "Пётр I", "lines": ["Государь изволит чертить!", "Бороды брить! Чертежи чертить!", "Рост у меня два метра — потолок тесен.", "Алексашка, где казна? Только честно.", "Парусник — это не лодка, это судьба.", "Окно в Европу прорубим. Сначала чертёж, потом топор."], "egg": [12, "ship"]}, {"sel": "#menshikov-unit", "name": "Алексашка", "lines": ["Ничего не брал, мой государь!", "Я просто проверял замок. Руками.", "Пирожки продам — в казну внесу.", "Кто сказал «воришка»? Я — управляющий!", "Ну да, рука сама тянулась. Но я её отдёрнул. Почти.", "Ваше величество, зачем так громко? Я же рядом."], "egg": [5, "pie"]}, {"sel": "#chest-unit", "name": "Казна", "lines": ["Сундук гремит: монеты пока на месте.", "Казна в безопасности. Пока Алексашка не смотрит.", "Внутри — на ремонт кораблей, на жалованье, на пирожки.", "Замок звякнул. Кто-то опять пробовал открыть."], "egg": [7, "chest"]}, {"sel": "#stealing-arm", "name": "Рука", "lines": ["Рука дёрнулась обратно.", "Это ничья рука. Мы не знакомы.", "Из рукава вытянулась ещё одна — она пока не опознана."]}, {"sel": "#treasury-val", "name": "Казна", "lines": ["Цифра дрожит. Государь тоже.", "Если казна пустеет — чертёж не поможет."]}, {"sel": "#salary-val", "name": "Жалованье", "lines": ["Жалованье чертёжнику. Скромно, но честно.", "Выплаты по средам. Если казна цела."]}, {"sel": "#thefts-val", "name": "Кражи", "lines": ["Алексашка ведёт учёт. Но не своих.", "Каждая кража — это урок бдительности."]}, {"sel": "#completed-val", "name": "Чертежи", "lines": ["Каждый чертёж — шаг к флоту.", "Академия гордится. Но осторожно: Алексашка тоже."]}, {"sel": "#bp-title", "name": "Чертёж", "lines": ["Это не рисунок. Это инструкция для корабельных мастеров.", "Название чертежа звучит величественно. Нарисовать его — ещё величественнее."]}, {"sel": "#dialogue-text,#speaker-label", "name": "Диалог", "lines": ["Лучше слушать, чем махать руками.", "Диалог без доверия — это допрос."]}]};
+  var CFG = {"konami": "konami", "eggs": {"konami": ["Окно в Европу", "Пётр прорубил окно в Европу. Алексашка немедленно предложил его застеклить.", "🪟"], "poltava": ["Полтава", "Победа! Шведы так и не поняли, что случилось.", "⚔️"], "narva": ["Нарва", "Урок усвоен. Теперь будем учиться как следует.", "📖"], "pie": ["Пирожок", "Алексашка достал пирожок: «С капустой, государь!»", "🥟"], "chest": ["Тихий сундук", "Сундук пуст? Нет. Он просто тихий.", "💰"], "beard": ["Бородобритие", "Алексашка уже несёт бритву. Все прячутся.", "✂️"], "ship": ["Потешный флот", "Бот дедушки русского флота выплыл из ниоткуда.", "⛵"]}, "words": {"полтава": "poltava", "нарва": "narva", "пирожок": "pie", "борода": "beard", "флот": "ship", "poltava": "poltava"}, "hot": [{"sel": "#peter-unit", "name": "Пётр I", "lines": ["Государь изволит чертить!", "Бороды брить! Чертежи чертить!", "Рост у меня два метра — потолок тесен.", "Алексашка, где казна? Только честно.", "Парусник — это не лодка, это судьба.", "Арбуз — лучший отдых государя. Только Алексашке не показывай.", "Окно в Европу прорубим. Сначала чертёж, потом топор."], "egg": [12, "ship"], "who": "#peter-unit"}, {"sel": "#menshikov-unit", "name": "Алексашка", "lines": ["Ничего не брал, мой государь!", "Я просто проверял замок. Руками.", "Пирожки продам — в казну внесу.", "Кто сказал «воришка»? Я — управляющий!", "Ну да, рука сама тянулась. Но я её отдёрнул. Почти.", "Ваше величество, зачем так громко? Я же рядом."], "egg": [5, "pie"], "who": "#menshikov-unit"}, {"sel": "#chest-unit", "name": "Пётр I", "lines": ["Казна гремит? Значит, на месте. Алексашка, руки на виду!", "Сундук мой, замок мой, и ключ у меня. Вроде.", "Тут деньги на корабли, жалованье и пирожки. Последнее — Алексашке.", "Кто опять пробовал замок? Я слышу, он звякнул!"], "egg": [7, "chest"], "who": "#peter-unit"}, {"sel": "#stealing-arm", "name": "Алексашка", "lines": ["Это не моя рука! Мы не знакомы!", "Она сама потянулась. Я её отдёрнул. Почти.", "Рука? Какая рука? Государь, вам показалось."], "who": "#menshikov-unit"}, {"sel": "#treasury-val", "name": "Пётр I", "lines": ["Цифра дрожит. Я тоже.", "Пустеет казна — чертёж не поможет!"], "who": "#peter-unit"}, {"sel": "#salary-val", "name": "Алексашка", "lines": ["Жалованье чертёжнику. Скромно, но честно. Я бы добавил — из казны.", "Выплаты по средам. Если казна цела. Я не при чём!"], "who": "#menshikov-unit"}, {"sel": "#thefts-val", "name": "Алексашка", "lines": ["Это кражи? Это «непредвиденные перемещения».", "Я веду учёт. Только не своих перемещений."], "who": "#menshikov-unit"}, {"sel": "#completed-val", "name": "Пётр I", "lines": ["Каждый чертёж — шаг к флоту!", "Академия гордится! А Алексашка гордится меньше, он ждёт пирог."], "who": "#peter-unit"}, {"sel": "#bp-title", "name": "Пётр I", "lines": ["Это не рисунок. Это инструкция для корабельных мастеров!", "Название величественное. Чертить его — ещё величественнее."], "who": "#peter-unit"}, {"sel": "#dialogue-text,#speaker-label", "name": "Пётр I", "lines": ["Лучше слушать, чем махать руками.", "Диалог без доверия — это допрос. А допросы я люблю по средам."], "who": "#peter-unit"}]};
   var counts = {}, bags = {}, typed = '', kpos = 0, bt, nt;
   var KON = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
   function mode() { return document.body.classList.contains('diplomator-mode') ? 'diplomator' : 'anton'; }
@@ -564,16 +564,22 @@ resizeCanvas();
     if (!bags[id] || !bags[id].length) bags[id] = lines.map(function (_, i) { return i; }).sort(function () { return Math.random() - 0.5; });
     return lines[bags[id].pop()];
   }
-  function bubble(name, text, x, y) {
+  function bubble(name, text, x, y, who) {
     var old = document.querySelector('.xb'); if (old) old.remove(); clearTimeout(bt);
-    var b = document.createElement('div'); b.className = 'xb';
+    var b = document.createElement('div'); b.className = 'xb say';
     var n = document.createElement('b'); n.textContent = name; b.appendChild(n); b.appendChild(document.createTextNode(text));
-    var below = y < 90;
-    b.style.left = Math.min(window.innerWidth - 150, Math.max(150, x)) + 'px';
-    b.style.top = (below ? y + 18 : y - 14) + 'px';
-    if (below) b.style.transform = 'translate(-50%, 0)';
-    document.body.appendChild(b);
-    bt = setTimeout(function () { b.style.opacity = 0; setTimeout(function () { b.remove(); }, 400); }, 3800);
+    b.style.visibility = 'hidden'; document.body.appendChild(b);
+    var el = null; try { el = who ? document.querySelector(who) : null; } catch (err) {}
+    var r = el ? el.getBoundingClientRect() : null;
+    if (r && !r.width && !r.height) r = null;
+    var vw = document.documentElement.clientWidth, bw = b.offsetWidth, bh = b.offsetHeight;
+    var cx = r ? r.left + r.width / 2 : x, top = r ? r.top : y;
+    var left = Math.min(vw - bw / 2 - 8, Math.max(bw / 2 + 8, cx));
+    var ty = Math.max(6, top - bh - 14);
+    b.style.left = left + 'px'; b.style.top = ty + 'px';
+    b.style.setProperty('--tail', Math.max(-bw / 2 + 18, Math.min(bw / 2 - 18, cx - left)) + 'px');
+    b.style.visibility = '';
+    bt = setTimeout(function () { b.style.opacity = 0; setTimeout(function () { b.remove(); }, 400); }, 4200);
   }
   function rain(emoji, n) {
     for (var i = 0; i < n; i++) {
@@ -598,7 +604,7 @@ resizeCanvas();
       if (!m) continue;
       var c = counts[i] = (counts[i] || 0) + 1;
       var lines = Array.isArray(h.lines) ? h.lines : h.lines[mode()];
-      bubble(h.name, pick(i + (Array.isArray(h.lines) ? '' : mode()), lines), e.clientX, e.clientY);
+      bubble(h.name, pick(i + (Array.isArray(h.lines) ? '' : mode()), lines), e.clientX, e.clientY, typeof h.who === 'object' ? h.who[mode()] : h.who);
       if (h.egg && c === h.egg[0]) egg(h.egg[1]);
       return;
     }

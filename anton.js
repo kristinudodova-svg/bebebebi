@@ -330,212 +330,349 @@ function pickChoicesForScene(scene) {
   return shuffle(scene.pool).slice(0, 3);
 }
 
+/* ---------- Портрет: мультяшный образ по фото-образцам + мимика реакций ---------- */
+const PORTRAIT = { mood: 'neutral', blink: false };
+
+const MOODS = {
+  neutral:   { by: 0, tilt: 0, brL: 0, eye: 1, look: 0, mouth: 'flat', blush: 0 },
+  warm:      { by: -1, tilt: -2, eye: 0.82, look: 0, mouth: 'smile', blush: 0.7 },
+  flustered: { by: -5, tilt: -5, eye: 1.15, look: -1, mouth: 'wobble', blush: 1, sweat: true },
+  stern:     { by: 3, tilt: 7, eye: 0.78, look: 0, mouth: 'frown', blush: 0, vein: true },
+  thinking:  { by: -2, tilt: 0, brL: -6, eye: 0.9, look: 1, mouth: 'side', blush: 0, thought: true },
+  amused:    { by: -2, tilt: -1, eye: 0.78, look: 0.5, mouth: 'smirk', blush: 0.15 },
+  alarmed:   { by: -7, tilt: -4, eye: 1.28, look: 0, mouth: 'o', blush: 0, sweat: true },
+  impressed: { by: -4, tilt: -3, eye: 1.1, look: 0, mouth: 'smallsmile', blush: 0.3, sparkle: true }
+};
+
 function drawPortrait() {
   const ctx = els.canvas.getContext("2d");
-  const w = els.canvas.width;
-  const h = els.canvas.height;
-  ctx.clearRect(0, 0, w, h);
+  const W = els.canvas.width;
+  const H = els.canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
 
   const isDiplo = state.mode === "diplomator";
+  const m = Object.assign({}, MOODS.neutral, MOODS[PORTRAIT.mood] || {});
+  if (PORTRAIT.mood === "neutral" && isDiplo) m.mouth = "smirk";
+  const OUT = "#2e1b12";
+  const SKIN = "#f2c8a4";
+  const SKIN_SH = "#dca883";
 
-  // Плечи и пиджак
-  ctx.fillStyle = "#48494e";
-  ctx.beginPath();
-  ctx.moveTo(75, 440);
-  ctx.quadraticCurveTo(90, 325, 165, 315);
-  ctx.lineTo(255, 315);
-  ctx.quadraticCurveTo(330, 325, 345, 440);
-  ctx.closePath();
-  ctx.fill();
-
-  // Водолазка / футболка
-  ctx.fillStyle = isDiplo ? "#342a2c" : "#563232";
-  ctx.beginPath();
-  ctx.moveTo(165, 315);
-  ctx.lineTo(255, 315);
-  ctx.lineTo(240, 440);
-  ctx.lineTo(180, 440);
-  ctx.closePath();
-  ctx.fill();
-
-  // Перевёрнутый треугольник у Антона
-  if (!isDiplo) {
-    ctx.fillStyle = "#c93b3b";
+  const poly = (pts, fill, stroke, lw) => {
     ctx.beginPath();
-    ctx.moveTo(190, 365);
-    ctx.lineTo(230, 365);
-    ctx.lineTo(210, 405);
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
     ctx.closePath();
-    ctx.fill();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 3; ctx.stroke(); }
+  };
+
+  // ---- Плащ за спиной (Дипломатор) ----
+  if (isDiplo) {
+    ctx.fillStyle = "#7d1f25";
+    ctx.strokeStyle = OUT; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(40, 440); ctx.quadraticCurveTo(48, 292, 126, 262);
+    ctx.lineTo(294, 262); ctx.quadraticCurveTo(372, 292, 380, 440);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
   }
 
-  // Воротник плаща Дипломатора или лацканы Антона
-  if (isDiplo) {
-    ctx.fillStyle = "#c93838";
-    ctx.beginPath();
-    ctx.moveTo(168, 325);
-    ctx.lineTo(128, 282);
-    ctx.lineTo(156, 355);
-    ctx.closePath();
-    ctx.fill();
+  // ---- Плечи и одежда ----
+  ctx.fillStyle = isDiplo ? "#b13632" : "#4b4c53";
+  ctx.strokeStyle = OUT; ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(70, 440); ctx.quadraticCurveTo(84, 322, 162, 306);
+  ctx.lineTo(258, 306); ctx.quadraticCurveTo(336, 322, 350, 440);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
 
-    ctx.beginPath();
-    ctx.moveTo(252, 325);
-    ctx.lineTo(292, 282);
-    ctx.lineTo(264, 355);
-    ctx.closePath();
-    ctx.fill();
+  if (isDiplo) {
+    // узор на камзоле: золотые «лепестки»
+    ctx.fillStyle = "rgba(255, 214, 140, 0.55)";
+    [[110, 380], [150, 410], [96, 420], [310, 380], [270, 412], [326, 424], [128, 346], [294, 346]].forEach(([x, y]) => {
+      ctx.beginPath(); ctx.ellipse(x, y, 9, 5, 0.6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x + 8, y - 6, 5, 3, -0.5, 0, Math.PI * 2); ctx.fill();
+    });
+    // тёмный подклад
+    poly([[172, 306], [248, 306], [236, 440], [184, 440]], "#2b1a1d", OUT, 3);
+    // золотые пуговицы
+    ctx.fillStyle = "#e3b23c";
+    [340, 372, 404].forEach((y) => { ctx.beginPath(); ctx.arc(210, y, 5, 0, Math.PI * 2); ctx.fill(); });
   } else {
-    ctx.strokeStyle = "#2b2c30";
-    ctx.lineWidth = 3;
+    // рубашка и красный треугольник
+    poly([[170, 306], [250, 306], [238, 440], [182, 440]], "#6a3032", OUT, 3);
+    poly([[190, 352], [230, 352], [210, 392]], "#d04040", OUT, 2.5);
+    // лацканы пиджака
+    ctx.strokeStyle = "#2e2f34"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(164, 308); ctx.lineTo(186, 400); ctx.moveTo(256, 308); ctx.lineTo(234, 400); ctx.stroke();
+  }
+
+  // ---- Шея ----
+  ctx.fillStyle = SKIN;
+  ctx.strokeStyle = OUT; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(184, 262); ctx.lineTo(184, 316); ctx.quadraticCurveTo(210, 330, 236, 316); ctx.lineTo(236, 262); ctx.closePath();
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "rgba(120, 70, 40, 0.22)";
+  ctx.beginPath(); ctx.ellipse(210, 282, 30, 14, 0, 0, Math.PI * 2); ctx.fill();
+
+  // ---- Высокий воротник Дипломатора ----
+  if (isDiplo) {
+    poly([[164, 314], [124, 236], [184, 280], [186, 330]], "#c4302c", OUT, 3);
+    poly([[256, 314], [296, 236], [236, 280], [234, 330]], "#c4302c", OUT, 3);
+    ctx.strokeStyle = "#e3b23c"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(128, 244); ctx.lineTo(166, 308); ctx.moveTo(292, 244); ctx.lineTo(254, 308); ctx.stroke();
+  }
+
+  // ---- Задние пряди волос ----
+  ctx.fillStyle = "#5e3823";
+  ctx.beginPath();
+  ctx.moveTo(142, 190); ctx.quadraticCurveTo(128, 230, 150, 252); ctx.lineTo(160, 210); ctx.closePath(); ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(278, 190); ctx.quadraticCurveTo(292, 230, 270, 252); ctx.lineTo(260, 210); ctx.closePath(); ctx.fill();
+
+  // ---- Уши ----
+  ctx.fillStyle = SKIN; ctx.strokeStyle = OUT; ctx.lineWidth = 3;
+  [[144, 204, -0.15], [276, 204, 0.15]].forEach(([x, y, r]) => {
+    ctx.beginPath(); ctx.ellipse(x, y, 11, 20, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  });
+
+  // ---- Лицо ----
+  const fg = ctx.createLinearGradient(146, 100, 274, 290);
+  fg.addColorStop(0, "#f7d3b0"); fg.addColorStop(1, SKIN_SH);
+  ctx.fillStyle = fg; ctx.strokeStyle = OUT; ctx.lineWidth = 3.5;
+  ctx.beginPath();
+  ctx.moveTo(146, 160);
+  ctx.bezierCurveTo(144, 224, 170, 268, 210, 288);
+  ctx.bezierCurveTo(250, 268, 276, 224, 274, 160);
+  ctx.bezierCurveTo(272, 112, 246, 96, 210, 96);
+  ctx.bezierCurveTo(174, 96, 148, 112, 146, 160);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  // ---- Румянец ----
+  if (m.blush > 0) {
+    ctx.fillStyle = "rgba(232, 92, 104, " + (0.38 * m.blush) + ")";
+    ctx.beginPath(); ctx.ellipse(172, 238, 17, 9, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(248, 238, 17, 9, 0, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // ---- Красная маска (Дипломатор) ----
+  if (isDiplo) {
+    ctx.fillStyle = "#cd3430"; ctx.strokeStyle = OUT; ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(165, 315);
-    ctx.lineTo(185, 395);
-    ctx.moveTo(255, 315);
-    ctx.lineTo(235, 395);
+    ctx.moveTo(146, 176); ctx.quadraticCurveTo(168, 160, 210, 168); ctx.quadraticCurveTo(252, 160, 274, 176);
+    ctx.quadraticCurveTo(280, 204, 252, 220); ctx.quadraticCurveTo(232, 226, 222, 212);
+    ctx.quadraticCurveTo(210, 206, 198, 212); ctx.quadraticCurveTo(188, 226, 168, 220);
+    ctx.quadraticCurveTo(140, 204, 146, 176);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = "rgba(255, 170, 150, 0.5)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(156, 178); ctx.quadraticCurveTo(180, 168, 204, 172); ctx.stroke();
+  }
+
+  // ---- Глаза ----
+  const eyeY = 196;
+  const open = PORTRAIT.blink ? 0.08 : m.eye;
+  [[182, -1], [238, 1]].forEach(([cx]) => {
+    const ry = 11 * open;
+    ctx.fillStyle = "#fffaf0"; ctx.strokeStyle = OUT; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.ellipse(cx, eyeY, 16, Math.max(1.5, ry), 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    if (open > 0.3) {
+      const ix = cx + m.look * 4;
+      ctx.save();
+      ctx.beginPath(); ctx.ellipse(cx, eyeY, 16, ry, 0, 0, Math.PI * 2); ctx.clip();
+      ctx.fillStyle = "#e29b1e"; ctx.beginPath(); ctx.arc(ix, eyeY, 8.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#b8700f"; ctx.beginPath(); ctx.arc(ix, eyeY + 2, 6, 0, Math.PI); ctx.fill();
+      ctx.fillStyle = "#1b120d"; ctx.beginPath(); ctx.arc(ix, eyeY, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(ix - 3, eyeY - 3.5, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    // верхнее веко — толстая линия
+    ctx.strokeStyle = OUT; ctx.lineWidth = 3.4;
+    ctx.beginPath(); ctx.ellipse(cx, eyeY, 16, Math.max(1.5, ry), 0, Math.PI * 1.06, Math.PI * 1.94); ctx.stroke();
+  });
+
+  // ---- Брови ----
+  ctx.strokeStyle = isDiplo ? "#4a1a16" : "#4b2c1c";
+  ctx.lineWidth = 6;
+  const bL = (m.brL || 0) + m.by;
+  const bR = m.by;
+  ctx.beginPath();
+  ctx.moveTo(158, 166 + bL); ctx.quadraticCurveTo(178, 156 + bL, 202, 162 + bL + m.tilt); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(218, 162 + bR + m.tilt); ctx.quadraticCurveTo(242, 156 + bR, 262, 166 + bR); ctx.stroke();
+
+  // ---- Нос ----
+  ctx.strokeStyle = "#8b5a3a"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(208, 218); ctx.quadraticCurveTo(203, 232, 213, 234); ctx.stroke();
+
+  // ---- Рот ----
+  ctx.strokeStyle = OUT; ctx.lineWidth = 3.2; ctx.fillStyle = "#7a2a2a";
+  ctx.beginPath();
+  switch (m.mouth) {
+    case "smile": ctx.moveTo(190, 250); ctx.quadraticCurveTo(210, 272, 230, 250); break;
+    case "smallsmile": ctx.moveTo(194, 252); ctx.quadraticCurveTo(210, 264, 226, 252); break;
+    case "smirk": ctx.moveTo(192, 254); ctx.quadraticCurveTo(214, 264, 232, 244); break;
+    case "frown": ctx.moveTo(192, 260); ctx.quadraticCurveTo(210, 246, 228, 260); break;
+    case "side": ctx.moveTo(194, 256); ctx.lineTo(228, 250); break;
+    case "wobble":
+      ctx.moveTo(190, 256); ctx.lineTo(198, 251); ctx.lineTo(206, 257); ctx.lineTo(214, 251); ctx.lineTo(222, 257); ctx.lineTo(230, 252); break;
+    case "o": ctx.ellipse(210, 258, 7, 9, 0, 0, Math.PI * 2); break;
+    default: ctx.moveTo(194, 254); ctx.lineTo(226, 254);
+  }
+  if (m.mouth === "o") { ctx.fill(); }
+  ctx.stroke();
+
+  // ---- Волосы ----
+  const hairBase = isDiplo ? "#7b4a2e" : "#6b4128";
+  ctx.fillStyle = hairBase; ctx.strokeStyle = OUT; ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(144, 178);
+  ctx.bezierCurveTo(132, 120, 162, 86, 210, 82);
+  ctx.bezierCurveTo(258, 80, 288, 108, 276, 178);
+  ctx.bezierCurveTo(270, 142, 252, 124, 228, 122);
+  ctx.bezierCurveTo(216, 136, 194, 130, 184, 120);
+  ctx.bezierCurveTo(164, 126, 150, 146, 144, 178);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  // чёлка-вихор
+  ctx.beginPath();
+  ctx.moveTo(172, 108);
+  ctx.bezierCurveTo(160, 62, 214, 44, 254, 68);
+  ctx.bezierCurveTo(292, 86, 296, 124, 276, 138);
+  ctx.bezierCurveTo(272, 110, 250, 96, 214, 100);
+  ctx.closePath(); ctx.fillStyle = isDiplo ? "#8a5535" : "#774b2f"; ctx.fill(); ctx.stroke();
+  // блики
+  ctx.strokeStyle = "rgba(214, 160, 110, 0.75)"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(190, 88); ctx.quadraticCurveTo(220, 66, 254, 80); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(168, 128); ctx.quadraticCurveTo(176, 108, 196, 104); ctx.stroke();
+
+  // ---- Эффекты эмоций ----
+  if (m.sweat) {
+    ctx.fillStyle = "#a9dcff"; ctx.strokeStyle = "#4a7fa8"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(282, 168); ctx.quadraticCurveTo(294, 190, 282, 198); ctx.quadraticCurveTo(270, 190, 282, 168);
+    ctx.fill(); ctx.stroke();
+  }
+  if (m.vein) {
+    ctx.strokeStyle = "#e0312b"; ctx.lineWidth = 4;
+    const vx = 262, vy = 128;
+    ctx.beginPath();
+    ctx.moveTo(vx - 10, vy - 4); ctx.quadraticCurveTo(vx - 2, vy - 4, vx - 2, vy - 12);
+    ctx.moveTo(vx + 10, vy - 4); ctx.quadraticCurveTo(vx + 2, vy - 4, vx + 2, vy - 12);
+    ctx.moveTo(vx - 10, vy + 6); ctx.quadraticCurveTo(vx - 2, vy + 6, vx - 2, vy + 14);
+    ctx.moveTo(vx + 10, vy + 6); ctx.quadraticCurveTo(vx + 2, vy + 6, vx + 2, vy + 14);
     ctx.stroke();
   }
-
-  // Шея
-  ctx.fillStyle = "#c9b098";
-  ctx.fillRect(184, 268, 52, 55);
-
-  // Тень под подбородком
-  ctx.fillStyle = "rgba(65, 45, 35, 0.25)";
-  ctx.beginPath();
-  ctx.ellipse(210, 282, 28, 12, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Уши
-  ctx.fillStyle = "#c5ab92";
-  ctx.beginPath();
-  ctx.ellipse(142, 200, 12, 22, -0.1, 0, Math.PI * 2);
-  ctx.ellipse(278, 200, 12, 22, 0.1, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Лицо
-  const faceGrad = ctx.createLinearGradient(145, 110, 275, 280);
-  faceGrad.addColorStop(0, "#d7bfa7");
-  faceGrad.addColorStop(1, "#bfa388");
-  ctx.fillStyle = faceGrad;
-  ctx.beginPath();
-  ctx.moveTo(148, 150);
-  ctx.quadraticCurveTo(146, 235, 174, 266);
-  ctx.quadraticCurveTo(210, 290, 246, 266);
-  ctx.quadraticCurveTo(274, 235, 272, 150);
-  ctx.quadraticCurveTo(270, 105, 210, 105);
-  ctx.quadraticCurveTo(150, 105, 148, 150);
-  ctx.closePath();
-  ctx.fill();
-
-  // Красная маска Дипломатора
-  if (isDiplo) {
-    ctx.fillStyle = "#b83333";
-    ctx.beginPath();
-    ctx.moveTo(152, 174);
-    ctx.quadraticCurveTo(210, 164, 268, 174);
-    ctx.quadraticCurveTo(266, 212, 236, 212);
-    ctx.quadraticCurveTo(210, 200, 184, 212);
-    ctx.quadraticCurveTo(154, 212, 152, 174);
-    ctx.closePath();
-    ctx.fill();
+  if (m.sparkle) {
+    ctx.fillStyle = "#ffd75e";
+    [[300, 120, 9], [320, 150, 6], [128, 124, 7]].forEach(([x, y, r]) => {
+      ctx.beginPath();
+      ctx.moveTo(x, y - r); ctx.lineTo(x + r * 0.3, y - r * 0.3); ctx.lineTo(x + r, y); ctx.lineTo(x + r * 0.3, y + r * 0.3);
+      ctx.lineTo(x, y + r); ctx.lineTo(x - r * 0.3, y + r * 0.3); ctx.lineTo(x - r, y); ctx.lineTo(x - r * 0.3, y - r * 0.3);
+      ctx.closePath(); ctx.fill();
+    });
   }
-
-  // Тёмные круги / мешки под глазами
-  ctx.strokeStyle = isDiplo ? "rgba(75, 15, 15, 0.65)" : "rgba(70, 52, 46, 0.55)";
-  ctx.lineWidth = 2.2;
-  ctx.beginPath();
-  ctx.arc(182, 193, 15, 0.25, Math.PI - 0.25);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(238, 193, 15, 0.25, Math.PI - 0.25);
-  ctx.stroke();
-
-  // Глаза (белки)
-  ctx.fillStyle = "#f2eee6";
-  ctx.beginPath();
-  ctx.ellipse(182, 188, 14, isDiplo ? 9 : 7, 0, 0, Math.PI * 2);
-  ctx.ellipse(238, 188, 14, isDiplo ? 9 : 7, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Янтарно-жёлтая радужка
-  ctx.fillStyle = "#d99b26";
-  ctx.beginPath();
-  ctx.arc(182, 188, 5.5, 0, Math.PI * 2);
-  ctx.arc(238, 188, 5.5, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Зрачки
-  ctx.fillStyle = "#1d1815";
-  ctx.beginPath();
-  ctx.arc(182, 188, 2.3, 0, Math.PI * 2);
-  ctx.arc(238, 188, 2.3, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Веки (у Антона чуть прикрытые)
-  ctx.strokeStyle = "#2b221e";
-  ctx.lineWidth = 2.4;
-  ctx.beginPath();
-  ctx.moveTo(167, 186);
-  ctx.quadraticCurveTo(182, isDiplo ? 177 : 181, 197, 186);
-  ctx.moveTo(223, 186);
-  ctx.quadraticCurveTo(238, isDiplo ? 177 : 181, 253, 186);
-  ctx.stroke();
-
-  // Густые каштановые брови
-  ctx.fillStyle = "#3b2921";
-  ctx.beginPath();
-  ctx.roundRect(164, 165, 34, 8, 3);
-  ctx.roundRect(222, 165, 34, 8, 3);
-  ctx.fill();
-
-  // Нос
-  ctx.strokeStyle = "#5c4638";
-  ctx.lineWidth = 2.2;
-  ctx.beginPath();
-  ctx.moveTo(210, 184);
-  ctx.lineTo(207, 218);
-  ctx.lineTo(216, 221);
-  ctx.stroke();
-
-  // Рот (у Антона сдержанный, у Дипломатора уверенная ухмылка)
-  ctx.strokeStyle = "#3a2a23";
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  if (isDiplo) {
-    ctx.moveTo(190, 240);
-    ctx.quadraticCurveTo(212, 250, 234, 236);
-  } else {
-    ctx.moveTo(193, 242);
-    ctx.lineTo(227, 242);
+  if (m.thought) {
+    ctx.fillStyle = "rgba(255,255,255,0.92)"; ctx.strokeStyle = OUT; ctx.lineWidth = 2;
+    [[292, 140, 4], [304, 124, 6], [322, 100, 12]].forEach(([x, y, r]) => {
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    });
+    ctx.fillStyle = OUT; ctx.font = "bold 14px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("?", 322, 105);
   }
-  ctx.stroke();
-
-  // Каштановые волосы
-  ctx.fillStyle = isDiplo ? "#5a382c" : "#3a2c26";
-  ctx.beginPath();
-  if (isDiplo) {
-    ctx.moveTo(145, 165);
-    ctx.quadraticCurveTo(136, 95, 195, 76);
-    ctx.quadraticCurveTo(260, 62, 286, 112);
-    ctx.quadraticCurveTo(294, 152, 266, 168);
-    ctx.quadraticCurveTo(262, 128, 228, 122);
-    ctx.quadraticCurveTo(205, 134, 185, 118);
-    ctx.quadraticCurveTo(156, 128, 150, 165);
-  } else {
-    ctx.moveTo(145, 165);
-    ctx.quadraticCurveTo(138, 108, 162, 92);
-    ctx.lineTo(155, 82);
-    ctx.quadraticCurveTo(185, 76, 212, 82);
-    ctx.quadraticCurveTo(268, 84, 275, 165);
-    ctx.quadraticCurveTo(266, 120, 230, 116);
-    ctx.lineTo(210, 128);
-    ctx.lineTo(190, 116);
-    ctx.quadraticCurveTo(155, 120, 145, 165);
-  }
-  ctx.closePath();
-  ctx.fill();
 }
+
+/* ---------- Реакции Антона и Дипломатора на ответы игрока ---------- */
+const TAG_MOOD = {
+  "Мягкость": "warm", "Согласие": "warm", "Теплота": "warm", "Забота": "warm", "Забота в ответ": "warm", "Уют": "warm",
+  "Честность": "impressed", "Героизм": "impressed",
+  "Игривость": "flustered",
+  "Ирония": "amused", "Отсылка": "amused", "Хитрость": "amused",
+  "Провокация": "alarmed",
+  "Бунт": "stern", "Упрямство": "stern", "Упрямый рывок": "stern", "Сарказм": "stern", "Скепсис": "stern",
+  "Логика": "thinking", "Анализ": "thinking", "Дипломатия": "thinking", "Встречный план": "thinking", "Наблюдение": "thinking"
+};
+
+const MOOD_LABEL = {
+  warm: "Тронут", flustered: "Смущён", stern: "Недоволен", thinking: "Обдумывает ответ",
+  amused: "Усмехается", alarmed: "В шоке", impressed: "Впечатлён", neutral: ""
+};
+const MOOD_EMOJI = { warm: "💗", flustered: "💦", stern: "💢", thinking: "💭", amused: "😏", alarmed: "❗", impressed: "✨" };
+const MOOD_MOVE = { warm: "nod", flustered: "wiggle", stern: "shake", thinking: "tilt", amused: "nod", alarmed: "jump", impressed: "nod" };
+
+const REACTION_LINES = {
+  anton: {
+    warm: ["…Хорошо. Это приятно слышать.", "Мм. Я не улыбаюсь, это просто мышцы лица.", "Спасибо. Серьёзно. Не смотри на меня так."],
+    flustered: ["П-подожди, это не по плану!", "Не делай так. Я теряю график.", "Я не краснею. Это отсвет лампы."],
+    stern: ["Нет. Это не обсуждается.", "Ты сейчас специально?", "Я это запомню. И подошью в папку."],
+    thinking: ["Любопытный довод. Дай мне секунду.", "Хм. Проанализирую.", "Логично. Неприятно, но логично."],
+    amused: ["Хм. Неплохо. Почти смешно.", "Остроумие засчитано. Внутренне.", "Я оценил. Не вздумай повторять."],
+    alarmed: ["Что?! Ты не посмеешь!", "Так. Стоп. Давай без самолётов.", "Стой. Я пересчитываю все планы."],
+    impressed: ["Это… неожиданно. И достойно.", "Признаю. Ход сильный."]
+  },
+  diplomator: {
+    warm: ["Блестяще! Пакт скреплён улыбкой!", "Ты сделал мне приятно. Заносим в протокол!", "Ах, вот это дипломатия сердца!"],
+    flustered: ["П-постой! Это нарушение протокола!", "Ты бьёшь ниже линии переговоров!", "Мои щёки — государственная тайна!"],
+    stern: ["Отказ принят. Месть откладывается.", "Это что, торговая война?!", "Нет. Нет-нет-нет. Категорически нет."],
+    thinking: ["Любопытно. Позиция принята к рассмотрению.", "Хм, хитро. Готовлю контрмеры.", "Параграф пересматривается."],
+    amused: ["Ха! Ловко! Но я всё равно выиграю.", "Игра слов! Ценю как профессионал.", "Остроумно. Теперь моя очередь."],
+    alarmed: ["Возмутительно! Это угроза безопасности!", "Стража! Нет, подожди, я сам.", "Ты это серьёзно?!"],
+    impressed: ["Достойный ход, мой оппонент!", "Браво! Занесу в летопись."]
+  }
+};
+
+let reactionTimer = null;
+
+function moodForChoice(choice) {
+  let mood = TAG_MOOD[choice.tag] || "thinking";
+  const eff = choice.effects || {};
+  if (eff.affection >= 7 && mood !== "flustered") mood = "warm";
+  if (eff.control <= -10 && mood !== "alarmed") mood = "stern";
+  return mood;
+}
+
+function playReaction(mood) {
+  const frame = document.getElementById("portrait-frame");
+  const lines = REACTION_LINES[state.mode][mood] || [];
+  const line = lines[Math.floor(Math.random() * lines.length)] || "";
+
+  PORTRAIT.mood = mood;
+  drawPortrait();
+  els.emotionPill.textContent = MOOD_LABEL[mood] || els.emotionPill.textContent;
+
+  // анимация портрета
+  frame.classList.remove("react-nod", "react-wiggle", "react-shake", "react-tilt", "react-jump");
+  void frame.offsetWidth;
+  frame.classList.add("react-" + MOOD_MOVE[mood]);
+
+  // облачко с короткой репликой над портретом + смайлик
+  frame.querySelectorAll(".react-bubble, .react-emoji").forEach((n) => n.remove());
+  const bub = document.createElement("div");
+  bub.className = "react-bubble";
+  const who = document.createElement("b");
+  who.textContent = state.mode === "diplomator" ? "Дипломатор" : "Антон";
+  bub.appendChild(who);
+  bub.appendChild(document.createTextNode(line));
+  frame.appendChild(bub);
+  const em = document.createElement("div");
+  em.className = "react-emoji";
+  em.textContent = MOOD_EMOJI[mood] || "✨";
+  frame.appendChild(em);
+
+  clearTimeout(reactionTimer);
+  reactionTimer = setTimeout(() => {
+    bub.classList.add("fade");
+    em.remove();
+    setTimeout(() => bub.remove(), 500);
+    frame.classList.remove("react-nod", "react-wiggle", "react-shake", "react-tilt", "react-jump");
+    PORTRAIT.mood = "neutral";
+    drawPortrait();
+    if (!state.finished && SCENES[state.sceneIndex]) els.emotionPill.textContent = SCENES[state.sceneIndex].emotion;
+  }, 4600);
+}
+
+// Моргание
+setInterval(() => {
+  PORTRAIT.blink = true; drawPortrait();
+  setTimeout(() => { PORTRAIT.blink = false; drawPortrait(); }, 140);
+}, 3400);
 
 function updateStatsUI() {
   els.valAffection.textContent = `${state.affection}%`;
@@ -632,6 +769,7 @@ function handleChoice(choice) {
     state.currentChoices = [];
   }
   renderScene();
+  playReaction(moodForChoice(choice));
 }
 
 function renderEnding() {
@@ -736,7 +874,7 @@ renderScene();
 
 /* EXTRAS-START */
 (function () {
-  var CFG = {"konami": "konami", "eggs": {"konami": ["Пятилетний план", "Антон составил расписание вашей жизни на пять лет вперёд. С перерывами на чай.", "📅"], "pact": ["Пакт", "Пункт 1: Антон всегда прав. Пункт 2: см. пункт 1.", "📜"], "diplo": ["Нота протеста", "Дипломатор принял ноту. Отклонил. Приложил печать.", "🕊️"], "order": ["Идеальный порядок", "Всё стоит по линейке. Даже настроение.", "📏"], "blink": ["Портрет моргнул", "Антон делает вид, что ничего не произошло.", "👁️"], "name": ["Полное имя", "Антон Эдуардович Звёздочкин. Не сокращать. Ни при каких условиях.", "⭐"]}, "words": {"пакт": "pact", "pact": "pact", "дипломатор": "diplo", "порядок": "order", "звёздочкин": "name"}, "hot": [{"sel": "#portrait-canvas", "name": "Антон", "lines": {"anton": ["Не тыкай. Мой пиджак выглажен.", "Ты ломаешь симметрию экрана.", "Руку убери. Я записываю в журнал.", "Я заметил. Это был третий раз за минуту.", "У меня есть план на твою завтрашнюю прогулку. Он состоит из одного пункта: никуда.", "Если хочешь внимания — просто скажи. Я зачту это как просьбу."], "diplomator": ["Ай! Это нарушение пункта 4 пакта о неприкосновенности.", "Дипломатор не подлежит тыканью!", "Нота протеста принята. Отклонена. Подшита.", "Сохраняй достоинство! Я при исполнении.", "Это вмешательство во внутренние дела портрета.", "За каждый клик я требую компенсацию: чай и благодарность."]}, "egg": [10, "blink"]}, {"sel": "#persona-name", "name": "Имя", "lines": {"anton": ["Полное имя: Антон Эдуардович Звёздочкин. Не сокращать.", "Звёздочкин — это не шутка. Это фамилия.", "Зови меня Антон. Или Антон Эдуардович, если хочешь выглядеть воспитанно."], "diplomator": ["Моё имя неприкосновенно, как международный договор.", "Дипломатор — это должность и состояние души.", "Звёздочкин — для налоговой. Для народа — Дипломатор."]}}, {"sel": "#persona-badge", "name": "Образ", "lines": {"anton": ["Гражданский образ: пиджак, чай, расписание.", "Образ утверждён. Подпись. Печать. Копия в архив."], "diplomator": ["Супергеройское альтер эго: плащ, пафос, ноты протеста.", "Без плаща я просто Антон. С плащом — всемирная держава."]}}, {"sel": "#val-affection,#bar-affection", "name": "Привязанность", "lines": {"anton": ["Привязанность. Считаю ежедневно. Тебе лучше не знать цифру.", "Если цифра падает, я ставлю чайник. Это метод."], "diplomator": ["Привязанность — ключевой пункт договора. Пункт 1.", "Если шкала просядет, объявляю режим ЧП."]}}, {"sel": "#val-control,#bar-control", "name": "Контроль", "lines": {"anton": ["Контроль — это не давление. Это забота с графиком.", "Всё под контролем. Даже то, о чём ты не знаешь."], "diplomator": ["Контроль — это основа мирного договора.", "Дипломатия без контроля — это просто беседа."]}}, {"sel": "#val-comfort,#bar-comfort", "name": "Комфорт", "lines": {"anton": ["Комфорт — это когда всё стоит на своих местах.", "Плед, чай, тишина. И я рядом. По расписанию."], "diplomator": ["Комфорт сторон обеспечен. Расходы покрывает Дипломатор.", "Объявляю комфорт: плед, чай, мирные переговоры."]}}, {"sel": "#emotion-pill", "name": "Эмоция", "lines": {"anton": ["Эмоция: сдержанное достоинство. Не улыбаюсь. Анализирую.", "Эмоции — для субботы. По расписанию."], "diplomator": ["Эмоция: торжественный пафос. Улыбка в резерве.", "Сейчас у меня «стратегическое спокойствие»."]}}, {"sel": "#scene-location", "name": "Локация", "lines": {"anton": ["Тут всё стоит ровно. Я проверял линейкой.", "Идеальный порядок — это не вкус, это образ жизни."], "diplomator": ["Территория Дипломатора. Нейтральная зона. Проход по пропускам.", "Тут действует особый режим дипломатической неприкосновенности."]}}]};
+  var CFG = {"konami": "konami", "eggs": {"konami": ["Пятилетний план", "Антон составил расписание вашей жизни на пять лет вперёд. С перерывами на чай.", "📅"], "pact": ["Пакт", "Пункт 1: Антон всегда прав. Пункт 2: см. пункт 1.", "📜"], "diplo": ["Нота протеста", "Дипломатор принял ноту. Отклонил. Приложил печать.", "🕊️"], "order": ["Идеальный порядок", "Всё стоит по линейке. Даже настроение.", "📏"], "blink": ["Портрет моргнул", "Антон делает вид, что ничего не произошло.", "👁️"], "name": ["Полное имя", "Антон Эдуардович Звёздочкин. Не сокращать. Ни при каких условиях.", "⭐"]}, "words": {"пакт": "pact", "pact": "pact", "дипломатор": "diplo", "порядок": "order", "звёздочкин": "name"}, "hot": [{"sel": "#portrait-canvas", "name": "Антон", "lines": {"anton": ["Не тыкай. Мой пиджак выглажен.", "Ты ломаешь симметрию экрана.", "Руку убери. Я записываю в журнал.", "Я заметил. Это был третий раз за минуту.", "У меня есть план на твою завтрашнюю прогулку. Он состоит из одного пункта: никуда.", "Если хочешь внимания — просто скажи. Я зачту это как просьбу."], "diplomator": ["Ай! Это нарушение пункта 4 пакта о неприкосновенности.", "Дипломатор не подлежит тыканью!", "Нота протеста принята. Отклонена. Подшита.", "Сохраняй достоинство! Я при исполнении.", "Это вмешательство во внутренние дела портрета.", "За каждый клик я требую компенсацию: чай и благодарность."]}, "egg": [10, "blink"], "who": "#portrait-canvas"}, {"sel": "#persona-name", "name": "Имя", "lines": {"anton": ["Звёздочкин. Да, это моя настоящая фамилия. Нет, я не обижаюсь.", "Эдуардович — потому что я так записан в паспорте. Да, мне нравится.", "Имя не обязательно запоминать. Достаточно слушаться."], "diplomator": ["Дипломатор. Запомни это имя — оно ещё войдёт в учебники.", "Звёздочкин — для документов. Дипломатор — для истории.", "Имя на плащ вышивала бабушка. Она одобрила."]}, "who": "#portrait-canvas"}, {"sel": "#persona-badge", "name": "Образ", "lines": {"anton": ["Гражданский образ — это когда я без плаща и без драматургии. Ты пока не привык.", "Это мой обычный вид. Да, он строгий. Да, так и задумано."], "diplomator": ["Супергеройское альтер эго. Звучит громко, но выглядит ещё громче.", "Маска — это не костюм. Это стратегия."]}, "who": "#portrait-canvas"}, {"sel": "#val-affection,#bar-affection", "name": "Привязанность", "lines": {"anton": ["Привязанность — это не слабость. Это показатель, который я слежу особенно внимательно.", "Не смотри на эту шкалу так. Я не краснею. Просто тепло."], "diplomator": ["Привязанность растёт. Дипломатия творит чудеса, как и положено.", "Шкала симпатии — вот единственный документ, который я подпишу сразу."]}, "who": "#portrait-canvas"}, {"sel": "#val-control,#bar-control", "name": "Контроль", "lines": {"anton": ["Контроль — это когда всё лежит там, где должно лежать. Включая тебя. Шучу. Наполовину.", "Если шкала падает, я просто пересчитаю план."], "diplomator": ["Контроль под полным контролем. Пока цифра падает, я улыбаюсь. Это тактика.", "Мы поддерживаем порядок. Даже когда он сопротивляется."]}, "who": "#portrait-canvas"}, {"sel": "#val-comfort,#bar-comfort", "name": "Комфорт", "lines": {"anton": ["Комфорт — это плед, чай и тишина. Я это организую. Сиди.", "Ты в удобной позе? Я могу подложить подушку. Нет, не спорь."], "diplomator": ["Комфорт — главный пункт пакта. Остальные пункты — на подпись.", "Если тебе уютно, дипломатия работает."]}, "who": "#portrait-canvas"}, {"sel": "#emotion-pill", "name": "Эмоция", "lines": {"anton": ["Эмоции — это не моё. Но если очень надо, то вот одна.", "Я не нервничаю. Это просто выражение лица."], "diplomator": ["Эмоция сыграна идеально. Если это была эмоция.", "Моя мимика — это отдельная ветвь дипломатии."]}, "who": "#portrait-canvas"}, {"sel": "#scene-location", "name": "Локация", "lines": {"anton": ["Здесь всегда порядок. Если нет, это значит, что кто-то зашёл. Обувь — у двери.", "Это моё место. Я его не расширяю, я его оберегаю."], "diplomator": ["Любая комната — это территория переговоров. Но эта мне особенно нравится.", "Локация утверждена. Стороны согласны. Пока."]}, "who": "#portrait-canvas"}]};
   var counts = {}, bags = {}, typed = '', kpos = 0, bt, nt;
   var KON = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
   function mode() { return document.body.classList.contains('diplomator-mode') ? 'diplomator' : 'anton'; }
@@ -744,16 +882,22 @@ renderScene();
     if (!bags[id] || !bags[id].length) bags[id] = lines.map(function (_, i) { return i; }).sort(function () { return Math.random() - 0.5; });
     return lines[bags[id].pop()];
   }
-  function bubble(name, text, x, y) {
+  function bubble(name, text, x, y, who) {
     var old = document.querySelector('.xb'); if (old) old.remove(); clearTimeout(bt);
-    var b = document.createElement('div'); b.className = 'xb';
+    var b = document.createElement('div'); b.className = 'xb say';
     var n = document.createElement('b'); n.textContent = name; b.appendChild(n); b.appendChild(document.createTextNode(text));
-    var below = y < 90;
-    b.style.left = Math.min(window.innerWidth - 150, Math.max(150, x)) + 'px';
-    b.style.top = (below ? y + 18 : y - 14) + 'px';
-    if (below) b.style.transform = 'translate(-50%, 0)';
-    document.body.appendChild(b);
-    bt = setTimeout(function () { b.style.opacity = 0; setTimeout(function () { b.remove(); }, 400); }, 3800);
+    b.style.visibility = 'hidden'; document.body.appendChild(b);
+    var el = null; try { el = who ? document.querySelector(who) : null; } catch (err) {}
+    var r = el ? el.getBoundingClientRect() : null;
+    if (r && !r.width && !r.height) r = null;
+    var vw = document.documentElement.clientWidth, bw = b.offsetWidth, bh = b.offsetHeight;
+    var cx = r ? r.left + r.width / 2 : x, top = r ? r.top : y;
+    var left = Math.min(vw - bw / 2 - 8, Math.max(bw / 2 + 8, cx));
+    var ty = Math.max(6, top - bh - 14);
+    b.style.left = left + 'px'; b.style.top = ty + 'px';
+    b.style.setProperty('--tail', Math.max(-bw / 2 + 18, Math.min(bw / 2 - 18, cx - left)) + 'px');
+    b.style.visibility = '';
+    bt = setTimeout(function () { b.style.opacity = 0; setTimeout(function () { b.remove(); }, 400); }, 4200);
   }
   function rain(emoji, n) {
     for (var i = 0; i < n; i++) {
@@ -778,7 +922,7 @@ renderScene();
       if (!m) continue;
       var c = counts[i] = (counts[i] || 0) + 1;
       var lines = Array.isArray(h.lines) ? h.lines : h.lines[mode()];
-      bubble(h.name, pick(i + (Array.isArray(h.lines) ? '' : mode()), lines), e.clientX, e.clientY);
+      bubble(mode() === 'diplomator' ? 'Дипломатор' : 'Антон', pick(i + (Array.isArray(h.lines) ? '' : mode()), lines), e.clientX, e.clientY, typeof h.who === 'object' ? h.who[mode()] : h.who);
       if (h.egg && c === h.egg[0]) egg(h.egg[1]);
       return;
     }

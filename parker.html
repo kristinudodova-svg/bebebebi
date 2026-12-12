@@ -51,6 +51,13 @@
           <linearGradient id="roomFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a33"/><stop offset="1" stop-color="#3f2b1e"/></linearGradient>
           <linearGradient id="labFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26394a"/><stop offset="1" stop-color="#101c28"/></linearGradient>
           <radialGradient id="reactorG"><stop offset="0" stop-color="#ffffff"/><stop offset="0.4" stop-color="#7ff3ff"/><stop offset="1" stop-color="#0b6b88"/></radialGradient>
+          <linearGradient id="sideShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+          <linearGradient id="skinG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c8a4"/><stop offset="1" stop-color="#cf9a74"/></linearGradient>
+          <linearGradient id="skinDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c58d68"/><stop offset="1" stop-color="#94603f"/></linearGradient>
+          <radialGradient id="lampGlow" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#ffd66b" stop-opacity=".38"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient>
+          <radialGradient id="screenGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4fd8ff" stop-opacity=".25"/><stop offset="1" stop-color="#4fd8ff" stop-opacity="0"/></radialGradient>
+          <pattern id="stripes" width="30" height="10" patternUnits="userSpaceOnUse"><rect width="30" height="10" fill="none"/><rect width="2" height="10" fill="#fff" opacity=".035"/></pattern>
+          <pattern id="rugPat" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#7a3340"/><path d="M0 7h14M7 0v14" stroke="#e0b98a" stroke-width="1.2" opacity=".55"/></pattern>
         </defs>
 
         <!-- ============ КОМНАТА В КУИНСЕ ============ -->
@@ -90,6 +97,63 @@
             <rect x="395" y="395" width="42" height="45" rx="10" fill="#355c7d" stroke="#1d3347" stroke-width="2"/>
             <rect x="403" y="415" width="26" height="14" rx="3" fill="#2a4660"/>
           </g>
+          <rect width="900" height="430" fill="url(#stripes)" pointer-events="none"/>
+          <rect y="418" width="900" height="14" fill="#241a2e" pointer-events="none"/>
+          <ellipse cx="576" cy="260" rx="170" ry="190" fill="url(#lampGlow)" pointer-events="none"/>
+          <!-- гирлянда -->
+          <g data-hot="fairy" class="hot">
+            <path d="M0 18 Q120 54 240 22 T480 24 T720 22 T900 20" fill="none" stroke="#1a1a22" stroke-width="2"/>
+            <g>
+              <circle cx="60" cy="38" r="5" fill="#ffd66b"/><circle cx="130" cy="46" r="5" fill="#ff8a8a"/><circle cx="200" cy="36" r="5" fill="#8ad4ff"/>
+              <circle cx="290" cy="30" r="5" fill="#ffd66b"/><circle cx="360" cy="40" r="5" fill="#9affb0"/><circle cx="430" cy="38" r="5" fill="#ff8a8a"/>
+              <circle cx="600" cy="38" r="5" fill="#8ad4ff"/><circle cx="670" cy="30" r="5" fill="#ffd66b"/><circle cx="740" cy="38" r="5" fill="#ff8a8a"/><circle cx="820" cy="30" r="5" fill="#9affb0"/>
+            </g>
+          </g>
+          <!-- пробковая доска -->
+          <g data-hot="cork" class="hot">
+            <rect x="252" y="52" width="132" height="92" rx="4" fill="#b98a58" stroke="#6b4a2a" stroke-width="4"/>
+            <rect x="264" y="62" width="40" height="32" fill="#f2efe0" transform="rotate(-4 284 78)"/><rect x="312" y="66" width="30" height="40" fill="#cfe6f2" transform="rotate(3 327 86)"/>
+            <rect x="350" y="60" width="26" height="26" fill="#ffd66b" transform="rotate(5 363 73)"/><rect x="270" y="102" width="44" height="30" fill="#f4d0d6" transform="rotate(2 292 117)"/>
+            <path d="M284 66L327 70L363 64L292 104" stroke="#c0392b" stroke-width="1.5" fill="none"/>
+            <circle cx="284" cy="66" r="2.5" fill="#c0392b"/><circle cx="327" cy="70" r="2.5" fill="#c0392b"/><circle cx="363" cy="64" r="2.5" fill="#c0392b"/>
+          </g>
+          <!-- маленький плакат -->
+          <g data-hot="miniposter" class="hot">
+            <rect x="20" y="56" width="44" height="86" fill="#1c2b55" stroke="#e8e8e8" stroke-width="2"/>
+            <circle cx="42" cy="86" r="10" fill="#d3202a"/><path d="M42 98l-8 20h16z" fill="#d3202a"/><path d="M36 84l12 6M48 84l-12 6" stroke="#fff" stroke-width="2"/>
+            <rect x="26" y="126" width="32" height="5" fill="#e8e8e8"/>
+          </g>
+          <!-- шторы -->
+          <path d="M404 30 Q392 90 398 156 L418 156 L418 30Z" fill="#5a3a5e" opacity=".9" pointer-events="none"/>
+          <path d="M566 30 Q578 90 572 156 L552 156 L552 30Z" fill="#5a3a5e" opacity=".9" pointer-events="none"/>
+          <!-- растение на полке -->
+          <g data-hot="plant" class="hot">
+            <path d="M196 172h22l-3 -22h-16z" fill="#b5653a"/>
+            <path d="M207 150Q196 128 186 122M207 150Q210 122 208 108M207 150Q222 128 230 124" stroke="#3f8f4f" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <ellipse cx="186" cy="121" rx="8" ry="4" fill="#4aa85c"/><ellipse cx="208" cy="106" rx="4" ry="9" fill="#4aa85c"/><ellipse cx="231" cy="123" rx="8" ry="4" fill="#4aa85c"/>
+          </g>
+          <!-- книжный шкаф -->
+          <g data-hot="bookshelf" class="hot">
+            <rect x="790" y="78" width="104" height="352" fill="#4a3322" stroke="#2c1d12" stroke-width="3"/>
+            <g fill="#2c1d12"><rect x="794" y="162" width="96" height="5"/><rect x="794" y="246" width="96" height="5"/><rect x="794" y="330" width="96" height="5"/></g>
+            <g>
+              <rect x="798" y="112" width="12" height="50" fill="#c0392b"/><rect x="811" y="120" width="10" height="42" fill="#2e86c1"/><rect x="822" y="108" width="14" height="54" fill="#d4ac0d"/><rect x="837" y="118" width="10" height="44" fill="#27ae60"/><rect x="848" y="110" width="12" height="52" fill="#8e44ad"/><rect x="861" y="122" width="22" height="40" fill="#e0d6c0"/>
+              <rect x="798" y="196" width="16" height="50" fill="#16a085"/><rect x="815" y="206" width="10" height="40" fill="#c0392b"/><rect x="826" y="194" width="12" height="52" fill="#34495e"/><rect x="840" y="204" width="14" height="42" fill="#e67e22"/><rect x="856" y="198" width="26" height="48" fill="#d9c9a3"/>
+              <rect x="798" y="282" width="12" height="48" fill="#2e86c1"/><rect x="811" y="290" width="14" height="40" fill="#d35400"/><rect x="826" y="280" width="10" height="50" fill="#7f8c8d"/><circle cx="866" cy="312" r="16" fill="#e8e8f0"/><path d="M850 312h32" stroke="#9aa2ad" stroke-width="2"/>
+              <rect x="798" y="366" width="28" height="42" fill="#7a3340"/><rect x="830" y="372" width="12" height="36" fill="#c0392b"/><rect x="846" y="364" width="34" height="44" fill="#3b7a57"/>
+            </g>
+          </g>
+          <!-- ковёр и вещи на полу -->
+          <ellipse cx="485" cy="458" rx="128" ry="22" fill="url(#rugPat)" stroke="#4a1f2a" stroke-width="3" pointer-events="none"/>
+          <g data-hot="skate" class="hot">
+            <rect x="110" y="462" width="130" height="10" rx="5" fill="#2e86c1" stroke="#1a4d70" stroke-width="2"/>
+            <circle cx="128" cy="478" r="6" fill="#e8e8f0" stroke="#555" stroke-width="2"/><circle cx="222" cy="478" r="6" fill="#e8e8f0" stroke="#555" stroke-width="2"/>
+          </g>
+          <g data-hot="basket" class="hot">
+            <path d="M12 396h56l-6 44H18z" fill="#c9b79a" stroke="#8a7656" stroke-width="2"/>
+            <path d="M20 404h40M18 418h44M20 430h40" stroke="#8a7656" stroke-width="1.5"/>
+            <path d="M18 396q12-22 30-10q10-16 22 10z" fill="#c0392b"/><path d="M30 392q8-12 18-4" fill="#3b7a57"/>
+          </g>
         </g>
 
         <!-- ============ ЛАБОРАТОРИЯ СТАРКА ============ -->
@@ -126,8 +190,11 @@
 
         <!-- ============ НЕД ЗА КОМПЬЮТЕРОМ ============ -->
         <g id="ned">
-          <rect x="60" y="336" width="200" height="12" fill="#8a6a4a"/>
+          <ellipse cx="160" cy="300" rx="90" ry="40" fill="url(#screenGlow)" pointer-events="none"/>
+          <rect x="60" y="336" width="200" height="12" rx="2" fill="#8a6a4a"/><rect x="60" y="346" width="200" height="3" fill="#5c452d"/>
           <rect x="70" y="348" width="8" height="82" fill="#6b523a"/><rect x="240" y="348" width="8" height="82" fill="#6b523a"/>
+          <rect x="76" y="372" width="164" height="5" fill="#5c452d"/>
+          <rect x="214" y="314" width="22" height="22" rx="3" fill="#e8e0cc" stroke="#9a8f74" stroke-width="2"/><path d="M219 314q3-10 8 0" fill="none" stroke="#9a8f74" stroke-width="1.5"/>
           <g data-hot="monitor" class="hot">
             <rect x="100" y="232" width="135" height="90" rx="5" fill="#10151f" stroke="#8a93b8" stroke-width="4"/>
             <rect x="107" y="239" width="121" height="76" fill="#0d2238" id="screen-bg"/>
@@ -136,79 +203,146 @@
             <rect x="158" y="322" width="18" height="14" fill="#59606f"/>
           </g>
           <rect x="132" y="330" width="92" height="6" rx="2" fill="#2a2f3a"/>
-          <rect x="333" y="292" width="12" height="100" rx="5" fill="#5a2d2d"/>
-          <rect x="268" y="372" width="72" height="12" rx="5" fill="#6b3a3a"/>
-          <rect x="296" y="384" width="8" height="46" fill="#40454f"/>
-          <rect x="276" y="384" width="42" height="42" rx="8" fill="#3b4e73"/>
+          <ellipse cx="250" cy="334" rx="9" ry="3.5" fill="#2a2f3a"/>
+          <!-- кресло -->
+          <rect x="333" y="288" width="14" height="106" rx="6" fill="#4a2226"/><rect x="326" y="294" width="10" height="90" rx="4" fill="#5a2d2d"/>
+          <rect x="266" y="372" width="76" height="14" rx="6" fill="#6b3a3a"/><rect x="296" y="386" width="8" height="40" fill="#40454f"/>
+          <path d="M276 428h50M286 422l-10 12M316 422l10 12" stroke="#2a2f3a" stroke-width="4" stroke-linecap="round"/>
+          <!-- ноги Неда -->
+          <path d="M284 376q-30 4-44 22l8 6q20-10 40-8z" fill="#2c3e66"/><rect x="226" y="396" width="26" height="10" rx="4" fill="#e8e8f0" stroke="#999" stroke-width="1.5" transform="rotate(-8 238 400)"/>
           <g data-hot="nedBody" class="hot">
-            <rect x="272" y="296" width="58" height="82" rx="14" fill="#3b7a57"/>
-            <line x1="284" y1="312" x2="228" y2="328" stroke="#3b7a57" stroke-width="15" stroke-linecap="round"/>
-            <circle cx="226" cy="329" r="8" fill="#c68a5a"/>
-            <circle cx="301" cy="268" r="28" fill="#c68a5a"/>
-            <path d="M274 262a28 28 0 0 1 56 0c-8-10-44-10-56 0z" fill="#15110f"/>
-            <path d="M270 270a31 31 0 0 1 62 0" fill="none" stroke="#2a2f3a" stroke-width="6"/>
-            <rect x="263" y="262" width="12" height="20" rx="5" fill="#2a2f3a"/><rect x="327" y="262" width="12" height="20" rx="5" fill="#2a2f3a"/>
-            <circle cx="290" cy="271" r="3" fill="#15110f"/><circle cx="306" cy="271" r="3" fill="#15110f"/>
-            <path d="M291 283q8 6 16 0" fill="none" stroke="#6b3a1f" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- худи -->
+            <path d="M268 306 Q268 292 288 290 L314 290 Q334 292 334 308 L336 376 L266 376 Z" fill="#2f6b4a" stroke="#1e4430" stroke-width="2"/>
+            <path d="M268 306 Q268 292 288 290 L314 290 Q334 292 334 308" fill="none" stroke="#3e8a60" stroke-width="2"/>
+            <path d="M292 290 L301 322 L310 290" fill="none" stroke="#1e4430" stroke-width="2.5"/>
+            <path d="M296 318v18M306 318v18" stroke="#e8e0cc" stroke-width="1.6"/>
+            <rect x="280" y="346" width="42" height="20" rx="6" fill="#276041" stroke="#1e4430" stroke-width="1.5"/>
+            <rect x="266" y="296" width="68" height="84" fill="url(#sideShade)" opacity=".7"/>
+            <!-- рука на клавиатуре -->
+            <path d="M282 312 Q256 316 232 330" stroke="#2f6b4a" stroke-width="17" fill="none" stroke-linecap="round"/>
+            <path d="M282 312 Q256 316 232 330" stroke="#1e4430" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".6" transform="translate(0,5)"/>
+            <ellipse cx="226" cy="331" rx="9" ry="7" fill="url(#skinDark)"/>
+            <!-- шея и голова -->
+            <rect x="289" y="276" width="24" height="18" rx="6" fill="#a9724e"/>
+            <ellipse cx="301" cy="262" rx="30" ry="32" fill="url(#skinDark)"/>
+            <ellipse cx="301" cy="274" rx="26" ry="20" fill="#000" opacity=".06"/>
+            <ellipse cx="271" cy="264" rx="5" ry="8" fill="#a9724e"/><ellipse cx="331" cy="264" rx="5" ry="8" fill="#a9724e"/>
+            <path d="M271 256 Q272 228 301 226 Q330 228 331 256 Q322 240 301 240 Q280 240 271 256Z" fill="#15110f"/>
+            <!-- наушники -->
+            <path d="M266 262 Q266 222 301 222 Q336 222 336 262" fill="none" stroke="#2a2f3a" stroke-width="6" stroke-linecap="round"/>
+            <rect x="259" y="254" width="13" height="24" rx="6" fill="#2a2f3a"/><rect x="330" y="254" width="13" height="24" rx="6" fill="#2a2f3a"/><rect x="262" y="258" width="5" height="16" rx="2.5" fill="#4a90e2"/>
+            <!-- лицо -->
+            <ellipse cx="290" cy="266" rx="4.5" ry="4" fill="#fff"/><ellipse cx="313" cy="266" rx="4.5" ry="4" fill="#fff"/>
+            <circle cx="291" cy="267" r="2.6" fill="#2a1a10"/><circle cx="314" cy="267" r="2.6" fill="#2a1a10"/>
+            <path d="M283 258 Q290 254 297 258 M307 258 Q314 254 321 258" stroke="#15110f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M301 268 Q298 277 303 278" stroke="#7a4a2e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M288 283 Q301 296 316 283 Q301 288 288 283Z" fill="#fff" stroke="#6b3a1f" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M277 272 Q282 276 281 281 M325 272 Q320 276 321 281" stroke="#7a4a2e" stroke-width="1" fill="none" opacity=".5"/>
           </g>
         </g>
 
         <!-- ============ МИШЕЛЬ С КНИГОЙ ============ -->
         <g id="mj">
           <ellipse cx="702" cy="428" rx="74" ry="26" fill="#6b3b4f"/>
-          <rect x="662" y="402" width="80" height="26" rx="12" fill="#2c3550"/>
+          <ellipse cx="702" cy="428" rx="74" ry="26" fill="none" stroke="#4a2536" stroke-width="3"/>
+          <!-- скрещённые ноги -->
+          <path d="M646 418 Q690 392 760 410 L766 424 Q700 436 640 428Z" fill="#2c3550" stroke="#1c2238" stroke-width="2"/>
+          <path d="M650 424 Q700 414 758 422" stroke="#3a4468" stroke-width="2" fill="none"/>
+          <ellipse cx="650" cy="425" rx="12" ry="7" fill="#e8e8f0" stroke="#999" stroke-width="1.5"/><ellipse cx="758" cy="428" rx="12" ry="7" fill="#e8e8f0" stroke="#999" stroke-width="1.5"/>
           <g data-hot="mjBody" class="hot">
-            <rect x="670" y="332" width="64" height="76" rx="16" fill="#8a3a45"/>
-            <circle cx="702" cy="298" r="38" fill="#3d2418"/>
-            <circle cx="702" cy="302" r="26" fill="#b9805a"/>
-            <circle cx="692" cy="300" r="2.8" fill="#15110f"/><circle cx="712" cy="300" r="2.8" fill="#15110f"/>
-            <path d="M684 292l12-4M708 288l12 4" stroke="#2a1810" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- свитер -->
+            <path d="M666 342 Q668 322 690 320 L716 320 Q738 322 740 342 L744 408 Q702 420 662 408 Z" fill="#8a3a45" stroke="#5a232d" stroke-width="2"/>
+            <path d="M666 342 Q668 322 690 320 L716 320 Q738 322 740 342" fill="none" stroke="#a94c58" stroke-width="2"/>
+            <path d="M690 320 Q702 336 716 320" fill="none" stroke="#5a232d" stroke-width="3"/>
+            <rect x="662" y="324" width="82" height="88" fill="url(#sideShade)" opacity=".55"/>
+            <!-- шея -->
+            <rect x="692" y="318" width="22" height="16" rx="6" fill="#a76e4a"/>
+            <!-- волосы: объёмные кудри -->
+            <g fill="#3a2217">
+              <circle cx="668" cy="292" r="22"/><circle cx="740" cy="292" r="22"/><circle cx="676" cy="268" r="24"/><circle cx="730" cy="268" r="24"/>
+              <circle cx="702" cy="256" r="28"/><circle cx="662" cy="322" r="14"/><circle cx="746" cy="322" r="14"/><circle cx="660" cy="308" r="16"/><circle cx="748" cy="308" r="16"/>
+            </g>
+            <g fill="none" stroke="#5a3826" stroke-width="2" stroke-linecap="round"><path d="M668 280q6-6 12 0M690 252q8-6 14 0M716 258q8-6 14 0M740 284q6-6 12 0M666 316q5-6 10 0M730 318q5-6 10 0"/></g>
+            <!-- лицо -->
+            <ellipse cx="702" cy="296" rx="25" ry="30" fill="url(#skinDark)"/>
+            <path d="M678 282 Q702 258 726 282 Q720 270 702 268 Q684 270 678 282Z" fill="#3a2217"/>
+            <ellipse cx="692" cy="298" rx="4.2" ry="3.4" fill="#fff"/><ellipse cx="714" cy="298" rx="4.2" ry="3.4" fill="#fff"/>
+            <circle cx="692" cy="299" r="2.4" fill="#1d120b"/><circle cx="714" cy="299" r="2.4" fill="#1d120b"/>
+            <path d="M684 290 Q692 285 699 289 M706 289 Q713 285 721 290" stroke="#2a1810" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M702 300 Q699 309 704 310" stroke="#7a4a2e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <path d="M693 317 Q702 322 711 317" stroke="#7a2f2f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <circle cx="680" cy="306" r="2.2" fill="#e8c26a"/><circle cx="724" cy="306" r="2.2" fill="#e8c26a"/>
           </g>
           <g data-hot="book" class="hot">
-            <rect x="676" y="316" width="56" height="52" rx="3" fill="#3c6e71" stroke="#1f3b3d" stroke-width="2.5" transform="rotate(-4 704 342)"/>
-            <path d="M704 316v52" stroke="#1f3b3d" stroke-width="2" transform="rotate(-4 704 342)"/>
-            <text id="book-title" x="704" y="344" text-anchor="middle" font-size="7.5" fill="#f3ecd2" transform="rotate(-4 704 342)">ОПАСНЫЕ ЛЮДИ</text>
-            <circle cx="676" cy="360" r="7" fill="#b9805a"/><circle cx="732" cy="357" r="7" fill="#b9805a"/>
+            <rect x="676" y="334" width="56" height="52" rx="3" fill="#3c6e71" stroke="#1f3b3d" stroke-width="2.5" transform="rotate(-4 704 360)"/>
+            <rect x="680" y="338" width="48" height="44" fill="#4a8588" transform="rotate(-4 704 360)" opacity=".5"/>
+            <path d="M704 334v52" stroke="#1f3b3d" stroke-width="2" transform="rotate(-4 704 360)"/>
+            <text id="book-title" x="704" y="362" text-anchor="middle" font-size="7.5" fill="#f3ecd2" transform="rotate(-4 704 360)">ОПАСНЫЕ ЛЮДИ</text>
+            <ellipse cx="676" cy="378" rx="7" ry="8" fill="#a76e4a"/><ellipse cx="732" cy="374" rx="7" ry="8" fill="#a76e4a"/>
           </g>
         </g>
 
         <!-- ============ ПИТЕР ============ -->
         <g id="peter" transform="translate(485,440)">
-          <ellipse cx="0" cy="2" rx="48" ry="7" fill="rgba(0,0,0,.35)"/>
+          <ellipse cx="0" cy="2" rx="52" ry="7" fill="rgba(0,0,0,.4)"/>
           <g data-hot="peter" class="hot">
-            <rect x="-24" y="-112" width="19" height="108" rx="7" data-part="legs"/>
-            <rect x="5" y="-112" width="19" height="108" rx="7" data-part="legs"/>
-            <rect x="-27" y="-14" width="25" height="14" rx="5" fill="#1b1b22"/><rect x="2" y="-14" width="25" height="14" rx="5" fill="#1b1b22"/>
-            <rect x="-34" y="-232" width="68" height="128" rx="16" data-part="body"/>
-            <rect x="-34" y="-232" width="68" height="128" rx="16" fill="url(#webPat)" class="webs"/>
-            <rect x="-24" y="-112" width="19" height="108" rx="7" fill="url(#webPat)" class="webs"/>
-            <rect x="5" y="-112" width="19" height="108" rx="7" fill="url(#webPat)" class="webs"/>
-            <path d="M0 -205l-9 24h18z M-10 -197l-12 6 M10 -197l12 6" data-part="emblem" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- ноги -->
+            <path d="M-29,-126 L-3,-126 L-6,-22 L-26,-22 Z" data-part="legs"/>
+            <path d="M3,-126 L29,-126 L26,-22 L6,-22 Z" data-part="legs"/>
+            <path d="M-29,-126 L-3,-126 L-6,-22 L-26,-22 Z" fill="url(#webPat)" class="webs"/>
+            <path d="M3,-126 L29,-126 L26,-22 L6,-22 Z" fill="url(#webPat)" class="webs"/>
+            <!-- ботинки (цвет маски) -->
+            <path d="M-26,-52 L-6,-52 L-6,-8 L-34,-8 Q-36,-14 -30,-22 Z" data-part="mask"/>
+            <path d="M6,-52 L26,-52 L34,-8 L6,-8 Z" data-part="mask"/>
+            <path d="M-35,-8 L-5,-8 L-5,0 L-38,0 Z" fill="#1b1b22"/><path d="M5,-8 L35,-8 L38,0 L5,0 Z" fill="#1b1b22"/>
+            <path d="M-29,-126 L29,-126 L26,-22 L-26,-22 Z" fill="url(#sideShade)" opacity=".55"/>
+            <!-- торс -->
+            <path d="M-42,-226 C-28,-240 28,-240 42,-226 L33,-122 C20,-112 -20,-112 -33,-122 Z" data-part="body"/>
+            <path d="M-42,-226 L-33,-122 L-22,-118 L-25,-226 Z" data-part="legs"/>
+            <path d="M42,-226 L33,-122 L22,-118 L25,-226 Z" data-part="legs"/>
+            <path d="M-42,-226 C-28,-240 28,-240 42,-226 L33,-122 C20,-112 -20,-112 -33,-122 Z" fill="url(#webPat)" class="webs"/>
+            <path d="M-42,-226 C-28,-240 28,-240 42,-226 L33,-122 C20,-112 -20,-112 -33,-122 Z" fill="url(#sideShade)" opacity=".5"/>
+            <path d="M-20,-208 Q0,-196 20,-208 M-14,-178 Q0,-170 14,-178" stroke="#fff" stroke-opacity=".14" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M0 -205l-9 24h18z M-10 -197l-12 6 M10 -197l12 6 M-8 -185l-10 8 M8 -185l10 8" data-part="emblem" stroke-width="2.4" stroke-linecap="round"/>
             <g class="patches"><rect x="-26" y="-150" width="16" height="14" fill="#e9dfc3" opacity=".85" stroke="#6b5e3a" stroke-dasharray="3 2"/><path d="M12 -140l14 4" stroke="#e9dfc3" stroke-width="2" stroke-dasharray="3 2"/></g>
-            <path d="M-34 -222l-20 100" stroke-width="19" stroke-linecap="round" data-part="body" fill="none" transform="translate(-4 0)"/>
-            <path d="M34 -222l20 100" stroke-width="19" stroke-linecap="round" data-part="body" fill="none" transform="translate(4 0)"/>
-            <rect x="-65" y="-130" width="17" height="9" rx="3" fill="#2d2f36" class="wrist"/>
-            <rect x="48" y="-130" width="17" height="9" rx="3" fill="#2d2f36" class="wrist"/>
+            <!-- руки -->
+            <path d="M-37,-222 Q-58,-176 -55,-120" stroke-width="16" fill="none" data-part="body" stroke-linecap="round"/>
+            <path d="M37,-222 Q58,-176 57,-120" stroke-width="16" fill="none" data-part="body" stroke-linecap="round"/>
+            <path d="M-37,-222 Q-58,-176 -55,-120" stroke="url(#webPat)" stroke-width="16" fill="none" class="webs" stroke-linecap="round"/>
+            <path d="M37,-222 Q58,-176 57,-120" stroke="url(#webPat)" stroke-width="16" fill="none" class="webs" stroke-linecap="round"/>
+            <path d="M-37,-222 Q-58,-176 -55,-120" stroke="#000" stroke-opacity=".18" stroke-width="5" fill="none" stroke-linecap="round" transform="translate(5,0)"/>
+            <path d="M37,-222 Q58,-176 57,-120" stroke="#000" stroke-opacity=".18" stroke-width="5" fill="none" stroke-linecap="round" transform="translate(-5,0)"/>
+            <rect x="-64" y="-132" width="17" height="9" rx="3" fill="#2d2f36" class="wrist"/>
+            <rect x="49" y="-132" width="17" height="9" rx="3" fill="#2d2f36" class="wrist"/>
             <circle cx="-56" cy="-112" r="9" data-part="body"/><circle cx="57" cy="-112" r="9" data-part="body"/>
-            <g class="glow"><rect x="-65" y="-131" width="17" height="3" fill="#7ff3ff"/><rect x="48" y="-131" width="17" height="3" fill="#7ff3ff"/><rect x="-34" y="-110" width="68" height="3" fill="#e7b84a"/></g>
+            <g class="glow"><rect x="-64" y="-133" width="17" height="3" fill="#7ff3ff"/><rect x="49" y="-133" width="17" height="3" fill="#7ff3ff"/><rect x="-33" y="-112" width="66" height="3" fill="#e7b84a"/></g>
             <g id="mask-hand" style="display:none"><path d="M54 -100q10 -16 20 0q-4 10 -10 10q-6 0 -10 -10z" fill="#d3202a" stroke="#6b1016" stroke-width="1.5"/></g>
-            <g id="head" transform="translate(0,-262)">
+            <!-- шея -->
+            <rect x="-10" y="-248" width="20" height="18" rx="6" data-part="body"/>
+            <g id="head" transform="translate(0,-266)">
               <g id="face-g" style="display:none">
-                <circle r="31" fill="#e3b48f"/>
-                <path d="M-32 -6c-2-30 12-38 32-38s34 8 32 38c-6-14-18-20-32-20s-26 6-32 20z" fill="#4a2f1c"/>
-                <circle cx="-11" cy="2" r="3.2" fill="#2a1a10"/><circle cx="11" cy="2" r="3.2" fill="#2a1a10"/>
-                <path d="M-14 -7l8-2M6 -9l8 2" stroke="#3a2415" stroke-width="2.4" stroke-linecap="round"/>
-                <path d="M-9 14q9 7 18 0" fill="none" stroke="#9b5a3a" stroke-width="2.6" stroke-linecap="round"/>
+                <ellipse cx="-24" cy="2" rx="4.5" ry="8" fill="#d9a07a"/><ellipse cx="24" cy="2" rx="4.5" ry="8" fill="#d9a07a"/>
+                <path d="M-22,-8 C-22,-34 22,-34 22,-8 L21,12 C20,26 8,33 0,33 C-8,33 -20,26 -21,12 Z" fill="url(#skinG)"/>
+                <path d="M-20,12 Q0,34 20,12 Q18,28 0,34 Q-18,28 -20,12Z" fill="#000" opacity=".07"/>
+                <path d="M-25,-4 C-30,-32 -8,-42 8,-38 C26,-36 30,-18 24,-4 C22,-14 16,-22 6,-22 L-6,-26 C-14,-20 -22,-14 -25,-4Z" fill="#4a2f1c"/>
+                <path d="M-16,-30 Q-6,-40 8,-35 M-22,-14 Q-16,-30 -4,-32" stroke="#6b4429" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                <path d="M-15,-6 Q-9,-10 -3,-7 M3,-7 Q9,-10 15,-6" stroke="#3a2415" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                <ellipse cx="-9" cy="-1" rx="4" ry="3.2" fill="#fff"/><ellipse cx="9" cy="-1" rx="4" ry="3.2" fill="#fff"/>
+                <circle cx="-8.5" cy="-0.5" r="2.4" fill="#4a2c14"/><circle cx="9.5" cy="-0.5" r="2.4" fill="#4a2c14"/><circle cx="-8" cy="-1.2" r=".8" fill="#fff"/><circle cx="10" cy="-1.2" r=".8" fill="#fff"/>
+                <path d="M0 0 Q-3 10 2 11" stroke="#b37556" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                <path d="M-10 19 Q0 26 10 19" stroke="#9b4a3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                <circle cx="-12" cy="11" r="1.2" fill="#b0724f"/><circle cx="12" cy="10" r="1.2" fill="#b0724f"/>
               </g>
               <g id="mask-g">
-                <circle r="32" data-part="mask"/>
-                <circle r="32" fill="url(#webPat)" class="webs"/>
+                <ellipse rx="25" ry="31" cx="0" cy="-2" data-part="mask"/>
+                <ellipse rx="25" ry="31" cx="0" cy="-2" fill="url(#webPat)" class="webs"/>
+                <ellipse rx="25" ry="31" cx="0" cy="-2" fill="url(#sideShade)" opacity=".55"/>
                 <g id="lenses">
-                  <path d="M-24 -4q8-14 20-6q-2 14-20 6z" fill="#fff" stroke="#111" stroke-width="2.5" class="lens"/>
-                  <path d="M24 -4q-8-14-20-6q2 14 20 6z" fill="#fff" stroke="#111" stroke-width="2.5" class="lens"/>
+                  <path d="M-23 -2 Q-12 -18 -2 -6 Q-8 8 -23 -2Z" fill="#fff" stroke="#111" stroke-width="2.6" class="lens"/>
+                  <path d="M23 -2 Q12 -18 2 -6 Q8 8 23 -2Z" fill="#fff" stroke="#111" stroke-width="2.6" class="lens"/>
                 </g>
-                <g class="goggles"><circle cx="-14" cy="-6" r="11" fill="#9fd4e6" fill-opacity=".55" stroke="#2d2f36" stroke-width="3.5"/><circle cx="14" cy="-6" r="11" fill="#9fd4e6" fill-opacity=".55" stroke="#2d2f36" stroke-width="3.5"/><path d="M-3 -6h6" stroke="#2d2f36" stroke-width="3"/></g>
-                <g class="goldrim"><path d="M-24 -4q8-14 20-6q-2 14-20 6z M24 -4q-8-14-20-6q2 14 20 6z" fill="none" stroke="#e7b84a" stroke-width="2.5"/></g>
+                <g class="goggles"><circle cx="-12" cy="-4" r="11" fill="#9fd4e6" fill-opacity=".55" stroke="#2d2f36" stroke-width="3.5"/><circle cx="12" cy="-4" r="11" fill="#9fd4e6" fill-opacity=".55" stroke="#2d2f36" stroke-width="3.5"/><path d="M-1 -4h2" stroke="#2d2f36" stroke-width="3"/></g>
+                <g class="goldrim"><path d="M-23 -2 Q-12 -18 -2 -6 Q-8 8 -23 -2Z M23 -2 Q12 -18 2 -6 Q8 8 23 -2Z" fill="none" stroke="#e7b84a" stroke-width="2.5"/></g>
               </g>
             </g>
           </g>

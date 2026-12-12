@@ -156,7 +156,7 @@
       </g>
 
       <!-- ================= ФОНОВЫЙ РОБОТ ДУБИНА (СПРАВА НА ВТОРОМ ПЛАНЕ) ================= -->
-      <g id="dummy-bot" class="clickable" transform="translate(1155, 630) scale(0.84)" opacity="0.72" onclick="pokeDummy()">
+      <g id="dummy-bot" class="clickable" transform="translate(1155, 630) scale(0.84)" opacity="0.92" onclick="pokeDummy()">
         <rect x="-42" y="-22" width="84" height="22" rx="5" fill="#1f2936" stroke="#3c4d63" stroke-width="2" />
         <circle cx="-26" cy="0" r="10" fill="#10161f" stroke="#4d6078" stroke-width="2" />
         <circle cx="26" cy="0" r="10" fill="#10161f" stroke="#4d6078" stroke-width="2" />
@@ -209,21 +209,35 @@
         <path d="M-44,75 L44,75 L35,218 L-35,218 Z" fill="url(#shirtGrad)" stroke="#2b3442" stroke-width="1.5" />
         <path d="M-18,75 L0,96 L18,75" fill="none" stroke="#394454" stroke-width="2" />
 
-        <g id="arc-reactor-btn" class="clickable reactor-pulse" transform="translate(0, 126)" onclick="clickArcReactor(event)">
-          <circle cx="0" cy="0" r="18" fill="rgba(0, 229, 255, 0.22)" />
-          <circle cx="0" cy="0" r="12" fill="#0b2236" stroke="#00e5ff" stroke-width="2" />
-          <polygon points="0,-8 7,5 -7,5" fill="#9ef7ff" filter="url(#neonBlue)" />
-          <circle cx="0" cy="0" r="3.5" fill="#ffffff" />
+        <g transform="translate(0, 124)">
+          <circle cx="0" cy="0" r="30" fill="url(#holoGlow)" opacity="0.55" pointer-events="none" />
+          <g id="arc-reactor-btn" class="clickable reactor-pulse" onclick="clickArcReactor(event)">
+            <circle cx="0" cy="0" r="19" fill="#07151f" stroke="#5b6b7a" stroke-width="3" />
+            <circle cx="0" cy="0" r="15" fill="#0b2236" stroke="#00e5ff" stroke-width="2" />
+            <g stroke="#7ceeff" stroke-width="1.4" opacity="0.9">
+              <line x1="0" y1="-15" x2="0" y2="-10" /><line x1="0" y1="15" x2="0" y2="10" />
+              <line x1="-15" y1="0" x2="-10" y2="0" /><line x1="15" y1="0" x2="10" y2="0" />
+              <line x1="-10.6" y1="-10.6" x2="-7" y2="-7" /><line x1="10.6" y1="-10.6" x2="7" y2="-7" />
+              <line x1="-10.6" y1="10.6" x2="-7" y2="7" /><line x1="10.6" y1="10.6" x2="7" y2="7" />
+            </g>
+            <circle cx="0" cy="0" r="9" fill="rgba(0,229,255,0.35)" />
+            <polygon points="0,-8 7,5 -7,5" fill="#bffaff" filter="url(#neonBlue)" />
+            <circle cx="0" cy="0" r="3.6" fill="#ffffff" />
+          </g>
         </g>
 
         <g id="tony-arm-left" transform="translate(-44, 82)">
           <path d="M0,0 L-18,68 L-8,128 L6,125 L0,68 L10,12 Z" fill="url(#skinGrad)" />
+          <path d="M0,0 L-18,68 L-11,108 L5,104 L0,68 L10,12 Z" fill="#5d6773" stroke="#434b55" stroke-width="1" />
+          <path d="M-12,106 L5,103" stroke="#3a4149" stroke-width="3" />
           <path d="M0,0 L-12,38 L6,42 L10,10 Z" fill="url(#shirtGrad)" />
           <ellipse cx="-1" cy="133" rx="7" ry="9" fill="url(#skinGrad)" />
         </g>
 
         <g id="tony-arm-right" transform="translate(44, 82)">
           <path d="M0,0 L24,52 L58,36 L63,46 L20,68 L-8,15 Z" fill="url(#skinGrad)" />
+          <path d="M0,0 L24,52 L50,40 L54,50 L20,68 L-8,15 Z" fill="#5d6773" stroke="#434b55" stroke-width="1" />
+          <path d="M50,40 L54,50" stroke="#3a4149" stroke-width="3" />
           <path d="M0,0 L16,34 L-2,40 L-9,12 Z" fill="url(#shirtGrad)" />
           <circle cx="64" cy="40" r="7.5" fill="url(#skinGrad)" />
           <line id="hand-beam" x1="68" y1="38" x2="170" y2="-5" stroke="rgba(0, 229, 255, 0.45)" stroke-width="1.5" stroke-dasharray="4 4" />
@@ -250,7 +264,7 @@
         <circle cx="0" cy="0" r="108" fill="none" stroke="rgba(0, 229, 255, 0.35)" stroke-width="1.2" stroke-dasharray="12 6" class="spin-slow" />
         <circle cx="0" cy="0" r="88" fill="none" stroke="rgba(0, 229, 255, 0.25)" stroke-width="1" stroke-dasharray="4 8" class="spin-reverse" />
 
-        <g stroke="#00e5ff" stroke-width="1.8" fill="rgba(0, 216, 255, 0.12)" filter="url(#neonBlue)">
+        <g class="holo-view" data-view="0"><g stroke="#00e5ff" stroke-width="1.8" fill="rgba(0, 216, 255, 0.12)" filter="url(#neonBlue)">
           <path d="M-48,-48 C-48,-88 48,-88 48,-48 L54,18 C54,54 24,78 0,78 C-24,78 -54,54 -54,18 Z" />
           <path d="M-34,-42 L-14,-24 L14,-24 L34,-42 L38,14 L22,58 L-22,58 L-38,14 Z" fill="rgba(0, 229, 255, 0.18)" />
           <polygon points="-30,-4 -10,2 -12,9 -32,3" fill="#aef8ff" />
@@ -267,12 +281,39 @@
         <line x1="32" y1="-2" x2="55" y2="-62" stroke="#00d8ff" stroke-width="0.9" />
         <text x="58" y="45" fill="#9beeff" font-size="9">СЕРВОПРИВОД ЗАБРАЛА</text>
         <line x1="38" y1="22" x2="55" y2="42" stroke="#00d8ff" stroke-width="0.9" />
+        </g>
+        <g class="holo-view" data-view="1" style="display:none">
+          <g stroke="#ffd36b" stroke-width="1.8" fill="rgba(255,196,60,0.12)" filter="url(#neonBlue)">
+            <path d="M-50,-52 C-50,-92 50,-92 50,-52 L56,22 C56,56 28,80 0,80 C-28,80 -56,56 -56,22 Z" />
+            <path d="M-40,-40 L40,-40 L44,10 L30,52 L-30,52 L-44,10 Z" fill="rgba(255,196,60,0.2)" />
+            <rect x="-36" y="-8" width="28" height="9" rx="2" fill="#fff2b0" />
+            <rect x="8" y="-8" width="28" height="9" rx="2" fill="#fff2b0" />
+            <path d="M-12,34 L12,34 M-9,40 L9,40" fill="none" />
+          </g>
+          <line x1="-130" y1="0" x2="130" y2="0" stroke="rgba(255,211,107,0.3)" stroke-width="0.8" stroke-dasharray="5 5" />
+          <text x="-140" y="-122" fill="#ffd36b" font-size="11" font-weight="bold" letter-spacing="1">CAD // ШЛЕМ MARK III [РЕЖ. 02]</text>
+          <text x="-140" y="-106" fill="#e8c989" font-size="9">СПЛАВ: ЗОЛОТО-ТИТАН (КЛАССИКА)</text>
+          <text x="58" y="-4" fill="#ffe7a8" font-size="9">ГЛАЗНЫЕ ЩЕЛИ</text>
+          <text x="58" y="50" fill="#ffe7a8" font-size="9">НАЩЁЧНИКИ</text>
+        </g>
+        <g class="holo-view" data-view="2" style="display:none">
+          <g stroke="#00e5ff" stroke-width="1" fill="none" opacity="0.95">
+            <ellipse cx="0" cy="-4" rx="54" ry="74" /><ellipse cx="0" cy="-4" rx="36" ry="74" /><ellipse cx="0" cy="-4" rx="16" ry="74" />
+            <ellipse cx="0" cy="-4" rx="54" ry="18" /><ellipse cx="0" cy="-34" rx="48" ry="14" /><ellipse cx="0" cy="26" rx="46" ry="14" />
+            <line x1="0" y1="-78" x2="0" y2="70" /><line x1="-54" y1="-4" x2="54" y2="-4" />
+          </g>
+          <g fill="#aef8ff"><circle cx="-54" cy="-4" r="2.6" /><circle cx="54" cy="-4" r="2.6" /><circle cx="0" cy="-78" r="2.6" /><circle cx="0" cy="70" r="2.6" /><circle cx="36" cy="-34" r="2.2" /><circle cx="-36" cy="26" r="2.2" /></g>
+          <text x="-140" y="-122" fill="#00e5ff" font-size="11" font-weight="bold" letter-spacing="1">CAD // КАРКАС ШЛЕМА [РЕЖ. 03]</text>
+          <text x="-140" y="-106" fill="#7cd8f5" font-size="9">СЕТКА ПОВЕРХНОСТЕЙ · 4096 УЗЛОВ</text>
+          <text x="62" y="-34" fill="#9beeff" font-size="9">ТОЧКА ОПОРЫ</text>
+        </g>
         <text x="0" y="130" text-anchor="middle" fill="#63b8d6" font-size="9">ПЕРЕТАСКИВАЙТЕ МЫШЬЮ • КОЛЁСИКО: МАСШТАБ</text>
+              <g class="holo-switch" transform="translate(106,-136)"><rect width="40" height="16" rx="4" fill="rgba(0,229,255,0.2)" stroke="#00e5ff" stroke-width="1"/><text class="holo-count" x="20" y="11.5" text-anchor="middle" fill="#bffaff" font-size="9.5" font-weight="bold">↻ 1/3</text></g>
       </g>
 
       <g id="holo-reactor" class="draggable-holo" data-x="1055" data-y="185" data-scale="1" transform="translate(1055, 185) scale(1)">
         <rect x="-125" y="-85" width="250" height="170" rx="8" fill="rgba(0, 28, 48, 0.45)" stroke="#00d8ff" stroke-width="1.3" />
-        <text x="-112" y="-64" fill="#00e5ff" font-size="10.5" font-weight="bold">СХЕМА УЗЛОВ: РЕАКТОР</text>
+<g class="holo-view" data-view="0">        <text x="-112" y="-64" fill="#00e5ff" font-size="10.5" font-weight="bold">СХЕМА УЗЛОВ: РЕАКТОР</text>
         <circle cx="-55" cy="10" r="42" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-dasharray="8 4" class="spin-slow" />
         <circle cx="-55" cy="10" r="26" fill="rgba(0, 229, 255, 0.16)" stroke="#7ceeff" stroke-width="1.5" />
         <polygon points="-55,-8 -40,18 -70,18" fill="none" stroke="#ffffff" stroke-width="1.4" />
@@ -283,10 +324,26 @@
         <text x="5" y="50" fill="#8ce8ff" font-size="9.5">СТАБИЛЬНОСТЬ:</text>
         <text x="5" y="65" fill="#52ff9e" font-size="11" font-weight="bold">99.8%</text>
       </g>
+        <g class="holo-view" data-view="1" style="display:none">
+          <text x="-112" y="-64" fill="#00e5ff" font-size="10.5" font-weight="bold">ТЕМПЕРАТУРА ЯДРА</text>
+          <g stroke="rgba(0,229,255,0.25)" stroke-width="0.8"><line x1="-108" y1="-40" x2="108" y2="-40" /><line x1="-108" y1="-10" x2="108" y2="-10" /><line x1="-108" y1="20" x2="108" y2="20" /><line x1="-108" y1="50" x2="108" y2="50" /></g>
+          <polyline points="-108,42 -84,24 -60,32 -36,2 -12,16 12,-18 36,-6 60,-32 84,-16 108,-28" fill="none" stroke="#00e5ff" stroke-width="2" filter="url(#neonBlue)" />
+          <circle cx="60" cy="-32" r="3.5" fill="#fff" />
+          <text x="-112" y="68" fill="#7cd8f5" font-size="9">ПИК: 318 K · НОРМА: 290–330 K</text>
+        </g>
+        <g class="holo-view" data-view="2" style="display:none">
+          <text x="-112" y="-64" fill="#00e5ff" font-size="10.5" font-weight="bold">НОВЫЙ ЭЛЕМЕНТ</text>
+          <g stroke="#00e5ff" stroke-width="1.5" fill="none"><polygon points="0,-34 29,-17 29,17 0,34 -29,17 -29,-17" /><polygon points="0,-18 15,-9 15,9 0,18 -15,9 -15,-9" stroke="#7ceeff" /><line x1="0" y1="-34" x2="0" y2="-18" /><line x1="29" y1="-17" x2="15" y2="-9" /><line x1="29" y1="17" x2="15" y2="9" /><line x1="0" y1="34" x2="0" y2="18" /><line x1="-29" y1="17" x2="-15" y2="9" /><line x1="-29" y1="-17" x2="-15" y2="-9" /></g>
+          <g fill="#aef8ff"><circle cx="0" cy="-34" r="3.5" /><circle cx="29" cy="-17" r="3.5" /><circle cx="29" cy="17" r="3.5" /><circle cx="0" cy="34" r="3.5" /><circle cx="-29" cy="17" r="3.5" /><circle cx="-29" cy="-17" r="3.5" /></g>
+          <text x="52" y="-6" fill="#8ce8ff" font-size="9.5">СТРУКТУРА:</text><text x="52" y="9" fill="#fff" font-size="10.5" font-weight="bold">ГЕКСАГОН</text>
+          <text x="-112" y="68" fill="#7cd8f5" font-size="9">ПАЛЛАДИЙ ЗАМЕНЁН · ЯДРО СТАБИЛЬНО</text>
+        </g>
+        <g class="holo-switch" transform="translate(78,-81)"><rect width="40" height="16" rx="4" fill="rgba(0,229,255,0.2)" stroke="#00e5ff" stroke-width="1"/><text class="holo-count" x="20" y="11.5" text-anchor="middle" fill="#bffaff" font-size="9.5" font-weight="bold">↻ 1/3</text></g>
+      </g>
 
       <g id="holo-telemetry" class="draggable-holo" data-x="1055" data-y="385" data-scale="1" transform="translate(1055, 385) scale(1)">
         <rect x="-125" y="-75" width="250" height="150" rx="8" fill="rgba(0, 28, 48, 0.45)" stroke="#00d8ff" stroke-width="1.3" />
-        <text x="-112" y="-54" fill="#00e5ff" font-size="10.5" font-weight="bold">БАЛЛИСТИКА И РЕПУЛЬСОРЫ</text>
+<g class="holo-view" data-view="0">        <text x="-112" y="-54" fill="#00e5ff" font-size="10.5" font-weight="bold">БАЛЛИСТИКА И РЕПУЛЬСОРЫ</text>
         <g transform="translate(-105, 35)" fill="rgba(0, 229, 255, 0.55)">
           <rect x="0" y="-42" width="16" height="42" />
           <rect x="24" y="-65" width="16" height="65" />
@@ -299,15 +356,43 @@
         </g>
         <text x="-112" y="58" fill="#7cd8f5" font-size="9">КАЛИБРОВКА ИМПУЛЬСА: АКТИВНА</text>
       </g>
+        <g class="holo-view" data-view="1" style="display:none">
+          <text x="-112" y="-54" fill="#00e5ff" font-size="10.5" font-weight="bold">ТЯГА ПО ВРЕМЕНИ</text>
+          <g stroke="rgba(0,229,255,0.25)" stroke-width="0.8"><line x1="-108" y1="-30" x2="108" y2="-30" /><line x1="-108" y1="-4" x2="108" y2="-4" /><line x1="-108" y1="22" x2="108" y2="22" /></g>
+          <polyline points="-108,40 -80,22 -52,26 -24,-8 4,-22 32,-2 60,-34 88,-20 108,-40" fill="none" stroke="#00e5ff" stroke-width="2" filter="url(#neonBlue)" />
+          <polyline points="-108,44 -80,36 -52,40 -24,26 4,20 32,28 60,10 88,16 108,6" fill="none" stroke="#ff9d00" stroke-width="1.6" stroke-dasharray="4 3" />
+          <text x="-112" y="62" fill="#7cd8f5" font-size="9">СИНИЙ — ТЯГА · ОРАНЖЕВЫЙ — НАГРЕВ</text>
+        </g>
+        <g class="holo-view" data-view="2" style="display:none">
+          <text x="-112" y="-54" fill="#00e5ff" font-size="10.5" font-weight="bold">РАДАР СИСТЕМ</text>
+          <g transform="translate(-30,8)" fill="none" stroke="rgba(0,229,255,0.4)" stroke-width="1"><polygon points="0,-46 44,-14 27,38 -27,38 -44,-14" /><polygon points="0,-28 27,-8 16,23 -16,23 -27,-8" /><line x1="0" y1="-46" x2="0" y2="0" /><line x1="44" y1="-14" x2="0" y2="0" /><line x1="27" y1="38" x2="0" y2="0" /><line x1="-27" y1="38" x2="0" y2="0" /><line x1="-44" y1="-14" x2="0" y2="0" /><polygon points="0,-40 34,-10 18,30 -20,28 -36,-8" fill="rgba(0,229,255,0.28)" stroke="#00e5ff" stroke-width="1.6" /></g>
+          <text x="40" y="-20" fill="#8ce8ff" font-size="9.5">ТЯГА · 92%</text><text x="40" y="-4" fill="#8ce8ff" font-size="9.5">ЩИТ · 88%</text><text x="40" y="12" fill="#8ce8ff" font-size="9.5">СВЯЗЬ · 99%</text><text x="40" y="28" fill="#8ce8ff" font-size="9.5">ОБЗОР · 96%</text>
+        </g>
+        <g class="holo-switch" transform="translate(78,-71)"><rect width="40" height="16" rx="4" fill="rgba(0,229,255,0.2)" stroke="#00e5ff" stroke-width="1"/><text class="holo-count" x="20" y="11.5" text-anchor="middle" fill="#bffaff" font-size="9.5" font-weight="bold">↻ 1/3</text></g>
+      </g>
 
       <g id="holo-chest" class="draggable-holo" data-x="365" data-y="145" data-scale="0.95" transform="translate(365, 145) scale(0.95)">
         <rect x="-85" y="-65" width="170" height="130" rx="8" fill="rgba(0, 28, 48, 0.42)" stroke="#00d8ff" stroke-width="1.2" />
-        <text x="-74" y="-46" fill="#00e5ff" font-size="9.5" font-weight="bold">КАРКАС БРОНИ</text>
+<g class="holo-view" data-view="0">        <text x="-74" y="-46" fill="#00e5ff" font-size="9.5" font-weight="bold">КАРКАС БРОНИ</text>
         <path d="M-35,-24 L35,-24 L26,28 L0,38 L-26,28 Z" fill="rgba(0, 216, 255, 0.14)" stroke="#00e5ff" stroke-width="1.4" />
         <circle cx="0" cy="-2" r="9" fill="none" stroke="#9ef7ff" stroke-width="1.5" />
         <text x="0" y="54" text-anchor="middle" fill="#8ce8ff" font-size="8.5">ЦЕЛОСТНОСТЬ: 100%</text>
       </g>
-    </svg>
+        <g class="holo-view" data-view="1" style="display:none">
+          <text x="-74" y="-46" fill="#00e5ff" font-size="9.5" font-weight="bold">ПЕРЧАТКА</text>
+          <g fill="rgba(0,216,255,0.14)" stroke="#00e5ff" stroke-width="1.4"><rect x="-22" y="-30" width="44" height="46" rx="8" /><rect x="-30" y="16" width="60" height="12" rx="4" /></g>
+          <circle cx="0" cy="-8" r="11" fill="none" stroke="#9ef7ff" stroke-width="1.5" /><circle cx="0" cy="-8" r="4" fill="#fff" />
+          <text x="0" y="54" text-anchor="middle" fill="#8ce8ff" font-size="8.5">РЕПУЛЬСОР ЛАДОНИ: ГОТОВ</text>
+        </g>
+        <g class="holo-view" data-view="2" style="display:none">
+          <text x="-74" y="-46" fill="#00e5ff" font-size="9.5" font-weight="bold">БОТИНОК</text>
+          <g fill="rgba(0,216,255,0.14)" stroke="#00e5ff" stroke-width="1.4"><path d="M-14,-30 L14,-30 L16,6 L40,14 L40,26 L-30,26 L-30,6 L-14,2 Z" /></g>
+          <path d="M-22,26 L-22,34 M-6,26 L-6,34 M10,26 L10,34 M26,26 L26,34" stroke="#ff9d00" stroke-width="2" />
+          <text x="0" y="54" text-anchor="middle" fill="#8ce8ff" font-size="8.5">СТАБИЛИЗАТОР ТЯГИ: 100%</text>
+        </g>
+        <g class="holo-switch" transform="translate(43,-62)"><rect width="40" height="16" rx="4" fill="rgba(0,229,255,0.2)" stroke="#00e5ff" stroke-width="1"/><text class="holo-count" x="20" y="11.5" text-anchor="middle" fill="#bffaff" font-size="9.5" font-weight="bold">↻ 1/3</text></g>
+      </g>
+        </svg>
   </div>
 
   <!-- НИЖНЯЯ ПАНЕЛЬ УПРАВЛЕНИЯ -->
@@ -332,11 +417,12 @@
       <button class="hud-btn" onclick="runDiagnostics()">Диагностика</button>
       <button class="hud-btn" onclick="testRepulsors()">Тест репульсоров</button>
       <button class="hud-btn" onclick="cycleSuits()">Костюмы</button>
+      <button class="hud-btn" onclick="cycleHoloImages()">Сменить изображения</button>
       <button class="hud-btn" onclick="resetHolos()">Выровнять голограммы</button>
       <button class="hud-btn" onclick="resetAllSystems()">Сброс систем</button>
     </div>
 
-    <div class="hint-bar">Кликайте по Тони (5× на реактор — секрет), Дубине, броне и кофеварке</div>
+    <div class="hint-bar">Кликайте по Тони (5× на реактор — секрет), Дубине, броне и кофеварке · на каждой голограмме есть кнопка ↻ смены картинки</div>
   </div>
 
   <script src="fx.js"></script>

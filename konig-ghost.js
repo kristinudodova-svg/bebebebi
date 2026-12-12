@@ -332,7 +332,7 @@ setInterval(() => {
 
 /* EXTRAS-START */
 (function () {
-  var CFG = {"konami": "konami", "eggs": {"konami": ["Идеальная синхронизация", "Оба смотрят в разные стороны. Это вершина близости.", "🤝"], "simon": ["Не называй меня так", "Гоуст: «…Только не по имени.»", "💀"], "price": ["Капитан Прайс одобряет", "Прайс издалека кивнул. Оба вытянулись по струнке.", "🚬"], "ghostsmile": ["Показалось?", "Гоуст улыбнулся? Нет, нет. Это игра света.", "🙂"], "blush": ["Кёниг залился краской", "Даже вуаль не помогла. Он очень старается.", "😳"], "divider": ["Стена", "Они посмотрели друг на друга. Одновременно. И сразу отвернулись.", "🧱"], "johnny": ["Джонни", "Гоуст: «…Он сам напросился.»", "🧨"]}, "words": {"simon": "simon", "саймон": "simon", "price": "price", "прайс": "price", "johnny": "johnny", "джонни": "johnny"}, "hot": [{"sel": "#konig-head", "name": "Кёниг", "lines": ["…м-м. П-привет. То есть… привет.", "Я… я не очень хорошо с людьми. И с не-людьми тоже.", "(Кёниг поправляет вуаль и смотрит в пол.)", "Если я начну говорить, остановить меня сможет только Гоуст. А он не станет.", "Н-не смотри так. У меня очки запотеют.", "Я могу уменьшиться в размерах? Нет. Тогда просто постою."], "egg": [7, "blush"]}, {"sel": "#konig-char", "name": "Кёниг (тело)", "lines": ["Мои руки сведены не специально. Они просто так лежат.", "Он такой большой, что тень от него накрывает полкомнаты.", "(Он делает шаг назад, чтобы занимать меньше места.)", "Ему неловко. Кажется, он готов провалиться сквозь пол.", "Тут у меня патроны. Не пугайся. Они… красные. Красиво же?"]}, {"sel": "#ghost-head", "name": "Гоуст", "lines": ["…", "Хм.", "Тише.", "(Гоуст кивнул. Это был целый разговор.)", "Не смотри на маску так долго.", "…Ладно. Я слушаю."], "egg": [7, "ghostsmile"]}, {"sel": "#ghost-char", "name": "Гоуст (тело)", "lines": ["Стою. Молчу. Рабочий день.", "Он скрестил руки. Это значит «всё в порядке».", "Тихо. Враг не дремлет. А ты — шумишь.", "(Гоуст едва заметно сдвинулся ближе к Кёнигу.)", "Ты слишком шумишь. Но ладно."]}, {"sel": ".center-divider", "name": "Невидимая стена", "lines": ["Между ними пролегла невидимая стена, которую никто не хочет ломать.", "Если приглядеться, стена тоньше, чем кажется.", "Оба смотрят на неё. Оба молчат."], "egg": [5, "divider"]}, {"sel": ".label-konig", "name": "Кёниг", "lines": ["Застенчивый — это когда ты большой, а чувствуешь себя маленьким.", "«Застенчивый» — его официальная должность."]}, {"sel": ".label-ghost", "name": "Гоуст", "lines": ["Интроверт. Вечеринки — это не про него.", "«Интроверт» написано у него на маске. Мелким шрифтом."]}, {"sel": "#val-konig-trust,#bar-konig-trust,#val-ghost-trust,#bar-ghost-trust", "name": "Доверие", "lines": ["Доверие растёт медленно. Очень.", "Полоска дрогнула. Это уже много.", "Тут важна каждая капля."]}, {"sel": "#val-hunger,#bar-hunger", "name": "Голод", "lines": ["Кёниг тихо урчит животом. Гоуст делает вид, что не слышит.", "Гоуст молча протягивает печенье. Вернее, не протягивает, а оставляет рядом."]}, {"sel": "#val-energy,#bar-energy", "name": "Энергия", "lines": ["Тишина экономит энергию. Они это знают.", "Они оба на минимуме. Это нормально."]}, {"sel": ".scene-box", "name": "Комната", "lines": ["Тишина. Обоим комфортно.", "Кто-то кашлянул. Оба вздрогнули.", "На фоне тикают часы. Или это сердце Кёнига.", "Стоят. Молчат. Это и есть дружба."]}]};
+  var CFG = {"konami": "konami", "eggs": {"konami": ["Идеальная синхронизация", "Оба смотрят в разные стороны. Это вершина близости.", "🤝"], "simon": ["Не называй меня так", "Гоуст: «…Только не по имени.»", "💀"], "price": ["Капитан Прайс одобряет", "Прайс издалека кивнул. Оба вытянулись по струнке.", "🚬"], "ghostsmile": ["Показалось?", "Гоуст улыбнулся? Нет, нет. Это игра света.", "🙂"], "blush": ["Кёниг залился краской", "Даже вуаль не помогла. Он очень старается.", "😳"], "divider": ["Стена", "Они посмотрели друг на друга. Одновременно. И сразу отвернулись.", "🧱"], "johnny": ["Джонни", "Гоуст: «…Он сам напросился.»", "🧨"]}, "words": {"simon": "simon", "саймон": "simon", "price": "price", "прайс": "price", "johnny": "johnny", "джонни": "johnny"}, "hot": [{"sel": "#konig-head", "name": "Кёниг", "lines": ["…м-м. П-привет. То есть… привет.", "Я… я не очень хорошо с людьми. И с не-людьми тоже.", "(Кёниг поправляет вуаль и смотрит в пол.)", "Если я начну говорить, остановить меня сможет только Гоуст. А он не станет.", "Н-не смотри так. У меня очки запотеют.", "Я могу уменьшиться в размерах? Нет. Тогда просто постою."], "egg": [7, "blush"], "who": "#konig-char"}, {"sel": "#konig-char", "name": "Кёниг", "lines": ["Мои руки сведены не специально. Они просто так лежат.", "Он такой большой, что тень от него накрывает полкомнаты.", "(Он делает шаг назад, чтобы занимать меньше места.)", "Ему неловко. Кажется, он готов провалиться сквозь пол.", "Тут у меня патроны. Не пугайся. Они… красные. Красиво же?"], "who": "#konig-char"}, {"sel": "#ghost-head", "name": "Гоуст", "lines": ["…", "Хм.", "Тише.", "(Гоуст кивнул. Это был целый разговор.)", "Не смотри на маску так долго.", "…Ладно. Я слушаю."], "egg": [7, "ghostsmile"], "who": "#ghost-char"}, {"sel": "#ghost-char", "name": "Гоуст", "lines": ["Стою. Молчу. Рабочий день.", "Он скрестил руки. Это значит «всё в порядке».", "Тихо. Враг не дремлет. А ты — шумишь.", "(Гоуст едва заметно сдвинулся ближе к Кёнигу.)", "Ты слишком шумишь. Но ладно."], "who": "#ghost-char"}, {"sel": ".center-divider", "name": "Гоуст", "lines": ["Это не стена. Это личное пространство.", "Граница. Не переходи, пожалуйста.", "Мы просто сидим на разных сторонах комнаты. Так удобнее."], "egg": [5, "divider"], "who": "#ghost-char"}, {"sel": ".label-konig", "name": "Кёниг", "lines": ["Застенчивый? Я? Ну… немного. Совсем чуть-чуть.", "Это просто осторожность. Я осторожный. Очень."], "who": "#konig-char"}, {"sel": ".label-ghost", "name": "Гоуст", "lines": ["Интроверт. Это не диагноз, это настройки по умолчанию.", "Я не молчу. Я экономлю слова."], "who": "#ghost-char"}, {"sel": "#val-konig-trust,#bar-konig-trust,#val-ghost-trust,#bar-ghost-trust", "name": "Кёниг", "lines": ["Доверие — это когда рядом можно и помолчать. Мы почти так умеем.", "Я стараюсь, чтобы тебе было со мной спокойно. Честно-честно.", "Если шкала растёт, значит, я всё делаю правильно. Наверное."], "who": "#konig-char"}, {"sel": "#val-hunger,#bar-hunger", "name": "Кёниг", "lines": ["Сытость? Я не голодный! …Ладно, чуть-чуть.", "Если у тебя есть бутерброд, я не откажусь. Но я не просил."], "who": "#konig-char"}, {"sel": "#val-energy,#bar-energy", "name": "Гоуст", "lines": ["Бодрость в норме. Не лезь, пока я пью кофе.", "Энергии хватит ещё на пару часов тишины."], "who": "#ghost-char"}, {"sel": ".scene-box", "name": "Гоуст", "lines": ["Комната как комната. Тихая. Пока ты ничего не трогаешь.", "Тут уютно. Не говори Кёнигу, что я так сказал.", "Никто не шумит. Лучший вечер на свете.", "Кёниг, хватит сопеть. Я слышу."], "who": "#ghost-char"}]};
   var counts = {}, bags = {}, typed = '', kpos = 0, bt, nt;
   var KON = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
   function mode() { return document.body.classList.contains('diplomator-mode') ? 'diplomator' : 'anton'; }
@@ -340,16 +340,22 @@ setInterval(() => {
     if (!bags[id] || !bags[id].length) bags[id] = lines.map(function (_, i) { return i; }).sort(function () { return Math.random() - 0.5; });
     return lines[bags[id].pop()];
   }
-  function bubble(name, text, x, y) {
+  function bubble(name, text, x, y, who) {
     var old = document.querySelector('.xb'); if (old) old.remove(); clearTimeout(bt);
-    var b = document.createElement('div'); b.className = 'xb';
+    var b = document.createElement('div'); b.className = 'xb say';
     var n = document.createElement('b'); n.textContent = name; b.appendChild(n); b.appendChild(document.createTextNode(text));
-    var below = y < 90;
-    b.style.left = Math.min(window.innerWidth - 150, Math.max(150, x)) + 'px';
-    b.style.top = (below ? y + 18 : y - 14) + 'px';
-    if (below) b.style.transform = 'translate(-50%, 0)';
-    document.body.appendChild(b);
-    bt = setTimeout(function () { b.style.opacity = 0; setTimeout(function () { b.remove(); }, 400); }, 3800);
+    b.style.visibility = 'hidden'; document.body.appendChild(b);
+    var el = null; try { el = who ? document.querySelector(who) : null; } catch (err) {}
+    var r = el ? el.getBoundingClientRect() : null;
+    if (r && !r.width && !r.height) r = null;
+    var vw = document.documentElement.clientWidth, bw = b.offsetWidth, bh = b.offsetHeight;
+    var cx = r ? r.left + r.width / 2 : x, top = r ? r.top : y;
+    var left = Math.min(vw - bw / 2 - 8, Math.max(bw / 2 + 8, cx));
+    var ty = Math.max(6, top - bh - 14);
+    b.style.left = left + 'px'; b.style.top = ty + 'px';
+    b.style.setProperty('--tail', Math.max(-bw / 2 + 18, Math.min(bw / 2 - 18, cx - left)) + 'px');
+    b.style.visibility = '';
+    bt = setTimeout(function () { b.style.opacity = 0; setTimeout(function () { b.remove(); }, 400); }, 4200);
   }
   function rain(emoji, n) {
     for (var i = 0; i < n; i++) {
@@ -374,7 +380,7 @@ setInterval(() => {
       if (!m) continue;
       var c = counts[i] = (counts[i] || 0) + 1;
       var lines = Array.isArray(h.lines) ? h.lines : h.lines[mode()];
-      bubble(h.name, pick(i + (Array.isArray(h.lines) ? '' : mode()), lines), e.clientX, e.clientY);
+      bubble(h.name, pick(i + (Array.isArray(h.lines) ? '' : mode()), lines), e.clientX, e.clientY, typeof h.who === 'object' ? h.who[mode()] : h.who);
       if (h.egg && c === h.egg[0]) egg(h.egg[1]);
       return;
     }
