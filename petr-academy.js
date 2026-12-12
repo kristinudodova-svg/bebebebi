@@ -553,3 +553,64 @@ document.getElementById("overlay-restart-btn").addEventListener("click", resetGa
 window.addEventListener("resize", resizeCanvas);
 resetGame();
 resizeCanvas();
+
+/* EXTRAS-START */
+(function () {
+  var CFG = {"konami": "konami", "eggs": {"konami": ["Окно в Европу", "Пётр прорубил окно в Европу. Алексашка немедленно предложил его застеклить.", "🪟"], "poltava": ["Полтава", "Победа! Шведы так и не поняли, что случилось.", "⚔️"], "narva": ["Нарва", "Урок усвоен. Теперь будем учиться как следует.", "📖"], "pie": ["Пирожок", "Алексашка достал пирожок: «С капустой, государь!»", "🥟"], "chest": ["Тихий сундук", "Сундук пуст? Нет. Он просто тихий.", "💰"], "beard": ["Бородобритие", "Алексашка уже несёт бритву. Все прячутся.", "✂️"], "ship": ["Потешный флот", "Бот дедушки русского флота выплыл из ниоткуда.", "⛵"]}, "words": {"полтава": "poltava", "нарва": "narva", "пирожок": "pie", "борода": "beard", "флот": "ship", "poltava": "poltava"}, "hot": [{"sel": "#peter-unit", "name": "Пётр I", "lines": ["Государь изволит чертить!", "Бороды брить! Чертежи чертить!", "Рост у меня два метра — потолок тесен.", "Алексашка, где казна? Только честно.", "Парусник — это не лодка, это судьба.", "Окно в Европу прорубим. Сначала чертёж, потом топор."], "egg": [12, "ship"]}, {"sel": "#menshikov-unit", "name": "Алексашка", "lines": ["Ничего не брал, мой государь!", "Я просто проверял замок. Руками.", "Пирожки продам — в казну внесу.", "Кто сказал «воришка»? Я — управляющий!", "Ну да, рука сама тянулась. Но я её отдёрнул. Почти.", "Ваше величество, зачем так громко? Я же рядом."], "egg": [5, "pie"]}, {"sel": "#chest-unit", "name": "Казна", "lines": ["Сундук гремит: монеты пока на месте.", "Казна в безопасности. Пока Алексашка не смотрит.", "Внутри — на ремонт кораблей, на жалованье, на пирожки.", "Замок звякнул. Кто-то опять пробовал открыть."], "egg": [7, "chest"]}, {"sel": "#stealing-arm", "name": "Рука", "lines": ["Рука дёрнулась обратно.", "Это ничья рука. Мы не знакомы.", "Из рукава вытянулась ещё одна — она пока не опознана."]}, {"sel": "#treasury-val", "name": "Казна", "lines": ["Цифра дрожит. Государь тоже.", "Если казна пустеет — чертёж не поможет."]}, {"sel": "#salary-val", "name": "Жалованье", "lines": ["Жалованье чертёжнику. Скромно, но честно.", "Выплаты по средам. Если казна цела."]}, {"sel": "#thefts-val", "name": "Кражи", "lines": ["Алексашка ведёт учёт. Но не своих.", "Каждая кража — это урок бдительности."]}, {"sel": "#completed-val", "name": "Чертежи", "lines": ["Каждый чертёж — шаг к флоту.", "Академия гордится. Но осторожно: Алексашка тоже."]}, {"sel": "#bp-title", "name": "Чертёж", "lines": ["Это не рисунок. Это инструкция для корабельных мастеров.", "Название чертежа звучит величественно. Нарисовать его — ещё величественнее."]}, {"sel": "#dialogue-text,#speaker-label", "name": "Диалог", "lines": ["Лучше слушать, чем махать руками.", "Диалог без доверия — это допрос."]}]};
+  var counts = {}, bags = {}, typed = '', kpos = 0, bt, nt;
+  var KON = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+  function mode() { return document.body.classList.contains('diplomator-mode') ? 'diplomator' : 'anton'; }
+  function pick(id, lines) {
+    if (!bags[id] || !bags[id].length) bags[id] = lines.map(function (_, i) { return i; }).sort(function () { return Math.random() - 0.5; });
+    return lines[bags[id].pop()];
+  }
+  function bubble(name, text, x, y) {
+    var old = document.querySelector('.xb'); if (old) old.remove(); clearTimeout(bt);
+    var b = document.createElement('div'); b.className = 'xb';
+    var n = document.createElement('b'); n.textContent = name; b.appendChild(n); b.appendChild(document.createTextNode(text));
+    var below = y < 90;
+    b.style.left = Math.min(window.innerWidth - 150, Math.max(150, x)) + 'px';
+    b.style.top = (below ? y + 18 : y - 14) + 'px';
+    if (below) b.style.transform = 'translate(-50%, 0)';
+    document.body.appendChild(b);
+    bt = setTimeout(function () { b.style.opacity = 0; setTimeout(function () { b.remove(); }, 400); }, 3800);
+  }
+  function rain(emoji, n) {
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('span'); s.className = 'xb-rain'; s.textContent = emoji;
+      s.style.left = Math.random() * 96 + 'vw'; s.style.animationDuration = (2 + Math.random() * 2) + 's'; s.style.animationDelay = Math.random() * 0.8 + 's';
+      document.body.appendChild(s); (function (el) { setTimeout(function () { el.remove(); }, 5000); })(s);
+    }
+  }
+  function egg(id) {
+    var e = CFG.eggs[id]; if (!e) return;
+    var bn = document.querySelector('.xb-banner');
+    if (!bn) { bn = document.createElement('div'); bn.className = 'xb-banner'; document.body.appendChild(bn); }
+    bn.textContent = '🥚 ' + e[0] + ' — ' + e[1]; bn.classList.add('show');
+    clearTimeout(nt); nt = setTimeout(function () { bn.classList.remove('show'); }, 4200);
+    rain(e[2] || '✨', 18);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    for (var i = 0; i < CFG.hot.length; i++) {
+      var h = CFG.hot[i], m = null;
+      try { m = t.closest(h.sel); } catch (err) {}
+      if (!m) continue;
+      var c = counts[i] = (counts[i] || 0) + 1;
+      var lines = Array.isArray(h.lines) ? h.lines : h.lines[mode()];
+      bubble(h.name, pick(i + (Array.isArray(h.lines) ? '' : mode()), lines), e.clientX, e.clientY);
+      if (h.egg && c === h.egg[0]) egg(h.egg[1]);
+      return;
+    }
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    kpos = k === KON[kpos] ? kpos + 1 : (k === KON[0] ? 1 : 0);
+    if (kpos === KON.length) { kpos = 0; egg(CFG.konami); }
+    if (e.key.length === 1 && !/^(INPUT|SELECT|TEXTAREA)$/.test((e.target.tagName || ''))) {
+      typed = (typed + k).slice(-14);
+      for (var w in CFG.words) if (typed.slice(-w.length) === w) { egg(CFG.words[w]); typed = ''; break; }
+    }
+  });
+})();
+/* EXTRAS-END */

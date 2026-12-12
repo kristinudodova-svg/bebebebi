@@ -50,20 +50,3 @@ body { background-color: #070b14; color: var(--text-main); display: flex; justif
 .rain { position: absolute; top: -30px; font-size: 24px; pointer-events: none; animation: fall linear forwards; z-index: 5; }
 @keyframes fall { to { transform: translateY(620px) rotate(360deg); opacity: .2; } }
 @media (max-width: 600px) { .bubble { font-size: 11px; max-width: 46%; padding: 5px 8px; } .tool-btn { padding: 6px 9px; font-size: 12px; } }
-
-
-/* Общая анимация отклика на взаимодействие. */
-@keyframes interactionFeedback {
-  0% { transform: scale(1); filter: brightness(1); }
-  35% { transform: scale(.965); filter: brightness(1.28); }
-  100% { transform: scale(1); filter: brightness(1); }
-}
-.interaction-feedback {
-  animation: interactionFeedback .38s ease-out both !important;
-}
-button, a, [role="button"], .clickable, .char-unit, .operator {
-  -webkit-tap-highlight-color: transparent;
-}
-button:active, a:active, [role="button"]:active, .clickable:active, .char-unit:active {
-  filter: brightness(1.2);
-}

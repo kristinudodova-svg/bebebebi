@@ -276,7 +276,7 @@ let state = {
   comfort: 60,
   currentChoices: [],
   finished: false,
-  customReply: null,
+  prevReply: null,
   audioCtx: null,
   musicTimer: null
 };
@@ -298,6 +298,9 @@ const els = {
   sceneNarration: document.getElementById("scene-narration"),
   speakerLabel: document.getElementById("speaker-label"),
   characterSpeech: document.getElementById("character-speech"),
+  prevReply: document.getElementById("prev-reply"),
+  prevReplyLabel: document.getElementById("prev-reply-label"),
+  prevReplyText: document.getElementById("prev-reply-text"),
   choicesContainer: document.getElementById("choices-container"),
   endingCard: document.getElementById("ending-card"),
   endingTag: document.getElementById("ending-tag"),
@@ -544,6 +547,27 @@ function updateStatsUI() {
   els.barComfort.style.width = `${state.comfort}%`;
 }
 
+// Ответ на прошлый выбор остаётся над новой фразой до следующего выбора
+function renderPrevReply() {
+  const isDiplo = state.mode === "diplomator";
+  if (!state.prevReply) {
+    els.prevReply.classList.add("hidden");
+    els.prevReplyText.textContent = "";
+    return;
+  }
+  els.prevReply.classList.remove("hidden");
+  els.prevReplyLabel.textContent = isDiplo ? "Дипломатор ответил:" : "Антон ответил:";
+  els.prevReplyText.textContent = state.prevReply[state.mode];
+}
+
+// После финала доступна только кнопка «Начать заново»
+function setControlsLocked(locked) {
+  els.rerollBtn.classList.toggle("hidden", locked);
+  els.rerollBtn.disabled = locked;
+  els.btnAnton.disabled = locked;
+  els.btnDiplomator.disabled = locked;
+}
+
 function renderScene() {
   const isDiplo = state.mode === "diplomator";
   document.body.classList.toggle("diplomator-mode", isDiplo);
@@ -556,6 +580,9 @@ function renderScene() {
     ? "Дипломатор (Антон Звёздочкин)"
     : "Антон Эдуардович Звёздочкин";
   els.speakerLabel.textContent = isDiplo ? "Дипломатор:" : "Антон:";
+
+  renderPrevReply();
+  setControlsLocked(state.finished);
 
   drawPortrait();
   updateStatsUI();
@@ -574,11 +601,7 @@ function renderScene() {
   els.emotionPill.textContent = scene.emotion;
   els.sceneNarration.textContent = scene.narration;
 
-  if (state.customReply) {
-    els.characterSpeech.textContent = state.customReply[state.mode];
-  } else {
-    els.characterSpeech.textContent = scene.speech[state.mode];
-  }
+  els.characterSpeech.textContent = scene.speech[state.mode];
 
   els.choicesContainer.innerHTML = "";
   state.currentChoices.forEach((choice) => {
@@ -599,20 +622,16 @@ function handleChoice(choice) {
   state.control = clamp(state.control + choice.effects.control);
   state.comfort = clamp(state.comfort + choice.effects.comfort);
 
-  state.customReply = choice.reply;
-  renderScene();
+  state.prevReply = choice.reply;
 
-  setTimeout(() => {
-    state.customReply = null;
-    if (state.sceneIndex + 1 < SCENES.length) {
-      state.sceneIndex += 1;
-      state.currentChoices = pickChoicesForScene(SCENES[state.sceneIndex]);
-      renderScene();
-    } else {
-      state.finished = true;
-      renderScene();
-    }
-  }, 1500);
+  if (state.sceneIndex + 1 < SCENES.length) {
+    state.sceneIndex += 1;
+    state.currentChoices = pickChoicesForScene(SCENES[state.sceneIndex]);
+  } else {
+    state.finished = true;
+    state.currentChoices = [];
+  }
+  renderScene();
 }
 
 function renderEnding() {
@@ -648,7 +667,7 @@ function restartGame() {
   state.control = 80;
   state.comfort = 60;
   state.finished = false;
-  state.customReply = null;
+  state.prevReply = null;
   state.currentChoices = pickChoicesForScene(SCENES[0]);
   renderScene();
 }
@@ -689,11 +708,13 @@ function toggleClassicalMusic(enabled) {
 }
 
 els.btnAnton.addEventListener("click", () => {
+  if (state.finished) return;
   state.mode = "anton";
   renderScene();
 });
 
 els.btnDiplomator.addEventListener("click", () => {
+  if (state.finished) return;
   state.mode = "diplomator";
   renderScene();
 });
@@ -712,3 +733,64 @@ els.musicToggle.addEventListener("change", (e) => {
 
 state.currentChoices = pickChoicesForScene(SCENES[0]);
 renderScene();
+
+/* EXTRAS-START */
+(function () {
+  var CFG = {"konami": "konami", "eggs": {"konami": ["Пятилетний план", "Антон составил расписание вашей жизни на пять лет вперёд. С перерывами на чай.", "📅"], "pact": ["Пакт", "Пункт 1: Антон всегда прав. Пункт 2: см. пункт 1.", "📜"], "diplo": ["Нота протеста", "Дипломатор принял ноту. Отклонил. Приложил печать.", "🕊️"], "order": ["Идеальный порядок", "Всё стоит по линейке. Даже настроение.", "📏"], "blink": ["Портрет моргнул", "Антон делает вид, что ничего не произошло.", "👁️"], "name": ["Полное имя", "Антон Эдуардович Звёздочкин. Не сокращать. Ни при каких условиях.", "⭐"]}, "words": {"пакт": "pact", "pact": "pact", "дипломатор": "diplo", "порядок": "order", "звёздочкин": "name"}, "hot": [{"sel": "#portrait-canvas", "name": "Антон", "lines": {"anton": ["Не тыкай. Мой пиджак выглажен.", "Ты ломаешь симметрию экрана.", "Руку убери. Я записываю в журнал.", "Я заметил. Это был третий раз за минуту.", "У меня есть план на твою завтрашнюю прогулку. Он состоит из одного пункта: никуда.", "Если хочешь внимания — просто скажи. Я зачту это как просьбу."], "diplomator": ["Ай! Это нарушение пункта 4 пакта о неприкосновенности.", "Дипломатор не подлежит тыканью!", "Нота протеста принята. Отклонена. Подшита.", "Сохраняй достоинство! Я при исполнении.", "Это вмешательство во внутренние дела портрета.", "За каждый клик я требую компенсацию: чай и благодарность."]}, "egg": [10, "blink"]}, {"sel": "#persona-name", "name": "Имя", "lines": {"anton": ["Полное имя: Антон Эдуардович Звёздочкин. Не сокращать.", "Звёздочкин — это не шутка. Это фамилия.", "Зови меня Антон. Или Антон Эдуардович, если хочешь выглядеть воспитанно."], "diplomator": ["Моё имя неприкосновенно, как международный договор.", "Дипломатор — это должность и состояние души.", "Звёздочкин — для налоговой. Для народа — Дипломатор."]}}, {"sel": "#persona-badge", "name": "Образ", "lines": {"anton": ["Гражданский образ: пиджак, чай, расписание.", "Образ утверждён. Подпись. Печать. Копия в архив."], "diplomator": ["Супергеройское альтер эго: плащ, пафос, ноты протеста.", "Без плаща я просто Антон. С плащом — всемирная держава."]}}, {"sel": "#val-affection,#bar-affection", "name": "Привязанность", "lines": {"anton": ["Привязанность. Считаю ежедневно. Тебе лучше не знать цифру.", "Если цифра падает, я ставлю чайник. Это метод."], "diplomator": ["Привязанность — ключевой пункт договора. Пункт 1.", "Если шкала просядет, объявляю режим ЧП."]}}, {"sel": "#val-control,#bar-control", "name": "Контроль", "lines": {"anton": ["Контроль — это не давление. Это забота с графиком.", "Всё под контролем. Даже то, о чём ты не знаешь."], "diplomator": ["Контроль — это основа мирного договора.", "Дипломатия без контроля — это просто беседа."]}}, {"sel": "#val-comfort,#bar-comfort", "name": "Комфорт", "lines": {"anton": ["Комфорт — это когда всё стоит на своих местах.", "Плед, чай, тишина. И я рядом. По расписанию."], "diplomator": ["Комфорт сторон обеспечен. Расходы покрывает Дипломатор.", "Объявляю комфорт: плед, чай, мирные переговоры."]}}, {"sel": "#emotion-pill", "name": "Эмоция", "lines": {"anton": ["Эмоция: сдержанное достоинство. Не улыбаюсь. Анализирую.", "Эмоции — для субботы. По расписанию."], "diplomator": ["Эмоция: торжественный пафос. Улыбка в резерве.", "Сейчас у меня «стратегическое спокойствие»."]}}, {"sel": "#scene-location", "name": "Локация", "lines": {"anton": ["Тут всё стоит ровно. Я проверял линейкой.", "Идеальный порядок — это не вкус, это образ жизни."], "diplomator": ["Территория Дипломатора. Нейтральная зона. Проход по пропускам.", "Тут действует особый режим дипломатической неприкосновенности."]}}]};
+  var counts = {}, bags = {}, typed = '', kpos = 0, bt, nt;
+  var KON = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+  function mode() { return document.body.classList.contains('diplomator-mode') ? 'diplomator' : 'anton'; }
+  function pick(id, lines) {
+    if (!bags[id] || !bags[id].length) bags[id] = lines.map(function (_, i) { return i; }).sort(function () { return Math.random() - 0.5; });
+    return lines[bags[id].pop()];
+  }
+  function bubble(name, text, x, y) {
+    var old = document.querySelector('.xb'); if (old) old.remove(); clearTimeout(bt);
+    var b = document.createElement('div'); b.className = 'xb';
+    var n = document.createElement('b'); n.textContent = name; b.appendChild(n); b.appendChild(document.createTextNode(text));
+    var below = y < 90;
+    b.style.left = Math.min(window.innerWidth - 150, Math.max(150, x)) + 'px';
+    b.style.top = (below ? y + 18 : y - 14) + 'px';
+    if (below) b.style.transform = 'translate(-50%, 0)';
+    document.body.appendChild(b);
+    bt = setTimeout(function () { b.style.opacity = 0; setTimeout(function () { b.remove(); }, 400); }, 3800);
+  }
+  function rain(emoji, n) {
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('span'); s.className = 'xb-rain'; s.textContent = emoji;
+      s.style.left = Math.random() * 96 + 'vw'; s.style.animationDuration = (2 + Math.random() * 2) + 's'; s.style.animationDelay = Math.random() * 0.8 + 's';
+      document.body.appendChild(s); (function (el) { setTimeout(function () { el.remove(); }, 5000); })(s);
+    }
+  }
+  function egg(id) {
+    var e = CFG.eggs[id]; if (!e) return;
+    var bn = document.querySelector('.xb-banner');
+    if (!bn) { bn = document.createElement('div'); bn.className = 'xb-banner'; document.body.appendChild(bn); }
+    bn.textContent = '🥚 ' + e[0] + ' — ' + e[1]; bn.classList.add('show');
+    clearTimeout(nt); nt = setTimeout(function () { bn.classList.remove('show'); }, 4200);
+    rain(e[2] || '✨', 18);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    for (var i = 0; i < CFG.hot.length; i++) {
+      var h = CFG.hot[i], m = null;
+      try { m = t.closest(h.sel); } catch (err) {}
+      if (!m) continue;
+      var c = counts[i] = (counts[i] || 0) + 1;
+      var lines = Array.isArray(h.lines) ? h.lines : h.lines[mode()];
+      bubble(h.name, pick(i + (Array.isArray(h.lines) ? '' : mode()), lines), e.clientX, e.clientY);
+      if (h.egg && c === h.egg[0]) egg(h.egg[1]);
+      return;
+    }
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    kpos = k === KON[kpos] ? kpos + 1 : (k === KON[0] ? 1 : 0);
+    if (kpos === KON.length) { kpos = 0; egg(CFG.konami); }
+    if (e.key.length === 1 && !/^(INPUT|SELECT|TEXTAREA)$/.test((e.target.tagName || ''))) {
+      typed = (typed + k).slice(-14);
+      for (var w in CFG.words) if (typed.slice(-w.length) === w) { egg(CFG.words[w]); typed = ''; break; }
+    }
+  });
+})();
+/* EXTRAS-END */

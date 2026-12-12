@@ -353,3 +353,64 @@ document.addEventListener("DOMContentLoaded", () => {
     btnSfx.textContent = sfxEnabled ? "🔊 Эффекты: ВКЛ" : "🔇 Эффекты: ВЫКЛ";
   });
 });
+
+/* EXTRAS-START */
+(function () {
+  var CFG = {"konami": "konami", "eggs": {"konami": ["Дормамму", "«Я пришёл договориться». Время зациклилось на шутку.", "🌀"], "thanos": ["Четырнадцать миллионов", "Четырнадцать миллионов шестьсот пять. Только один исход.", "💜"], "wanda": ["Алая ведьма", "В воздухе запахло красным шёлком и горем.", "🔴"], "cloak": ["Плащ взбунтовался", "Плащ левитации утащил тебя в сторону. Он сегодня обижен.", "🧣"], "eye": ["Ты нашёл время", "Агамотто перемотал секунду. Никто не заметил, кроме тебя.", "⏳"], "karaoke": ["Караоке в Камар-Тадже", "Вонг запел. Стрэндж сделал вид, что не знает его.", "🎤"], "tea": ["Секретный сорт", "Это не чай. Это зелье бодрости. Вонг предупреждал.", "🍵"]}, "words": {"thanos": "thanos", "танос": "thanos", "wanda": "wanda", "ванда": "wanda", "плащ": "cloak", "cloak": "cloak", "tea": "tea", "чай": "tea"}, "hot": [{"sel": "#strange-character", "name": "Доктор Стрэндж", "lines": ["Я Верховный маг, а не консьерж.", "Руки не трогай — они у меня дорогие. И слегка дрожат.", "Не наступай на плащ.", "Я хирург. Был. Теперь я хирург реальности.", "Вонг, у нас есть печенье? Хотя бы магическое?", "Если хочешь научиться — приходи в понедельник. Нет, во вторник. Нет, вообще не приходи."]}, {"sel": "#cloak-back", "name": "Плащ Левитации", "lines": ["Плащ дёрнул тебя за рукав. Дважды.", "Плащ ворчит: ему не дали допить чай.", "Плащ потянулся обнять тебя. Или сбить с ног — непонятно.", "Плащ спрятался за Стрэнджа. Стесняется.", "Плащ шлёпнул Вонга по лбу и притворился, что это ветер."], "egg": [8, "cloak"]}, {"sel": "#eye-of-agamotto", "name": "Глаз Агамотто", "lines": ["Время — штука упрямая.", "Лучше не щёлкать. Я могу перемотать твой завтрак.", "Зелёный свет. Это очень солидно.", "Я вижу все вероятности. В большинстве из них ты чихаешь.", "Не крути меня! Мне нужно сосредоточиться на вечности."], "egg": [7, "eye"]}, {"sel": "#wong-character", "name": "Вонг", "lines": ["Здесь три тысячи томов и ни одной минуты тишины.", "Книги не расставят себя сами. Хотя они пытались.", "Я не нянька. Я — библиотекарь. Это хуже.", "Ты не поверишь, сколько раз за день мне говорят «не трогай это».", "Кто опять трогал артефакты? Я вас вижу.", "Если Стрэндж просит «минутку», готовься к вечеру."], "egg": [10, "karaoke"]}, {"sel": "#wong-tea-cup", "name": "Чашка Вонга", "lines": ["Чай. Не трогай.", "Он уже остыл. Но это принципиально.", "В нём плавает магическая заварка. Не пей.", "Вонг смотрит на чашку, как на старого друга.", "Чай с бергамотом. Против астральных простуд."], "egg": [5, "tea"]}, {"sel": "#wong-shield", "name": "Щит Вонга", "lines": ["Щит треснул. Ничего, его потом починит Вонг.", "Щит звякнул, как кастрюля."]}, {"sel": "#relic-book", "name": "Книга Калмистро", "lines": ["Книга шепчет: «не открывай».", "Страницы перелистнулись сами. Тебе показалось, что на тебя посмотрели.", "Заглавие на языке, которого нет.", "Из книги выпала закладка. С адресом пиццерии.", "Эта книга читает тебя, пока ты читаешь её."]}, {"sel": "#relic-orb", "name": "Сфера Агамотто", "lines": ["Шар показывает твоё лицо. Только чуть удивлённее.", "Внутри клубится дымка. Очень похоже на утренний кофе.", "Шар светится. Это либо магия, либо зарядка.", "Видишь свет? Это вселенная подмигивает."]}, {"sel": "#portal-ring", "name": "Портал", "lines": ["Портал ведёт в соседнюю комнату. Или в соседнюю вселенную.", "Из портала дует холодом и запахом пряностей.", "Искры летят. Кажется, кто-то там варит суп.", "Осторожно, закрывается через три секунды. Две. Одна."]}, {"sel": "#mandala-1,#mandala-2", "name": "Мандала", "lines": ["Мандала вращается, если ты её крутишь.", "Узор уходит куда-то за стену. Так и задумано.", "Заклинание готово. Осталось придумать название.", "Руны переливаются, как экран старого телефона."]}, {"sel": "#dust-particles", "name": "Пыль веков", "lines": ["Пыль веков. Не чихать.", "Пылинка сказала: «Я видела Темные века»."]}, {"sel": ".seal-badge", "name": "Печать Санктума", "lines": ["✦ Печать Санктума. Если коснёшься — станешь Верховным магом. Нет, это шутка.", "Знак защиты. Против заклятий и коллекторов."]}, {"sel": ".env-group", "name": "Окружение", "lines": ["Свечи колеблются. Они знают что-то, чего не знаешь ты.", "Здесь пахнет старым деревом, воском и чуть-чуть жареным.", "Стены дышат. Это нормально.", "Тень в углу — это просто тень. Наверное."]}]};
+  var counts = {}, bags = {}, typed = '', kpos = 0, bt, nt;
+  var KON = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+  function mode() { return document.body.classList.contains('diplomator-mode') ? 'diplomator' : 'anton'; }
+  function pick(id, lines) {
+    if (!bags[id] || !bags[id].length) bags[id] = lines.map(function (_, i) { return i; }).sort(function () { return Math.random() - 0.5; });
+    return lines[bags[id].pop()];
+  }
+  function bubble(name, text, x, y) {
+    var old = document.querySelector('.xb'); if (old) old.remove(); clearTimeout(bt);
+    var b = document.createElement('div'); b.className = 'xb';
+    var n = document.createElement('b'); n.textContent = name; b.appendChild(n); b.appendChild(document.createTextNode(text));
+    var below = y < 90;
+    b.style.left = Math.min(window.innerWidth - 150, Math.max(150, x)) + 'px';
+    b.style.top = (below ? y + 18 : y - 14) + 'px';
+    if (below) b.style.transform = 'translate(-50%, 0)';
+    document.body.appendChild(b);
+    bt = setTimeout(function () { b.style.opacity = 0; setTimeout(function () { b.remove(); }, 400); }, 3800);
+  }
+  function rain(emoji, n) {
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('span'); s.className = 'xb-rain'; s.textContent = emoji;
+      s.style.left = Math.random() * 96 + 'vw'; s.style.animationDuration = (2 + Math.random() * 2) + 's'; s.style.animationDelay = Math.random() * 0.8 + 's';
+      document.body.appendChild(s); (function (el) { setTimeout(function () { el.remove(); }, 5000); })(s);
+    }
+  }
+  function egg(id) {
+    var e = CFG.eggs[id]; if (!e) return;
+    var bn = document.querySelector('.xb-banner');
+    if (!bn) { bn = document.createElement('div'); bn.className = 'xb-banner'; document.body.appendChild(bn); }
+    bn.textContent = '🥚 ' + e[0] + ' — ' + e[1]; bn.classList.add('show');
+    clearTimeout(nt); nt = setTimeout(function () { bn.classList.remove('show'); }, 4200);
+    rain(e[2] || '✨', 18);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    for (var i = 0; i < CFG.hot.length; i++) {
+      var h = CFG.hot[i], m = null;
+      try { m = t.closest(h.sel); } catch (err) {}
+      if (!m) continue;
+      var c = counts[i] = (counts[i] || 0) + 1;
+      var lines = Array.isArray(h.lines) ? h.lines : h.lines[mode()];
+      bubble(h.name, pick(i + (Array.isArray(h.lines) ? '' : mode()), lines), e.clientX, e.clientY);
+      if (h.egg && c === h.egg[0]) egg(h.egg[1]);
+      return;
+    }
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    kpos = k === KON[kpos] ? kpos + 1 : (k === KON[0] ? 1 : 0);
+    if (kpos === KON.length) { kpos = 0; egg(CFG.konami); }
+    if (e.key.length === 1 && !/^(INPUT|SELECT|TEXTAREA)$/.test((e.target.tagName || ''))) {
+      typed = (typed + k).slice(-14);
+      for (var w in CFG.words) if (typed.slice(-w.length) === w) { egg(CFG.words[w]); typed = ''; break; }
+    }
+  });
+})();
+/* EXTRAS-END */

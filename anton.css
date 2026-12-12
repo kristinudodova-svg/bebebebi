@@ -224,6 +224,35 @@ body.diplomator-mode .speaker-label {
   color: #ff7b7b;
 }
 
+.prev-reply {
+  border-left: 3px solid var(--accent-anton);
+  padding-left: 12px;
+  opacity: 0.55;
+  font-size: 13px;
+}
+
+body.diplomator-mode .prev-reply {
+  border-left-color: var(--accent-diplo);
+}
+
+.prev-reply.hidden,
+.ghost-btn.hidden {
+  display: none;
+}
+
+.prev-reply-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+#prev-reply-text {
+  line-height: 1.5;
+  color: var(--text);
+}
+
 #character-speech {
   font-size: 15px;
   line-height: 1.55;
@@ -367,42 +396,3 @@ body.diplomator-mode .primary-btn {
 .xb-rain { position: fixed; top: -30px; z-index: 99997; font-size: 24px; pointer-events: none; animation: xbfall linear forwards; }
 @keyframes xbfall { to { transform: translateY(110vh) rotate(360deg); opacity: .3; } }
 /* EXTRAS-END */
-
-
-/* Общая анимация отклика на взаимодействие. */
-@keyframes interactionFeedback {
-  0% { transform: scale(1); filter: brightness(1); }
-  35% { transform: scale(.965); filter: brightness(1.28); }
-  100% { transform: scale(1); filter: brightness(1); }
-}
-.interaction-feedback {
-  animation: interactionFeedback .38s ease-out both !important;
-}
-button, a, [role="button"], .clickable, .char-unit, .operator {
-  -webkit-tap-highlight-color: transparent;
-}
-button:active, a:active, [role="button"]:active, .clickable:active, .char-unit:active {
-  filter: brightness(1.2);
-}
-
-/* Предыдущая реплика остаётся над основной фразой до следующего выбора. */
-.previous-reply {
-  color: #aeb5c2;
-  opacity: .68;
-  font-size: 13px;
-  line-height: 1.45;
-  margin: 0 0 8px;
-  animation: replyAppear .28s ease-out both;
-}
-@keyframes replyAppear { from { opacity: 0; transform: translateY(5px); } to { opacity: .68; transform: translateY(0); } }
-.choices-waiting { pointer-events: none; opacity: .55; }
-body.game-finished .mode-switch,
-body.game-finished .controls-bar,
-body.game-finished #btn-anton,
-body.game-finished #btn-diplomator,
-body.game-finished #reroll-btn,
-body.game-finished .music-toggle { display: none !important; }
-body.game-finished #restart-btn { display: inline-flex !important; }
-
-body.game-finished .app-shell * { pointer-events: none !important; }
-body.game-finished #restart-btn { pointer-events: auto !important; }

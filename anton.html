@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Антон Звёздочкин / Дипломатор — Визуальная новелла</title>
   <link rel="stylesheet" href="anton.css" />
+  <link rel="stylesheet" href="fx.css">
 </head>
 <body>
 <a href="index.html" style="position:fixed;top:8px;left:8px;z-index:99999;background:rgba(0,0,0,.65);color:#fff;padding:6px 10px;border-radius:8px;font:13px system-ui,sans-serif;text-decoration:none">← Назад</a>
@@ -70,9 +71,12 @@
 
       <article class="dialogue-card">
         <p class="narration" id="scene-narration"></p>
+        <blockquote class="prev-reply hidden" id="prev-reply">
+          <span class="prev-reply-label" id="prev-reply-label">Антон ответил:</span>
+          <p id="prev-reply-text"></p>
+        </blockquote>
         <blockquote class="speech-box">
           <span class="speaker-label" id="speaker-label">Антон:</span>
-          <p id="previous-reply" class="previous-reply hidden" aria-live="polite"></p>
           <p id="character-speech"></p>
         </blockquote>
       </article>
@@ -86,7 +90,7 @@
         <p id="ending-text"></p>
         <div class="ending-summary" id="ending-summary"></div>
         <button type="button" class="primary-btn" id="restart-btn">
-          Начать заново (обновить реплики)
+          Начать заново
         </button>
       </section>
     </main>
@@ -101,6 +105,8 @@
       </label>
     </footer>
   </div>
+
+  <script src="fx.js"></script>
 
   <script src="anton.js"></script>
 </body>
